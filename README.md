@@ -38,6 +38,7 @@ This is the public skeleton — the project is being extracted from a commercial
 | [`harness/semantic_entropy_v1.py`](harness/semantic_entropy_v1.py) | Discrete semantic entropy over bidirectional-entailment clusters (Farquhar et al., Nature 2024, CC BY 4.0 — full text in [`docs/literature/`](docs/literature/README.md)); a consistency dimension, judge injected |
 | [`reference/kb_wiki.py`](reference/kb_wiki.py) | **KB concept wiki behind a verification gate** (v0.6.0): the 12 KB concepts as interlinked pages (shared term and DOI pages). Proposed text is ingested only if it passes score_v0 (overlap ≥ 0.30, no forbidden claim), the citation check and, when the harness deps are installed, the NLI layer. Anything else goes to an unverified queue. `python3 -m reference.kb_wiki build\|lint\|query\|propose`. Zero-dep. See [docs/KB-WIKI.md](docs/KB-WIKI.md) |
 | [`reference/sq_memory/`](reference/sq_memory/) | Shared SwiftQuantum memory module (same author), vendored verbatim and used here for the wiki engine. It has its own [NOTICE.md](reference/sq_memory/NOTICE.md) (Hindsight / supermemory schemas, both MIT; Karpathy's LLM-Wiki pattern; no GPL code). See also [`NOTICE`](NOTICE) |
+| [`docs/LOGIC-XRAY-RESULTS-2026-12-10.md`](docs/LOGIC-XRAY-RESULTS-2026-12-10.md) | **Logic X-ray results** (v0.8.0): results only, from a closed-source logical-form layer, with per-cell JSON and a sha256 commitment of the module version. Method not included |
 | [`demo/metric_blindness_demo.py`](demo/metric_blindness_demo.py) | Reproduces the benchmark's core finding on your terminal in ~5 seconds |
 | [`tests/`](tests/) | Fixture schema + certainty gates, scorer unit tests, and a pinned per-locale regression matrix — tier or gate drift fails CI instead of passing silently (how to run: [docs/TEST_GUIDE.md](docs/TEST_GUIDE.md)) |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Repo layout, scorer data flow, and the four design invariants |
@@ -106,6 +107,12 @@ python3 reference/provenance_v1.py --kb "Measurement collapses the state onto on
 ```
 
 With an entailment judge injected (`harness/nli_v1.NLIChecker.scores_batch`), the first sentence becomes `~~ disagree`: the anchor said yes, the meaning check said no, and the receipt records both scores instead of resolving them. Literature behind the two rules, with licences and vendored full texts where allowed: [`docs/literature/README.md`](docs/literature/README.md).
+
+## Logic X-ray — results only (v0.8.0, closed-source, shadow)
+
+Overlap sees words. It cannot see that "**all** problems" stretches "**certain** problems", that "if correlated then entangled" reverses "if entangled then correlated", or that "may or may not be faster" cannot be wrong. Each of those is `aiValidatedAgainstKB` under the open V0 scorer. A closed-source layer by the same author, Logic X-ray (not yet deployed in the production app), catches them beside the unchanged verdict. This repository publishes its **results, not its method**.
+
+On the public fixtures (203 item × locale cells) it marks **0** faithful answers as contradicting or overstating the source. It marks 32 sentences in low-confidence answers: 29 true and 3 false by hand label, with all three false marks listed in the results doc. Several of its checks are not yet measured on real output, so it stays shadow. Results, per-cell JSON and a sha256 commitment of the exact code version: [docs/LOGIC-XRAY-RESULTS-2026-12-10.md](docs/LOGIC-XRAY-RESULTS-2026-12-10.md).
 
 ## Certainty taxonomy
 

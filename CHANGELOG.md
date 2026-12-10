@@ -2,6 +2,16 @@
 
 All notable changes to this repository. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions track `CITATION.cff`.
 
+## [0.8.0] — 2026-12-10 · Logic X-ray results (closed-source layer, results only)
+
+### Added
+- [`docs/LOGIC-XRAY-RESULTS-2026-12-10.md`](docs/LOGIC-XRAY-RESULTS-2026-12-10.md) and [`docs/logic-xray-results-2026-12-10.json`](docs/logic-xray-results-2026-12-10.json): results of Logic X-ray, a closed-source layer by the same author (run offline on the public fixtures; not yet deployed in the production app) that checks logical form (opposite of the source, more than the source says, nothing checkable) beside the unchanged verdict, in shadow mode. The JSON lists, for every public fixture item × locale, the drawers and the sentence indices marked, and the sha256 of the exact module version.
+
+### Honest accounting
+- The method is proprietary and is not in this repository. This is a deliberate exception to the repo's open-method rule, stated in the results doc. The marks can be checked against the public fixture sentences; how they are produced cannot.
+- 203 cells: 0 "opposite" or "more than the source" marks on the 49 faithful cells, and 6 accurate "not checked" coverage notes. On low-confidence cells: 32 marks, 29 true and 3 false by hand label. All three false marks are on the HGX06 control item and are listed in the results doc. Several checks have no hits on these fixtures and are unmeasured.
+- No public code changed: `score_v0.py`, `provenance_v1.py`, `dimensions_v1.py`, the fixtures, the tests and CI are as in v0.7.0.
+
 ## [0.7.0] — 2026-11-03 · Provenance Ink: sentence-level verdicts, a receipt, and a guard that can say "I don't know"
 
 ### Added
