@@ -3,7 +3,9 @@
 Logic X-ray is a **closed-source** layer by the same author, built to run
 beside this repository's open scorer. As of this date it is not yet deployed
 in the production app; the results below come from running it offline on
-this repository's public fixtures. It checks whether an AI answer
+this repository's public fixtures. (Update 2026-12-20: it now runs in the
+product in shadow mode, server-side; see "Production status" at the end. The
+results below are unchanged and are still the offline run.) It checks whether an AI answer
 keeps the *logical form* of the verified source, not only its words. Like the
 NLI dimension, it runs in **shadow**: it never changes the four-tier verdict.
 
@@ -68,3 +70,18 @@ checkable. On these fixtures no `flip` mark fired.
 This is a deliberate exception to the repo's open-method rule, so it is stated
 plainly: these numbers are results of a closed module, reported with their
 inputs, and should be weighed as such.
+
+## Production status (added 2026-12-20)
+
+- Since 2026-12-20 the layer runs in the live quantum-education product, on the
+  server only, in **shadow** mode: it returns hint cards beside a tutor answer
+  and never changes the four-tier verdict, never hides an answer.
+- The server copy is pinned to the offline module by a test: the same 203
+  item × locale cells produce identical receipts (0 mismatches, 2026-12-20).
+- Clients (web, and the next app build) only render what the server returns.
+  The method stays closed; this repository still publishes results only.
+- Not measured in production yet: how often a card appears on real tutor
+  answers, and whether learners find the cards correct. The three false marks
+  listed above apply to production as well.
+- Card text exists in English and Korean. Other locales receive the English
+  card text.

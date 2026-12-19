@@ -2,6 +2,13 @@
 
 All notable changes to this repository. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions track `CITATION.cff`.
 
+## [Unreleased]
+
+### Production status (2026-12-20, no code change in this repository)
+- **The product runs the 0.9.0 baseline.** The product backend's port of `reference/score_v0.py` and the forbidden-claim gate were compared with this repository at 0.9.0: 4,060 (KB text, answer) pairs and 203 answers across the 7 locales, 0 mismatches in tier, overlap or flagged claim. The 8 KB entries added in 0.9.0 have the same text in the product KB (they were copied from it).
+- **Logic X-ray is deployed in shadow mode**, server-side, since 2026-12-20. The server copy reproduces the 203 published cells exactly. It returns hint cards and does not change the four-tier verdict. Results only remain published here: [`docs/LOGIC-XRAY-RESULTS-2026-12-10.md`](docs/LOGIC-XRAY-RESULTS-2026-12-10.md), section "Production status".
+- Not verified: the product app builds in the stores still ship their own on-device scorer build; the parity check above was run on the backend port only. Production frequency and learner-judged correctness of the hint cards are not measured yet.
+
 ## [0.9.0] — 2026-12-20 · KB 12 → 20: production entries added after a source cross-check
 
 ### Added

@@ -110,6 +110,8 @@ With an entailment judge injected (`harness/nli_v1.NLIChecker.scores_batch`), th
 
 ## Logic X-ray — results only (v0.8.0, closed-source, shadow)
 
+*Status 2026-12-20: running in the product in shadow mode, server-side. It adds hint cards under a tutor answer and does not change the verdict. The method stays closed; see the end of the results doc.*
+
 Overlap sees words. It cannot see that "**all** problems" stretches "**certain** problems", that "if correlated then entangled" reverses "if entangled then correlated", or that "may or may not be faster" cannot be wrong. Each of those is `aiValidatedAgainstKB` under the open V0 scorer. A closed-source layer by the same author, Logic X-ray (not yet deployed in the production app), catches them beside the unchanged verdict. This repository publishes its **results, not its method**.
 
 On the public fixtures (203 item × locale cells) it marks **0** faithful answers as contradicting or overstating the source. It marks 32 sentences in low-confidence answers: 29 true and 3 false by hand label, with all three false marks listed in the results doc. Several of its checks are not yet measured on real output, so it stays shadow. Results, per-cell JSON and a sha256 commitment of the exact code version: [docs/LOGIC-XRAY-RESULTS-2026-12-10.md](docs/LOGIC-XRAY-RESULTS-2026-12-10.md).
