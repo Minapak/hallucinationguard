@@ -1,0 +1,307 @@
+{
+  "id": "no_cloning",
+  "certainty": "established",
+  "sourceRef": "Wootters & Zurek, Nature 299, 802 (1982), doi:10.1038/299802a0",
+  "etymology": {
+    "certainty": "established",
+    "sourceRef": "etymonline.com/word/clone; Wootters & Zurek, Nature 299, 802 (1982), doi:10.1038/299802a0",
+    "english": "'Clone' comes from Greek klon, 'a twig' — botanists adopted it into English in 1903 for plants propagated from cuttings, and biology later extended it to any identical copy. The theorem itself was proved by Wootters and Zurek in 1982.",
+    "cjk": {
+      "hanja": "複製不可",
+      "breakdown": "복제(複製) = 複(겹칠 복) + 製(지을 제) — '겹쳐 만들다'; 불가(不可) = 할 수 없음. 중국어 克隆(kèlóng)은 clone의 음역",
+      "kpsOfficial": null,
+      "ja": "量子複製不可能定理（クローン禁止定理）",
+      "zh": "量子不可克隆定理"
+    },
+    "translations": {
+      "en": "'Clone' is the Greek word klon, meaning 'a twig'. Botanists brought it into English in 1903, because you can grow a whole new plant from a single cutting — a perfect copy of its parent. Biology later used it for any identical copy, and in 1982 Wootters and Zurek proved that quantum states refuse to be copied this way: the no-cloning theorem.",
+      "ko": "clone은 그리스어 klon(잔가지)에서 온 말이에요. 1903년 식물학자들이 영어로 들여왔는데, 가지 하나를 꺾꽂이하면 부모와 똑같은 새 식물이 자라기 때문이죠. 나중에 생물학이 '똑같은 복사본'이라는 뜻으로 넓혔고, 1982년 우터스와 주렉이 양자 상태는 이렇게 복사할 수 없음을 증명했어요 — 그것이 복제 불가능성 정리랍니다. 복제(複製)는 겹칠 복(複) + 지을 제(製), '겹쳐 만들다'라는 뜻이에요.",
+      "ja": "clone はギリシャ語の klon（小枝）から来た言葉です。枝を一本挿し木すれば親とそっくり同じ植物が育つことから、1903年に植物学者が英語に取り入れました。のちに生物学が「まったく同じコピー」の意味に広げ、1982年にウッターズとズレクが、量子状態はこの意味でコピーできないことを証明しました — それが複製不可能定理です。「複製」は 複（かさねる）＋製（つくる）、「重ねて作る」という意味です。",
+      "zh-Hans": "clone 来自希腊语 klon，意思是“小树枝”。因为剪下一根枝条就能扦插出和母株一模一样的新植物，植物学家在1903年把它引入英语；后来生物学把它推广为“完全相同的副本”。中文“克隆”是 clone 的音译。1982年，伍特斯和楚雷克证明了量子态拒绝这样被复制——这就是不可克隆定理。",
+      "de": "'Klon' ist das griechische Wort klon, 'Zweig'. Botaniker holten es 1903 ins Englische, weil aus einem einzigen Steckling eine ganze neue Pflanze wächst — eine perfekte Kopie ihrer Mutter. Die Biologie übertrug es später auf jede identische Kopie, und 1982 bewiesen Wootters und Zurek, dass Quantenzustände sich so nicht kopieren lassen: das No-Cloning-Theorem.",
+      "fr": "« Clone » est le mot grec klon, « rameau ». Les botanistes l'ont introduit en anglais en 1903, car d'une simple bouture pousse une plante entière — copie parfaite de sa mère. La biologie l'a ensuite étendu à toute copie identique, et en 1982 Wootters et Zurek ont démontré que les états quantiques refusent d'être copiés ainsi : c'est le théorème de non-clonage.",
+      "es": "'Clon' es la palabra griega klon, 'ramita'. Los botánicos la llevaron al inglés en 1903, porque de un simple esqueje crece una planta entera — copia perfecta de su madre. La biología la extendió luego a cualquier copia idéntica, y en 1982 Wootters y Zurek demostraron que los estados cuánticos se niegan a ser copiados así: el teorema de no clonación."
+    }
+  },
+  "category": "foundations",
+  "difficultyLevel": 2,
+  "prerequisites": [
+    "qubit",
+    "superposition"
+  ],
+  "translations": {
+    "en": {
+      "title": "No-Cloning Theorem",
+      "shortDefinition": "The no-cloning theorem states that it is impossible to create an identical copy of an arbitrary unknown quantum state, a fundamental limitation arising from the linearity of quantum mechanics.",
+      "detailedExplanation": "Proven by Wootters, Zurek, and Dieks in 1982, the no-cloning theorem demonstrates that no quantum operation can perfectly duplicate an unknown quantum state. If such a cloning operation U existed, it would need to satisfy U|ψ⟩|0⟩ = |ψ⟩|ψ⟩ for all |ψ⟩, but this contradicts the linearity of quantum mechanics (unitary operations). The proof is elegant: applying U to a superposition α|0⟩ + β|1⟩ yields a different result than cloning would require. This theorem has profound consequences: it guarantees the security of quantum key distribution (an eavesdropper cannot copy qubits without disturbing them), and it is the reason quantum error correction must use entanglement rather than simple redundancy.",
+      "analogies": [
+        "The no-cloning theorem is like a magical document that cannot be photocopied — any attempt to copy it inevitably alters or destroys the original content, which is fundamentally different from classical information that can be freely duplicated.",
+        "Think of it as a live musical performance versus a recording — you can experience the performance (measure it), but you cannot perfectly duplicate the live experience itself."
+      ],
+      "commonMisconceptions": [
+        "The no-cloning theorem does NOT mean you cannot create copies of KNOWN states — you can prepare multiple qubits in the same known state; the theorem only applies to arbitrary unknown states.",
+        "The no-cloning theorem does NOT prevent quantum teleportation — teleportation moves a state from one qubit to another (destroying the original) rather than copying it."
+      ],
+      "keyTakeaways": [
+        "It is impossible to perfectly copy an arbitrary unknown quantum state due to the linearity of quantum mechanics.",
+        "The no-cloning theorem is the foundation of quantum cryptography's security guarantees.",
+        "Quantum error correction works around no-cloning by using entanglement to encode information redundantly without copying states."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Which property of quantum mechanics does the no-cloning theorem fundamentally rely on?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Gravity",
+            "Linearity (unitarity) of quantum evolution",
+            "The Heisenberg uncertainty principle",
+            "Conservation of energy"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "The no-cloning theorem is a direct consequence of the linearity of quantum mechanics — unitary transformations are linear, and a cloning operation would violate this linearity.",
+          "difficultyLevel": 2
+        }
+      ]
+    },
+    "ko": {
+      "title": "복제 불가 정리",
+      "shortDefinition": "복제 불가 정리는 임의의 미지 양자 상태의 동일한 복사본을 만드는 것이 불가능하다는 것을 명시하며, 이는 양자역학의 선형성에서 비롯되는 근본적인 제한입니다.",
+      "detailedExplanation": "1982년 Wootters, Zurek, Dieks에 의해 증명된 복제 불가 정리는 어떤 양자 연산도 미지의 양자 상태를 완벽하게 복제할 수 없음을 보여줍니다. 만약 그런 복제 연산 U가 존재한다면, 모든 |ψ⟩에 대해 U|ψ⟩|0⟩ = |ψ⟩|ψ⟩를 만족해야 하지만, 이는 양자역학의 선형성(유니터리 연산)과 모순됩니다. 증명은 우아합니다: 중첩 α|0⟩ + β|1⟩에 U를 적용하면 복제가 요구하는 것과 다른 결과를 산출합니다. 이 정리는 심오한 결과를 가집니다: 양자 키 분배의 보안을 보장하고(도청자가 큐비트를 교란 없이 복사할 수 없음), 양자 오류 수정이 단순 중복이 아닌 얽힘을 사용해야 하는 이유입니다.",
+      "analogies": [
+        "복제 불가 정리는 복사할 수 없는 마법의 문서와 같습니다 — 복사하려는 시도는 필연적으로 원본 내용을 변경하거나 파괴하며, 이는 자유롭게 복제할 수 있는 고전적 정보와 근본적으로 다릅니다.",
+        "녹음 대 라이브 공연으로 생각해보세요 — 공연을 경험(측정)할 수는 있지만, 라이브 경험 자체를 완벽하게 복제할 수는 없습니다."
+      ],
+      "commonMisconceptions": [
+        "복제 불가 정리는 알려진 상태의 복사본을 만들 수 없다는 것을 의미하지 않습니다 — 동일한 알려진 상태로 여러 큐비트를 준비할 수 있으며, 정리는 임의의 미지 상태에만 적용됩니다.",
+        "복제 불가 정리는 양자 텔레포테이션을 방해하지 않습니다 — 텔레포테이션은 상태를 복사하는 것이 아니라 한 큐비트에서 다른 큐비트로 이동(원본을 파괴)시킵니다."
+      ],
+      "keyTakeaways": [
+        "양자역학의 선형성으로 인해 임의의 미지 양자 상태를 완벽하게 복사하는 것은 불가능합니다.",
+        "복제 불가 정리는 양자 암호학의 보안 보장의 기초입니다.",
+        "양자 오류 수정은 상태를 복사하지 않고 얽힘을 사용하여 정보를 중복 인코딩함으로써 복제 불가를 우회합니다."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "복제 불가 정리가 근본적으로 의존하는 양자역학의 속성은 무엇입니까?",
+          "questionType": "multipleChoice",
+          "options": [
+            "중력",
+            "양자 진화의 선형성(유니터리성)",
+            "하이젠베르크 불확정성 원리",
+            "에너지 보존"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "복제 불가 정리는 양자역학의 선형성의 직접적인 결과입니다 — 유니터리 변환은 선형이며, 복제 연산은 이 선형성을 위반합니다.",
+          "difficultyLevel": 2
+        }
+      ]
+    },
+    "ja": {
+      "title": "複製不可能定理",
+      "shortDefinition": "複製不可能定理は、任意の未知の量子状態の同一コピーを作ることが不可能であることを示す、量子力学の線形性から生じる根本的な制約です。",
+      "detailedExplanation": "1982年にWootters、Zurek、Dieksによって証明された複製不可能定理は、いかなる量子操作も未知の量子状態を完全に複製できないことを示しています。もしそのような複製操作Uが存在するなら、すべての|ψ⟩に対してU|ψ⟩|0⟩ = |ψ⟩|ψ⟩を満たす必要がありますが、これは量子力学の線形性（ユニタリ操作）と矛盾します。証明はエレガントです：重ね合わせα|0⟩ + β|1⟩にUを適用すると、複製が要求するものとは異なる結果が得られます。この定理は深遠な結果をもたらします：量子鍵配送のセキュリティを保証し（盗聴者は量子ビットを妨害なく複写できない）、量子誤り訂正が単純な冗長性ではなくエンタングルメントを使用しなければならない理由です。",
+      "analogies": [
+        "複製不可能定理はコピーできない魔法の文書のようなものです — コピーしようとすると必然的に元の内容を変更または破壊し、これは自由に複製できる古典的情報とは根本的に異なります。",
+        "録音対ライブパフォーマンスと考えてください — パフォーマンスを体験（測定）することはできますが、ライブ体験そのものを完全に複製することはできません。"
+      ],
+      "commonMisconceptions": [
+        "複製不可能定理は既知の状態のコピーを作れないことを意味しません — 同じ既知の状態で複数の量子ビットを準備できます。定理は任意の未知の状態にのみ適用されます。",
+        "複製不可能定理は量子テレポーテーションを妨げません — テレポーテーションは状態をコピーするのではなく、ある量子ビットから別の量子ビットに移動（元を破壊）させます。"
+      ],
+      "keyTakeaways": [
+        "量子力学の線形性により、任意の未知の量子状態を完全にコピーすることは不可能です。",
+        "複製不可能定理は量子暗号のセキュリティ保証の基盤です。",
+        "量子誤り訂正は、状態をコピーせずにエンタングルメントを使用して情報を冗長にエンコードすることで複製不可能を回避します。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "複製不可能定理が根本的に依存する量子力学の性質はどれですか？",
+          "questionType": "multipleChoice",
+          "options": [
+            "重力",
+            "量子進化の線形性（ユニタリ性）",
+            "ハイゼンベルクの不確定性原理",
+            "エネルギー保存"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "複製不可能定理は量子力学の線形性の直接的な帰結です — ユニタリ変換は線形であり、複製操作はこの線形性に違反します。",
+          "difficultyLevel": 2
+        }
+      ]
+    },
+    "zh-Hans": {
+      "title": "不可克隆定理",
+      "shortDefinition": "不可克隆定理指出，不可能创建任意未知量子态的完全相同副本，这是源于量子力学线性性的根本限制。",
+      "detailedExplanation": "1982年由Wootters、Zurek和Dieks证明的不可克隆定理表明，没有量子操作能完美复制未知的量子态。如果存在这样的克隆操作U，它需要对所有|ψ⟩满足U|ψ⟩|0⟩ = |ψ⟩|ψ⟩，但这与量子力学的线性性（幺正操作）矛盾。证明很优雅：将U应用于叠加态α|0⟩ + β|1⟩会产生与克隆要求不同的结果。这个定理具有深远的后果：它保证了量子密钥分发的安全性（窃听者无法在不干扰的情况下复制量子比特），也是量子纠错必须使用纠缠而非简单冗余的原因。",
+      "analogies": [
+        "不可克隆定理就像一份无法复印的魔法文件——任何复制尝试都不可避免地会改变或破坏原始内容，这与可以自由复制的经典信息根本不同。",
+        "把它想象为现场演出与录音的区别——你可以体验（测量）演出，但无法完美复制现场体验本身。"
+      ],
+      "commonMisconceptions": [
+        "不可克隆定理并不意味着你不能创建已知状态的副本——你可以将多个量子比特准备在相同的已知状态中；该定理仅适用于任意未知状态。",
+        "不可克隆定理不会阻止量子隐形传态——隐形传态将状态从一个量子比特移动到另一个（销毁原始），而不是复制它。"
+      ],
+      "keyTakeaways": [
+        "由于量子力学的线性性，完美复制任意未知量子态是不可能的。",
+        "不可克隆定理是量子密码学安全保证的基础。",
+        "量子纠错通过使用纠缠冗余编码信息而非复制状态来绕过不可克隆限制。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "不可克隆定理根本上依赖于量子力学的哪个性质？",
+          "questionType": "multipleChoice",
+          "options": [
+            "引力",
+            "量子演化的线性性（幺正性）",
+            "海森堡不确定性原理",
+            "能量守恒"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "不可克隆定理是量子力学线性性的直接结果——幺正变换是线性的，克隆操作将违反这一线性性。",
+          "difficultyLevel": 2
+        }
+      ]
+    },
+    "de": {
+      "title": "No-Cloning-Theorem",
+      "shortDefinition": "Das No-Cloning-Theorem besagt, dass es unmöglich ist, eine identische Kopie eines beliebigen unbekannten Quantenzustands zu erstellen — eine fundamentale Einschränkung, die aus der Linearität der Quantenmechanik resultiert.",
+      "detailedExplanation": "Das 1982 von Wootters, Zurek und Dieks bewiesene No-Cloning-Theorem zeigt, dass keine Quantenoperation einen unbekannten Quantenzustand perfekt duplizieren kann. Wenn eine solche Klonoperation U existieren würde, müsste sie U|ψ⟩|0⟩ = |ψ⟩|ψ⟩ für alle |ψ⟩ erfüllen, aber dies widerspricht der Linearität der Quantenmechanik (unitäre Operationen). Der Beweis ist elegant: Die Anwendung von U auf eine Superposition α|0⟩ + β|1⟩ liefert ein anderes Ergebnis, als das Klonen erfordern würde. Dieses Theorem hat tiefgreifende Konsequenzen: Es garantiert die Sicherheit der Quantenschlüsselverteilung und ist der Grund, warum Quantenfehlerkorrektur Verschränkung statt einfacher Redundanz verwenden muss.",
+      "analogies": [
+        "Das No-Cloning-Theorem ist wie ein magisches Dokument, das nicht fotokopiert werden kann — jeder Versuch, es zu kopieren, verändert oder zerstört unvermeidlich den Originalinhalt, was sich grundlegend von klassischer Information unterscheidet.",
+        "Denken Sie an eine Live-Aufführung im Vergleich zu einer Aufnahme — Sie können die Aufführung erleben (messen), aber Sie können das Live-Erlebnis selbst nicht perfekt duplizieren."
+      ],
+      "commonMisconceptions": [
+        "Das No-Cloning-Theorem bedeutet NICHT, dass man keine Kopien BEKANNTER Zustände erstellen kann — man kann mehrere Qubits im gleichen bekannten Zustand präparieren; das Theorem gilt nur für beliebige unbekannte Zustände.",
+        "Das No-Cloning-Theorem verhindert NICHT die Quantenteleportation — Teleportation verschiebt einen Zustand von einem Qubit zu einem anderen (wobei das Original zerstört wird), anstatt ihn zu kopieren."
+      ],
+      "keyTakeaways": [
+        "Es ist unmöglich, einen beliebigen unbekannten Quantenzustand aufgrund der Linearität der Quantenmechanik perfekt zu kopieren.",
+        "Das No-Cloning-Theorem ist die Grundlage der Sicherheitsgarantien der Quantenkryptographie.",
+        "Quantenfehlerkorrektur umgeht das No-Cloning, indem sie Verschränkung nutzt, um Information redundant zu kodieren, ohne Zustände zu kopieren."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Auf welche Eigenschaft der Quantenmechanik stützt sich das No-Cloning-Theorem fundamental?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Gravitation",
+            "Linearität (Unitarität) der Quantenentwicklung",
+            "Heisenbergsche Unschärferelation",
+            "Energieerhaltung"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Das No-Cloning-Theorem ist eine direkte Folge der Linearität der Quantenmechanik — unitäre Transformationen sind linear, und eine Klonoperation würde diese Linearität verletzen.",
+          "difficultyLevel": 2
+        }
+      ]
+    },
+    "fr": {
+      "title": "Théorème de non-clonage",
+      "shortDefinition": "Le théorème de non-clonage stipule qu'il est impossible de créer une copie identique d'un état quantique inconnu arbitraire, une limitation fondamentale découlant de la linéarité de la mécanique quantique.",
+      "detailedExplanation": "Démontré par Wootters, Zurek et Dieks en 1982, le théorème de non-clonage montre qu'aucune opération quantique ne peut dupliquer parfaitement un état quantique inconnu. Si une telle opération de clonage U existait, elle devrait satisfaire U|ψ⟩|0⟩ = |ψ⟩|ψ⟩ pour tout |ψ⟩, mais cela contredit la linéarité de la mécanique quantique (opérations unitaires). La preuve est élégante : appliquer U à une superposition α|0⟩ + β|1⟩ donne un résultat différent de ce que le clonage exigerait. Ce théorème a des conséquences profondes : il garantit la sécurité de la distribution quantique de clés et c'est la raison pour laquelle la correction d'erreurs quantiques doit utiliser l'intrication plutôt que la simple redondance.",
+      "analogies": [
+        "Le théorème de non-clonage est comme un document magique qui ne peut pas être photocopié — toute tentative de copie altère ou détruit inévitablement le contenu original, ce qui est fondamentalement différent de l'information classique qui peut être librement dupliquée.",
+        "Pensez-y comme une performance musicale en direct par rapport à un enregistrement — vous pouvez vivre la performance (la mesurer), mais vous ne pouvez pas parfaitement dupliquer l'expérience en direct elle-même."
+      ],
+      "commonMisconceptions": [
+        "Le théorème de non-clonage ne signifie PAS que vous ne pouvez pas créer des copies d'états CONNUS — vous pouvez préparer plusieurs qubits dans le même état connu ; le théorème ne s'applique qu'aux états inconnus arbitraires.",
+        "Le théorème de non-clonage n'empêche PAS la téléportation quantique — la téléportation déplace un état d'un qubit à un autre (détruisant l'original) plutôt que de le copier."
+      ],
+      "keyTakeaways": [
+        "Il est impossible de copier parfaitement un état quantique inconnu arbitraire en raison de la linéarité de la mécanique quantique.",
+        "Le théorème de non-clonage est le fondement des garanties de sécurité de la cryptographie quantique.",
+        "La correction d'erreurs quantiques contourne le non-clonage en utilisant l'intrication pour encoder l'information de manière redondante sans copier les états."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Sur quelle propriété de la mécanique quantique le théorème de non-clonage repose-t-il fondamentalement ?",
+          "questionType": "multipleChoice",
+          "options": [
+            "La gravité",
+            "La linéarité (unitarité) de l'évolution quantique",
+            "Le principe d'incertitude de Heisenberg",
+            "La conservation de l'énergie"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Le théorème de non-clonage est une conséquence directe de la linéarité de la mécanique quantique — les transformations unitaires sont linéaires, et une opération de clonage violerait cette linéarité.",
+          "difficultyLevel": 2
+        }
+      ]
+    },
+    "es": {
+      "title": "Teorema de no clonación",
+      "shortDefinition": "El teorema de no clonación establece que es imposible crear una copia idéntica de un estado cuántico desconocido arbitrario, una limitación fundamental derivada de la linealidad de la mecánica cuántica.",
+      "detailedExplanation": "Demostrado por Wootters, Zurek y Dieks en 1982, el teorema de no clonación demuestra que ninguna operación cuántica puede duplicar perfectamente un estado cuántico desconocido. Si tal operación de clonación U existiera, necesitaría satisfacer U|ψ⟩|0⟩ = |ψ⟩|ψ⟩ para todo |ψ⟩, pero esto contradice la linealidad de la mecánica cuántica (operaciones unitarias). La demostración es elegante: aplicar U a una superposición α|0⟩ + β|1⟩ produce un resultado diferente al que la clonación requeriría. Este teorema tiene consecuencias profundas: garantiza la seguridad de la distribución cuántica de claves y es la razón por la que la corrección de errores cuánticos debe usar entrelazamiento en lugar de redundancia simple.",
+      "analogies": [
+        "El teorema de no clonación es como un documento mágico que no puede fotocopiarse — cualquier intento de copiarlo altera o destruye inevitablemente el contenido original, lo cual es fundamentalmente diferente de la información clásica que puede duplicarse libremente.",
+        "Piénsalo como una presentación musical en vivo versus una grabación — puedes experimentar la presentación (medirla), pero no puedes duplicar perfectamente la experiencia en vivo en sí."
+      ],
+      "commonMisconceptions": [
+        "El teorema de no clonación NO significa que no puedas crear copias de estados CONOCIDOS — puedes preparar múltiples qubits en el mismo estado conocido; el teorema solo aplica a estados desconocidos arbitrarios.",
+        "El teorema de no clonación NO previene la teleportación cuántica — la teleportación mueve un estado de un qubit a otro (destruyendo el original) en lugar de copiarlo."
+      ],
+      "keyTakeaways": [
+        "Es imposible copiar perfectamente un estado cuántico desconocido arbitrario debido a la linealidad de la mecánica cuántica.",
+        "El teorema de no clonación es la base de las garantías de seguridad de la criptografía cuántica.",
+        "La corrección de errores cuánticos evita el no clonación usando entrelazamiento para codificar información redundantemente sin copiar estados."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "¿De qué propiedad de la mecánica cuántica depende fundamentalmente el teorema de no clonación?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Gravedad",
+            "Linealidad (unitariedad) de la evolución cuántica",
+            "Principio de incertidumbre de Heisenberg",
+            "Conservación de energía"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "El teorema de no clonación es una consecuencia directa de la linealidad de la mecánica cuántica — las transformaciones unitarias son lineales, y una operación de clonación violaría esta linealidad.",
+          "difficultyLevel": 2
+        }
+      ]
+    }
+  },
+  "relatedFormulas": [
+    {
+      "latex": "U|\\psi\\rangle|0\\rangle \\neq |\\psi\\rangle|\\psi\\rangle \\text{ for all } |\\psi\\rangle",
+      "plainTextDescription": {
+        "en": "No unitary operation U can clone all quantum states",
+        "ko": "어떤 유니터리 연산 U도 모든 양자 상태를 복제할 수 없음"
+      },
+      "variables": [
+        {
+          "symbol": "U",
+          "meaning": {
+            "en": "Hypothetical cloning unitary operation",
+            "ko": "가상의 복제 유니터리 연산"
+          }
+        },
+        {
+          "symbol": "|ψ⟩",
+          "meaning": {
+            "en": "Arbitrary unknown quantum state",
+            "ko": "임의의 미지 양자 상태"
+          }
+        }
+      ]
+    }
+  ],
+  "visualizationType": "circuitDiagram",
+  "verifiedBy": {
+    "verifierName": "Eunmin Park",
+    "verifierCredentials": "IEEE Member, Quantum Computing Educator",
+    "verificationDate": "2026-04-07",
+    "reviewedSources": [
+      "Nielsen & Chuang (2010)",
+      "Wootters & Zurek (1982)"
+    ],
+    "confidenceLevel": "undisputed"
+  },
+  "lastReviewed": "2026-04-07",
+  "citationReferences": [
+    "Wootters, W. K., & Zurek, W. H. (1982). A single quantum cannot be cloned. Nature, 299(5886), 802-803.",
+    "Nielsen, M. A., & Chuang, I. L. (2010). Quantum Computation and Quantum Information. Cambridge University Press."
+  ],
+  "certaintyNote": "Extracted 2026-12-20 from the production KB, text unchanged; verifiedBy is the owner's earlier record and is not updated by this pass. Source cross-check 2026-12-20 (automated, sources opened that day; details in docs/KB-SOURCE-LOG.md): statement and Wootters & Zurek record supported (Crossref; Stanford SEP qt-entangle; Preskill Ph229 ch. 4; MIT OCW 8.05; Watrous arXiv:2507.11536). Dieks 1982 seen by citation only."
+}

@@ -4,7 +4,7 @@ Stdlib only; exits non-zero on violation.
 
   python3 tests/test_kb_wiki.py
 
-Covers: building the wiki from fixtures/kb-examples (12 concepts, one source
+Covers: building the wiki from fixtures/kb-examples (every bundled concept, one source
 each), links through shared term pages and shared DOI pages, the gate
 (verified text accepted; misconception, fabricated-citation and low-overlap
 text queued as unverified with reasons, never ingested), the optional NLI
@@ -31,6 +31,9 @@ def check(cond: bool, msg: str) -> None:
         failures.append(msg)
 
 
+N_KB = len(list((REPO / "fixtures" / "kb-examples").glob("*.json")))
+
+
 def kb_text(kw: KBWiki, cid: str) -> str:
     return kw.entries[cid]["translations"]["en"]["detailedExplanation"]
 
@@ -39,24 +42,27 @@ def build_tests() -> None:
     kw = KBWiki(nli=False).build()
     pages = {p.slug: p for p in kw.store.list_pages(DEFAULT_BANK_ID)}
     check(kw.wiki.bank_id == "hg:wiki:kb", "bank id must be hg:wiki:kb")
-    check(len(kw.entries) == 12, f"expected 12 KB concepts, got {len(kw.entries)}")
-    check(len(kw.accepted) == 12 and not kw.unverified,
-          f"all 12 verified concepts must pass the gate, unverified: "
+    # The KB grows (docs/KB-SOURCE-LOG.md), so the count is read from the
+    # directory; the original 12 are a floor and every bundled entry must pass.
+    check(len(kw.entries) == N_KB >= 12, f"expected {N_KB} KB concepts, got {len(kw.entries)}")
+    check(len(kw.accepted) == N_KB and not kw.unverified,
+          f"every bundled concept must pass the gate, unverified: "
           f"{[(r.candidate_id, r.reasons) for r in kw.unverified]}")
     sources = sorted(s for s in pages if s.startswith("source-"))
     check(sources == sorted("source-" + cid for cid in kw.entries),
           f"one source page per concept (source_id = concept id), got {sources}")
     c = kw.counts()
-    check(c["doi_pages"] == 12, f"expected 12 distinct DOI pages, got {c['doi_pages']}")
+    check(c["doi_pages"] >= 12, f"expected at least 12 distinct DOI pages, got {c['doi_pages']}")
     # Rebuild is idempotent (unchanged sources skipped by hash).
     before = {s: p.content_hash for s, p in pages.items()}
     kw.build()
     after = {p.slug: p.content_hash for p in kw.store.list_pages(DEFAULT_BANK_ID)}
     check(before == after, "re-ingesting unchanged sources must not change any page")
 
-    # Shared DOI: Qubit and Superposition both cite Nielsen & Chuang.
+    # Shared DOI: Qubit and Superposition both cite Nielsen & Chuang (later
+    # entries such as oracle and phase_kickback may cite it too).
     nc = pages.get("doi-10-1017-cbo9780511976667")
-    check(nc is not None and set(nc.sources) == {"qubit", "superposition"},
+    check(nc is not None and {"qubit", "superposition"} <= set(nc.sources),
           f"N&C DOI page must carry notes from qubit and superposition, got {nc and nc.sources}")
     check(nc is not None and {"source-qubit", "source-superposition"} <= set(nc.links),
           "N&C DOI page must link both concept sources")
@@ -82,7 +88,7 @@ def build_tests() -> None:
 
     # Non-en build uses that locale's titles and still passes the gate.
     ko = KBWiki(locale="ko", nli=False).build()
-    check(len(ko.accepted) == 12 and not ko.unverified, "ko build: all 12 must pass")
+    check(len(ko.accepted) == N_KB and not ko.unverified, "ko build: every concept must pass")
     check(ko.store.get_page(DEFAULT_BANK_ID, "source-qubit").title == "큐비트",
           "ko build: source titles come from the ko block")
 
@@ -207,8 +213,8 @@ def cli_tests() -> None:
 
     r = run("build", "--json")
     out = json.loads(r.stdout) if r.returncode == 0 else {}
-    check(r.returncode == 0 and out.get("counts", {}).get("source_pages") == 12
-          and out["counts"]["unverified"] == 0 and "## Sources (12)" in out.get("index", ""),
+    check(r.returncode == 0 and out.get("counts", {}).get("source_pages") == N_KB
+          and out["counts"]["unverified"] == 0 and f"## Sources ({N_KB})" in out.get("index", ""),
           f"cli build --json failed: {r.returncode} {r.stderr[-300:]}")
     r = run("lint")
     check(r.returncode == 0 and "lint issues:" in r.stdout and "unverified queue 0" in r.stdout,
@@ -241,7 +247,7 @@ def zero_dependency_tests() -> None:
         "from reference.kb_wiki import KBWiki, nli_available\n"
         "assert not nli_available()\n"
         "kw = KBWiki().build()\n"
-        "assert kw.counts()['source_pages'] == 12\n"
+        f"assert kw.counts()['source_pages'] == {N_KB}\n"
         "assert kw.propose(kw.concept_text(kw.entries['qubit'])).scores['nli'] == 'unavailable'\n"
         "print('ok', m.__version__)\n"
     )

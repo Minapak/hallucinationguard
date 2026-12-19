@@ -19,7 +19,9 @@ concurrency:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    # Pinned: ubuntu-latest moved to 26.04, which has no CPython 3.9 build for
+    # setup-python (the 2026-12-10 run failed at that step, before any test ran).
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         python-version: ["3.9", "3.14"]

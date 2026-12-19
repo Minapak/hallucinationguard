@@ -1,0 +1,309 @@
+{
+  "id": "oracle",
+  "certainty": "established",
+  "certaintyNote": "Graded 2026-07-10 (human sign-off): established — oracle (black-box) model and query complexity per Nielsen & Chuang (2010) §1.4.3–§1.4.4 and §6.1 (Grover), and Preskill Ph219. Pending human grading. Extracted 2026-12-20 from the production KB, text unchanged; verifiedBy is the owner's earlier record and is not updated by this pass. Source cross-check 2026-12-20 (automated, sources opened that day; details in docs/KB-SOURCE-LOG.md): query gate, phase oracle and query complexity supported (Preskill Ph229 ch. 6; Stanford SEP qt-quantcomp; MIT OCW 18.435J lecture 5; Watrous arXiv:2507.11536).",
+  "sourceRef": "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), doi:10.1017/CBO9780511976667",
+  "category": "algorithms",
+  "difficultyLevel": 3,
+  "prerequisites": [
+    "superposition",
+    "basis_state"
+  ],
+  "translations": {
+    "en": {
+      "title": "Oracle",
+      "shortDefinition": "An oracle is a black-box subroutine, implemented as a unitary, that lets a quantum algorithm evaluate a function f(x) — including on inputs in superposition — while its internal workings are treated as unknown.",
+      "detailedExplanation": "Many quantum algorithms are analyzed in the oracle (black-box) model: the algorithm is given access to a function f only through queries to a unitary Uf, most commonly defined by Uf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩, where ⊕ is addition modulo 2. This construction keeps the input register |x⟩ intact and writes f(x) reversibly into the output register, which is required because all quantum operations (other than measurement) must be unitary and therefore reversible. The power of a quantum oracle is that it can be queried on a superposition of inputs: applying Uf to Σₓ αₓ|x⟩|y⟩ evaluates f coherently across all branches in a single query. Crucially, this alone does not hand you all the values of f — reading them out would collapse the state. Algorithms such as Deutsch–Jozsa and Grover's search combine oracle queries with interference to extract a global property of f (or to amplify a marked item) using far fewer queries than any classical strategy. Query complexity — the number of oracle calls needed — is the standard way these speedups are stated and proved. A common variant is the phase oracle, which flips the sign of marked states: Uf|x⟩ = (−1)^f(x)|x⟩.",
+      "analogies": [
+        "An oracle is like a magic answer box: you slide a question card in, and it stamps YES or NO on the card — but you can never open the box to see how it decides. The quantum trick is that you may slide in a whole blended stack of question cards in one go; the box stamps the entire blend at once. The cleverness comes afterward, when interference turns those blended stamps into one readable answer.",
+        "It is like a taste-tester behind a curtain: you pass dishes through and get a thumbs-up or thumbs-down without ever learning the recipe of the tester's judgment. Algorithm designers count how few dishes they must pass through — that is query complexity."
+      ],
+      "commonMisconceptions": [
+        "Querying an oracle on a superposition of all inputs does NOT reveal all values of f — measuring right after one query yields a single random input-output pair. The advantage only materializes when interference is used to extract a global property of f.",
+        "An oracle is not a mysterious device someone hands you for free — in a real program it is a concrete reversible circuit you must build, and its gate cost counts toward the actual runtime even though the query model treats it as one step.",
+        "Oracle separations do not automatically prove real-world speedups: a query-complexity advantage is relative to black-box access, which is why such results are stated carefully rather than as blanket claims about all computation."
+      ],
+      "keyTakeaways": [
+        "The standard (bit-flip) oracle is the unitary Uf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩, which evaluates f reversibly without destroying the input.",
+        "Oracles can be queried on superpositions, evaluating f coherently across all branches in one call.",
+        "Query complexity — how many oracle calls are needed — is the yardstick for oracle-based quantum speedups (e.g., Deutsch–Jozsa, Grover).",
+        "The phase-oracle variant Uf|x⟩ = (−1)^f(x)|x⟩ marks solutions in the sign of the amplitude, ready for interference-based amplification."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "In the standard oracle Uf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩, why is f(x) written into a separate register using XOR instead of simply replacing the input with f(x)?",
+          "questionType": "multipleChoice",
+          "options": [
+            "To make the circuit run faster",
+            "Because quantum operations must be unitary (reversible), and overwriting the input would be irreversible for non-invertible f",
+            "Because qubits cannot store function values",
+            "To prevent the oracle from being queried twice"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "All quantum gates are unitary and hence reversible. If f is not one-to-one, mapping |x⟩ directly to |f(x)⟩ would merge distinct inputs and could not be undone. The XOR construction keeps |x⟩ and makes Uf its own inverse, guaranteeing reversibility for any f.",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "ko": {
+      "title": "오라클",
+      "shortDefinition": "오라클은 유니터리로 구현된 블랙박스 서브루틴으로, 양자 알고리즘이 함수 f(x)를 — 중첩된 입력에 대해서도 — 평가할 수 있게 하며, 그 내부 동작은 알 수 없는 것으로 취급됩니다.",
+      "detailedExplanation": "많은 양자 알고리즘은 오라클(블랙박스) 모델로 분석됩니다: 알고리즘은 유니터리 Uf에 대한 질의를 통해서만 함수 f에 접근할 수 있으며, 가장 일반적인 정의는 Uf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩입니다. 여기서 ⊕는 2를 법으로 하는 덧셈입니다. 이 구성은 입력 레지스터 |x⟩를 그대로 유지하면서 f(x)를 출력 레지스터에 가역적으로 기록합니다. 측정을 제외한 모든 양자 연산은 유니터리, 즉 가역이어야 하므로 이 방식이 필요합니다. 양자 오라클의 힘은 중첩된 입력에 대해 질의할 수 있다는 데 있습니다: Σₓ αₓ|x⟩|y⟩에 Uf를 적용하면 단 한 번의 질의로 모든 분기에 걸쳐 f가 결맞게 평가됩니다. 결정적으로, 이것만으로 f의 모든 값을 손에 넣는 것은 아닙니다 — 읽어내려는 순간 상태가 붕괴합니다. 도이치-조사 알고리즘이나 그로버 탐색 같은 알고리즘은 오라클 질의를 간섭과 결합하여, 어떤 고전적 전략보다 훨씬 적은 질의로 f의 전역적 성질을 추출하거나 표시된 항목을 증폭합니다. 질의 복잡도 — 필요한 오라클 호출 횟수 — 는 이러한 속도 향상을 진술하고 증명하는 표준 방식입니다. 흔한 변형으로 표시된 상태의 부호를 뒤집는 위상 오라클이 있습니다: Uf|x⟩ = (−1)^f(x)|x⟩.",
+      "analogies": [
+        "오라클은 마법의 대답 상자와 같습니다: 질문 카드를 밀어 넣으면 카드에 '예' 또는 '아니오' 도장을 찍어 줍니다 — 하지만 상자를 열어 어떻게 판단하는지 볼 수는 없습니다. 양자적 요령은 섞어 놓은 질문 카드 뭉치 전체를 한 번에 밀어 넣을 수 있다는 것입니다. 상자는 그 섞인 뭉치 전체에 한꺼번에 도장을 찍습니다. 영리한 부분은 그 다음입니다 — 간섭이 그 섞인 도장들을 읽을 수 있는 하나의 답으로 바꿔 줍니다.",
+        "커튼 뒤의 맛 감별사와 같습니다: 요리를 건네면 엄지척 또는 엄지 다운을 받지만, 감별사의 판단 비법은 결코 알 수 없습니다. 알고리즘 설계자는 요리를 몇 번이나 건네야 하는지를 셉니다 — 그것이 질의 복잡도입니다."
+      ],
+      "commonMisconceptions": [
+        "모든 입력의 중첩에 대해 오라클에 질의해도 f의 모든 값이 드러나지 않습니다 — 한 번의 질의 직후 측정하면 무작위의 입력-출력 쌍 하나만 나옵니다. 이점은 간섭을 사용해 f의 전역적 성질을 추출할 때에만 실현됩니다.",
+        "오라클은 누군가가 공짜로 건네주는 신비한 장치가 아닙니다 — 실제 프로그램에서는 직접 구축해야 하는 구체적인 가역 회로이며, 질의 모델에서는 한 단계로 취급되더라도 게이트 비용은 실제 실행 시간에 포함됩니다.",
+        "오라클 분리가 곧바로 현실 세계의 속도 향상을 증명하는 것은 아닙니다: 질의 복잡도 이점은 블랙박스 접근에 상대적인 것이므로, 이러한 결과는 모든 계산에 대한 포괄적 주장이 아니라 신중하게 진술됩니다."
+      ],
+      "keyTakeaways": [
+        "표준(비트 반전) 오라클은 유니터리 Uf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩로, 입력을 파괴하지 않고 f를 가역적으로 평가합니다.",
+        "오라클은 중첩에 대해 질의할 수 있어 한 번의 호출로 모든 분기에서 f를 결맞게 평가합니다.",
+        "질의 복잡도 — 필요한 오라클 호출 횟수 — 는 오라클 기반 양자 속도 향상(예: 도이치-조사, 그로버)의 척도입니다.",
+        "위상 오라클 변형 Uf|x⟩ = (−1)^f(x)|x⟩는 해를 진폭의 부호에 표시하여 간섭 기반 증폭에 사용할 수 있게 합니다."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "표준 오라클 Uf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩에서 입력을 f(x)로 바로 대체하지 않고 XOR을 사용해 별도의 레지스터에 f(x)를 기록하는 이유는 무엇입니까?",
+          "questionType": "multipleChoice",
+          "options": [
+            "회로를 더 빠르게 실행하기 위해",
+            "양자 연산은 유니터리(가역)여야 하는데, 역함수가 없는 f에 대해 입력을 덮어쓰면 비가역이 되기 때문",
+            "큐비트는 함수 값을 저장할 수 없기 때문",
+            "오라클이 두 번 질의되는 것을 막기 위해"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "모든 양자 게이트는 유니터리이므로 가역입니다. f가 일대일이 아니면 |x⟩를 곧바로 |f(x)⟩로 보내는 것은 서로 다른 입력을 합쳐 버려 되돌릴 수 없습니다. XOR 구성은 |x⟩를 유지하고 Uf가 자기 자신의 역이 되게 하여 어떤 f에 대해서도 가역성을 보장합니다.",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "ja": {
+      "title": "オラクル",
+      "shortDefinition": "オラクルとは、ユニタリとして実装されたブラックボックスのサブルーチンであり、量子アルゴリズムが関数f(x)を — 重ね合わせの入力に対しても — 評価できるようにするもので、その内部の仕組みは未知として扱われます。",
+      "detailedExplanation": "多くの量子アルゴリズムはオラクル（ブラックボックス）モデルで解析されます：アルゴリズムはユニタリUfへのクエリを通じてのみ関数fにアクセスでき、最も一般的な定義はUf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩です。ここで⊕は2を法とする加算です。この構成は入力レジスタ|x⟩をそのまま保ち、f(x)を出力レジスタに可逆的に書き込みます。測定を除くすべての量子操作はユニタリすなわち可逆でなければならないため、この形が必要なのです。量子オラクルの力は、重ね合わせの入力に対してクエリできることにあります：Σₓ αₓ|x⟩|y⟩にUfを適用すると、たった一回のクエリですべての分岐にわたってfがコヒーレントに評価されます。決定的に重要なのは、これだけではfのすべての値が手に入らないことです — 読み出そうとすれば状態が収縮します。ドイチュ＝ジョザやグローバー探索のようなアルゴリズムは、オラクルへのクエリを干渉と組み合わせ、どんな古典的戦略よりもはるかに少ないクエリでfの大域的性質を抽出したり、マークされた項目を増幅したりします。クエリ計算量 — 必要なオラクル呼び出しの回数 — は、こうした高速化を述べ、証明する標準的な方法です。よくある変種として、マークされた状態の符号を反転させる位相オラクルがあります：Uf|x⟩ = (−1)^f(x)|x⟩。",
+      "analogies": [
+        "オラクルは魔法の答え箱のようなものです：質問カードを差し込むと、カードに「はい」か「いいえ」のスタンプを押してくれます — でも箱を開けて、どうやって決めているのかを見ることはできません。量子の技は、混ぜ合わせた質問カードの束を丸ごと一度に差し込めることです。箱はその混ざった束全体に一度にスタンプを押します。賢いのはその後です — 干渉が、混ざったスタンプを読み取れる一つの答えに変えてくれるのです。",
+        "カーテンの向こうの味見役のようなものです：料理を渡すと親指を上げるか下げるかで答えてくれますが、その判断のレシピを知ることは決してできません。アルゴリズム設計者は、料理を何皿渡せば済むかを数えます — それがクエリ計算量です。"
+      ],
+      "commonMisconceptions": [
+        "すべての入力の重ね合わせでオラクルにクエリしても、fのすべての値が明らかになるわけではありません — 一回のクエリの直後に測定すると、ランダムな入出力ペアが一つ得られるだけです。優位性は、干渉を使ってfの大域的性質を抽出するときにのみ実現します。",
+        "オラクルは誰かがただでくれる謎の装置ではありません — 実際のプログラムでは自分で構築しなければならない具体的な可逆回路であり、クエリモデルでは一ステップとして扱われても、そのゲートコストは実際の実行時間に含まれます。",
+        "オラクル分離が自動的に実世界での高速化を証明するわけではありません：クエリ計算量の優位性はブラックボックスアクセスに相対的なものであり、だからこそこうした結果は、すべての計算についての包括的な主張としてではなく慎重に述べられます。"
+      ],
+      "keyTakeaways": [
+        "標準（ビット反転）オラクルはユニタリUf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩であり、入力を破壊せずにfを可逆的に評価します。",
+        "オラクルは重ね合わせに対してクエリでき、一回の呼び出しですべての分岐にわたってfをコヒーレントに評価します。",
+        "クエリ計算量 — 必要なオラクル呼び出し回数 — は、オラクルに基づく量子高速化（例：ドイチュ＝ジョザ、グローバー）の物差しです。",
+        "位相オラクルの変種Uf|x⟩ = (−1)^f(x)|x⟩は、解を振幅の符号にマークし、干渉に基づく増幅に備えます。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "標準オラクルUf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩において、入力を単にf(x)で置き換えるのではなく、XORを使って別のレジスタにf(x)を書き込むのはなぜですか？",
+          "questionType": "multipleChoice",
+          "options": [
+            "回路をより速く実行するため",
+            "量子操作はユニタリ（可逆）でなければならず、逆関数を持たないfに対して入力を上書きすると不可逆になるため",
+            "量子ビットは関数値を保存できないため",
+            "オラクルが二回クエリされるのを防ぐため"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "すべての量子ゲートはユニタリであり、したがって可逆です。fが一対一でない場合、|x⟩を直接|f(x)⟩に写すと異なる入力が合流してしまい、元に戻せません。XOR構成は|x⟩を保ち、Ufを自分自身の逆にすることで、どんなfに対しても可逆性を保証します。",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "zh-Hans": {
+      "title": "预言机（Oracle）",
+      "shortDefinition": "预言机是一个以幺正算子实现的黑盒子程序，它让量子算法能够求值函数f(x)——包括对处于叠加态的输入——而其内部工作原理被视为未知。",
+      "detailedExplanation": "许多量子算法都在预言机（黑盒）模型中进行分析：算法只能通过对幺正算子Uf的查询来访问函数f，最常见的定义是Uf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩，其中⊕是模2加法。这种构造保持输入寄存器|x⟩不变，并把f(x)可逆地写入输出寄存器——这是必需的，因为除测量外的所有量子操作都必须是幺正的、因而可逆的。量子预言机的威力在于可以对输入的叠加态进行查询：把Uf作用于Σₓ αₓ|x⟩|y⟩，一次查询就能在所有分支上相干地求值f。关键在于，仅凭这一点并不能得到f的所有取值——试图读出它们会使状态坍缩。Deutsch–Jozsa算法和Grover搜索等算法把预言机查询与干涉结合起来，用远少于任何经典策略的查询次数提取f的全局性质（或放大被标记的项）。查询复杂度——所需的预言机调用次数——是陈述和证明这类加速的标准方式。一个常见变体是相位预言机，它翻转被标记状态的符号：Uf|x⟩ = (−1)^f(x)|x⟩。",
+      "analogies": [
+        "预言机就像一个魔法答题箱：你把问题卡片塞进去，它就在卡片上盖'是'或'否'的印章——但你永远不能打开箱子看它是怎么决定的。量子的妙处在于，你可以一次塞进一整叠混合在一起的问题卡片；箱子会一次性给整叠混合卡片盖章。聪明的部分在后面——干涉会把那些混合的印章变成一个能读出来的答案。",
+        "它像帘子后面的品菜师：你把菜递进去，得到点赞或差评，却永远学不到评判的秘方。算法设计者数的是最少要递多少道菜——这就是查询复杂度。"
+      ],
+      "commonMisconceptions": [
+        "对所有输入的叠加态查询预言机并不能揭示f的所有取值——一次查询后立即测量只会得到一个随机的输入-输出对。只有利用干涉提取f的全局性质时，优势才会显现。",
+        "预言机不是别人白送给你的神秘设备——在真实程序中它是你必须亲手构建的具体可逆电路，即使查询模型把它当作一步，其门电路成本也计入实际运行时间。",
+        "预言机分离并不自动证明现实世界的加速：查询复杂度优势是相对于黑盒访问而言的，因此这类结果的表述都很谨慎，而不是对所有计算的笼统断言。"
+      ],
+      "keyTakeaways": [
+        "标准（比特翻转）预言机是幺正算子Uf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩，它在不破坏输入的情况下可逆地求值f。",
+        "预言机可以对叠加态查询，一次调用即可在所有分支上相干地求值f。",
+        "查询复杂度——所需的预言机调用次数——是预言机型量子加速（如Deutsch–Jozsa、Grover）的度量标准。",
+        "相位预言机变体Uf|x⟩ = (−1)^f(x)|x⟩把解标记在振幅的符号上，为基于干涉的放大做好准备。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "在标准预言机Uf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩中，为什么用XOR把f(x)写入单独的寄存器，而不是直接把输入替换为f(x)？",
+          "questionType": "multipleChoice",
+          "options": [
+            "为了让电路运行得更快",
+            "因为量子操作必须是幺正的（可逆的），而对不可逆的f直接覆盖输入将是不可逆操作",
+            "因为量子比特无法存储函数值",
+            "为了防止预言机被查询两次"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "所有量子门都是幺正的，因而可逆。如果f不是一一对应的，把|x⟩直接映射到|f(x)⟩会把不同的输入合并，无法撤销。XOR构造保留了|x⟩，并使Uf成为自身的逆，从而对任何f都保证可逆性。",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "de": {
+      "title": "Orakel",
+      "shortDefinition": "Ein Orakel ist eine als Unitär implementierte Blackbox-Subroutine, mit der ein Quantenalgorithmus eine Funktion f(x) auswerten kann — auch auf Eingaben in Superposition —, während ihr Innenleben als unbekannt behandelt wird.",
+      "detailedExplanation": "Viele Quantenalgorithmen werden im Orakel-(Blackbox-)Modell analysiert: Der Algorithmus erhält Zugriff auf eine Funktion f nur über Anfragen an ein Unitär Uf, am häufigsten definiert durch Uf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩, wobei ⊕ die Addition modulo 2 ist. Diese Konstruktion lässt das Eingaberegister |x⟩ intakt und schreibt f(x) reversibel in das Ausgaberegister — notwendig, weil alle Quantenoperationen (außer der Messung) unitär und damit reversibel sein müssen. Die Stärke eines Quantenorakels liegt darin, dass es auf einer Superposition von Eingaben abgefragt werden kann: Wendet man Uf auf Σₓ αₓ|x⟩|y⟩ an, wird f in einer einzigen Anfrage kohärent über alle Zweige ausgewertet. Entscheidend ist: Das allein liefert nicht alle Werte von f — ein Auslesen würde den Zustand kollabieren. Algorithmen wie Deutsch–Jozsa und Grovers Suche kombinieren Orakelanfragen mit Interferenz, um eine globale Eigenschaft von f zu extrahieren (oder ein markiertes Element zu verstärken), und zwar mit weit weniger Anfragen als jede klassische Strategie. Die Anfragekomplexität — die Zahl der nötigen Orakelaufrufe — ist die Standardform, in der solche Beschleunigungen formuliert und bewiesen werden. Eine verbreitete Variante ist das Phasenorakel, das das Vorzeichen markierter Zustände umkehrt: Uf|x⟩ = (−1)^f(x)|x⟩.",
+      "analogies": [
+        "Ein Orakel ist wie eine magische Antwortkiste: Man schiebt eine Fragekarte hinein, und sie stempelt JA oder NEIN auf die Karte — aber man kann die Kiste nie öffnen, um zu sehen, wie sie entscheidet. Der Quantentrick ist, dass man einen ganzen vermischten Stapel Fragekarten auf einmal hineinschieben darf; die Kiste stempelt die gesamte Mischung in einem Zug. Das Kluge kommt danach, wenn Interferenz diese vermischten Stempel in eine einzige lesbare Antwort verwandelt.",
+        "Es ist wie ein Vorkoster hinter einem Vorhang: Man reicht Gerichte durch und bekommt Daumen hoch oder Daumen runter, ohne je das Rezept seines Urteils zu erfahren. Algorithmendesigner zählen, wie wenige Gerichte sie durchreichen müssen — das ist die Anfragekomplexität."
+      ],
+      "commonMisconceptions": [
+        "Eine Orakelanfrage auf der Superposition aller Eingaben enthüllt NICHT alle Werte von f — misst man direkt nach einer Anfrage, erhält man ein einziges zufälliges Eingabe-Ausgabe-Paar. Der Vorteil entsteht erst, wenn Interferenz genutzt wird, um eine globale Eigenschaft von f zu extrahieren.",
+        "Ein Orakel ist kein mysteriöses Gerät, das man geschenkt bekommt — in einem echten Programm ist es ein konkreter reversibler Schaltkreis, den man bauen muss, und seine Gatterkosten zählen zur tatsächlichen Laufzeit, auch wenn das Anfragemodell es als einen Schritt behandelt.",
+        "Orakel-Separationen beweisen nicht automatisch Beschleunigungen in der realen Welt: Ein Anfragekomplexitätsvorteil ist relativ zum Blackbox-Zugriff, weshalb solche Ergebnisse sorgfältig formuliert werden und keine Pauschalaussagen über alle Berechnungen sind."
+      ],
+      "keyTakeaways": [
+        "Das Standard-(Bitflip-)Orakel ist das Unitär Uf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩, das f reversibel auswertet, ohne die Eingabe zu zerstören.",
+        "Orakel können auf Superpositionen abgefragt werden und werten f in einem Aufruf kohärent über alle Zweige aus.",
+        "Die Anfragekomplexität — wie viele Orakelaufrufe nötig sind — ist der Maßstab für orakelbasierte Quantenbeschleunigungen (z. B. Deutsch–Jozsa, Grover).",
+        "Die Phasenorakel-Variante Uf|x⟩ = (−1)^f(x)|x⟩ markiert Lösungen im Vorzeichen der Amplitude, bereit für interferenzbasierte Verstärkung."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Warum wird im Standardorakel Uf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩ der Wert f(x) per XOR in ein separates Register geschrieben, statt die Eingabe einfach durch f(x) zu ersetzen?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Damit der Schaltkreis schneller läuft",
+            "Weil Quantenoperationen unitär (reversibel) sein müssen und das Überschreiben der Eingabe für nicht-invertierbare f irreversibel wäre",
+            "Weil Qubits keine Funktionswerte speichern können",
+            "Um zu verhindern, dass das Orakel zweimal abgefragt wird"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Alle Quantengatter sind unitär und damit reversibel. Ist f nicht injektiv, würde die direkte Abbildung von |x⟩ auf |f(x)⟩ verschiedene Eingaben zusammenführen und ließe sich nicht rückgängig machen. Die XOR-Konstruktion erhält |x⟩ und macht Uf zu seinem eigenen Inversen, was Reversibilität für jedes f garantiert.",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "fr": {
+      "title": "Oracle",
+      "shortDefinition": "Un oracle est une sous-routine boîte noire, implémentée comme un opérateur unitaire, qui permet à un algorithme quantique d'évaluer une fonction f(x) — y compris sur des entrées en superposition — tandis que son fonctionnement interne est traité comme inconnu.",
+      "detailedExplanation": "De nombreux algorithmes quantiques sont analysés dans le modèle de l'oracle (boîte noire) : l'algorithme n'accède à une fonction f que par des requêtes à un unitaire Uf, le plus souvent défini par Uf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩, où ⊕ est l'addition modulo 2. Cette construction garde le registre d'entrée |x⟩ intact et écrit f(x) de manière réversible dans le registre de sortie — ce qui est nécessaire, car toutes les opérations quantiques (hormis la mesure) doivent être unitaires, donc réversibles. La puissance d'un oracle quantique tient à ce qu'il peut être interrogé sur une superposition d'entrées : appliquer Uf à Σₓ αₓ|x⟩|y⟩ évalue f de façon cohérente sur toutes les branches en une seule requête. Point crucial : cela seul ne vous livre pas toutes les valeurs de f — les lire effondrerait l'état. Des algorithmes comme Deutsch–Jozsa et la recherche de Grover combinent les requêtes à l'oracle avec l'interférence pour extraire une propriété globale de f (ou amplifier un élément marqué) avec bien moins de requêtes que toute stratégie classique. La complexité en requêtes — le nombre d'appels à l'oracle nécessaires — est la manière standard d'énoncer et de prouver ces accélérations. Une variante courante est l'oracle de phase, qui inverse le signe des états marqués : Uf|x⟩ = (−1)^f(x)|x⟩.",
+      "analogies": [
+        "Un oracle est comme une boîte à réponses magique : on glisse une carte-question dedans, et elle tamponne OUI ou NON sur la carte — mais on ne peut jamais ouvrir la boîte pour voir comment elle décide. L'astuce quantique, c'est qu'on peut glisser d'un coup toute une pile mélangée de cartes-questions ; la boîte tamponne tout le mélange en une fois. L'ingéniosité vient ensuite, quand l'interférence transforme ces tampons mélangés en une seule réponse lisible.",
+        "C'est comme un goûteur derrière un rideau : on lui passe des plats et on reçoit un pouce levé ou baissé, sans jamais apprendre la recette de son jugement. Les concepteurs d'algorithmes comptent le nombre minimal de plats à passer — c'est la complexité en requêtes."
+      ],
+      "commonMisconceptions": [
+        "Interroger un oracle sur la superposition de toutes les entrées ne révèle PAS toutes les valeurs de f — mesurer juste après une requête donne une seule paire entrée-sortie aléatoire. L'avantage ne se matérialise que lorsque l'interférence sert à extraire une propriété globale de f.",
+        "Un oracle n'est pas un appareil mystérieux offert gratuitement — dans un vrai programme, c'est un circuit réversible concret qu'il faut construire, et son coût en portes compte dans le temps d'exécution réel, même si le modèle de requêtes le traite comme une seule étape.",
+        "Les séparations par oracle ne prouvent pas automatiquement des accélérations dans le monde réel : un avantage en complexité de requêtes est relatif à l'accès boîte noire, c'est pourquoi ces résultats sont énoncés avec précaution plutôt que comme des affirmations générales sur tout calcul."
+      ],
+      "keyTakeaways": [
+        "L'oracle standard (à bascule de bit) est l'unitaire Uf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩, qui évalue f de manière réversible sans détruire l'entrée.",
+        "Les oracles peuvent être interrogés sur des superpositions, évaluant f de façon cohérente sur toutes les branches en un seul appel.",
+        "La complexité en requêtes — le nombre d'appels à l'oracle nécessaires — est l'étalon des accélérations quantiques à base d'oracle (par exemple Deutsch–Jozsa, Grover).",
+        "La variante oracle de phase Uf|x⟩ = (−1)^f(x)|x⟩ marque les solutions dans le signe de l'amplitude, prêtes pour une amplification par interférence."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Dans l'oracle standard Uf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩, pourquoi f(x) est-il écrit dans un registre séparé via XOR au lieu de simplement remplacer l'entrée par f(x) ?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Pour que le circuit s'exécute plus vite",
+            "Parce que les opérations quantiques doivent être unitaires (réversibles), et écraser l'entrée serait irréversible pour une f non inversible",
+            "Parce que les qubits ne peuvent pas stocker de valeurs de fonction",
+            "Pour empêcher que l'oracle soit interrogé deux fois"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Toutes les portes quantiques sont unitaires, donc réversibles. Si f n'est pas injective, envoyer directement |x⟩ sur |f(x)⟩ fusionnerait des entrées distinctes et ne pourrait pas être annulé. La construction XOR conserve |x⟩ et fait de Uf son propre inverse, garantissant la réversibilité pour toute f.",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "es": {
+      "title": "Oráculo",
+      "shortDefinition": "Un oráculo es una subrutina de caja negra, implementada como un operador unitario, que permite a un algoritmo cuántico evaluar una función f(x) — incluso sobre entradas en superposición — mientras su funcionamiento interno se trata como desconocido.",
+      "detailedExplanation": "Muchos algoritmos cuánticos se analizan en el modelo de oráculo (caja negra): el algoritmo accede a una función f solo mediante consultas a un unitario Uf, definido comúnmente por Uf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩, donde ⊕ es la suma módulo 2. Esta construcción mantiene intacto el registro de entrada |x⟩ y escribe f(x) de forma reversible en el registro de salida — algo necesario porque todas las operaciones cuánticas (salvo la medición) deben ser unitarias y, por tanto, reversibles. El poder de un oráculo cuántico está en que puede consultarse sobre una superposición de entradas: aplicar Uf a Σₓ αₓ|x⟩|y⟩ evalúa f coherentemente en todas las ramas con una sola consulta. Crucialmente, esto por sí solo no te entrega todos los valores de f — leerlos colapsaría el estado. Algoritmos como Deutsch–Jozsa y la búsqueda de Grover combinan consultas al oráculo con interferencia para extraer una propiedad global de f (o amplificar un elemento marcado) usando muchas menos consultas que cualquier estrategia clásica. La complejidad de consultas — el número de llamadas al oráculo necesarias — es la forma estándar de enunciar y demostrar estas aceleraciones. Una variante común es el oráculo de fase, que invierte el signo de los estados marcados: Uf|x⟩ = (−1)^f(x)|x⟩.",
+      "analogies": [
+        "Un oráculo es como una caja mágica de respuestas: metes una tarjeta con una pregunta y la caja le estampa SÍ o NO — pero nunca puedes abrir la caja para ver cómo decide. El truco cuántico es que puedes meter de una vez toda una pila mezclada de tarjetas de preguntas; la caja estampa toda la mezcla de golpe. Lo ingenioso viene después, cuando la interferencia convierte esos sellos mezclados en una sola respuesta legible.",
+        "Es como un catador detrás de una cortina: le pasas platos y recibes un pulgar arriba o abajo, sin aprender jamás la receta de su juicio. Los diseñadores de algoritmos cuentan cuántos platos como mínimo deben pasar — eso es la complejidad de consultas."
+      ],
+      "commonMisconceptions": [
+        "Consultar un oráculo sobre la superposición de todas las entradas NO revela todos los valores de f — medir justo después de una consulta da un único par entrada-salida aleatorio. La ventaja solo se materializa cuando se usa la interferencia para extraer una propiedad global de f.",
+        "Un oráculo no es un dispositivo misterioso que alguien te regala — en un programa real es un circuito reversible concreto que debes construir, y su coste en puertas cuenta para el tiempo de ejecución real aunque el modelo de consultas lo trate como un solo paso.",
+        "Las separaciones por oráculo no demuestran automáticamente aceleraciones en el mundo real: una ventaja en complejidad de consultas es relativa al acceso de caja negra, por lo que estos resultados se enuncian con cuidado y no como afirmaciones generales sobre todo cómputo."
+      ],
+      "keyTakeaways": [
+        "El oráculo estándar (de volteo de bit) es el unitario Uf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩, que evalúa f de forma reversible sin destruir la entrada.",
+        "Los oráculos pueden consultarse sobre superposiciones, evaluando f coherentemente en todas las ramas con una sola llamada.",
+        "La complejidad de consultas — cuántas llamadas al oráculo se necesitan — es la vara de medir de las aceleraciones cuánticas basadas en oráculos (por ejemplo, Deutsch–Jozsa, Grover).",
+        "La variante de oráculo de fase Uf|x⟩ = (−1)^f(x)|x⟩ marca las soluciones en el signo de la amplitud, listas para la amplificación basada en interferencia."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "En el oráculo estándar Uf|x⟩|y⟩ = |x⟩|y ⊕ f(x)⟩, ¿por qué f(x) se escribe en un registro separado usando XOR en lugar de simplemente reemplazar la entrada por f(x)?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Para que el circuito se ejecute más rápido",
+            "Porque las operaciones cuánticas deben ser unitarias (reversibles), y sobrescribir la entrada sería irreversible para una f no invertible",
+            "Porque los qubits no pueden almacenar valores de funciones",
+            "Para evitar que el oráculo sea consultado dos veces"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Todas las puertas cuánticas son unitarias y por tanto reversibles. Si f no es inyectiva, mapear |x⟩ directamente a |f(x)⟩ fusionaría entradas distintas y no podría deshacerse. La construcción XOR conserva |x⟩ y hace que Uf sea su propio inverso, garantizando la reversibilidad para cualquier f.",
+          "difficultyLevel": 3
+        }
+      ]
+    }
+  },
+  "relatedFormulas": [
+    {
+      "latex": "U_f|x\\rangle|y\\rangle = |x\\rangle|y \\oplus f(x)\\rangle",
+      "plainTextDescription": {
+        "en": "Standard bit-flip oracle: f(x) is XORed into the output register while the input is preserved",
+        "ko": "표준 비트 반전 오라클: 입력은 보존되고 f(x)가 출력 레지스터에 XOR로 기록됩니다"
+      },
+      "variables": [
+        {
+          "symbol": "|x⟩",
+          "meaning": {
+            "en": "Input register (preserved by the query)",
+            "ko": "입력 레지스터(질의 후에도 보존됨)"
+          }
+        },
+        {
+          "symbol": "⊕",
+          "meaning": {
+            "en": "Addition modulo 2 (XOR), which makes the operation reversible",
+            "ko": "2를 법으로 하는 덧셈(XOR)으로, 연산을 가역적으로 만듭니다"
+          }
+        },
+        {
+          "symbol": "f(x)",
+          "meaning": {
+            "en": "The black-box function value being queried",
+            "ko": "질의 대상인 블랙박스 함수 값"
+          }
+        }
+      ]
+    }
+  ],
+  "visualizationType": null,
+  "verifiedBy": {
+    "verifierName": "Eunmin Park",
+    "verifierCredentials": "IEEE Member, Quantum Computing Educator",
+    "verificationDate": "2026-07-10",
+    "reviewedSources": [
+      "Nielsen & Chuang (2010)",
+      "Preskill Ph219 lecture notes",
+      "IBM Qiskit Textbook"
+    ],
+    "confidenceLevel": "emerging"
+  },
+  "lastReviewed": "2026-07-10",
+  "citationReferences": [
+    "Nielsen, M. A., & Chuang, I. L. (2010). Quantum Computation and Quantum Information. Cambridge University Press. doi:10.1017/CBO9780511976667",
+    "Preskill, J. Lecture Notes for Ph219: Quantum Computation. Caltech.",
+    "IBM Qiskit Textbook."
+  ]
+}

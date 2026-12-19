@@ -13,6 +13,7 @@ with the exact rule we took from it. Checked 2026-11-03.
 | Zha, Yang, Li, Hu. *AlignScore.* ACL 2023. Code github.com/yuh-zha/AlignScore | MIT | citation only | none (English-only) |
 | Kuhn, Gal, Farquhar. *Semantic Uncertainty.* ICLR 2023. Code github.com/jlko/semantic_uncertainty | BSD-3-Clause-Clear | citation only | algorithm re-implemented from the Nature paper's Methods; no code copied |
 | Coleman, Marfatia. *Gatekeepers and Hallucinations: A Layered Evaluation Framework for LLM-Driven Quantum Circuit Generation.* arXiv:2606.18422 (2026) | arXiv non-exclusive licence (not redistributable) | citation only | the run-to-run "design entropy" idea → `consistency` dimension (same discrete-entropy estimator, applied to regenerated circuits) |
+| Watrous. *Understanding Quantum Information and Computation.* arXiv:2507.11536 (2025) | CC BY-SA 4.0 (licence link on the arXiv page) | citation only | none; used as a cross-check source ([KB-SOURCE-LOG.md](../KB-SOURCE-LOG.md)) |
 | NIST FIPS 203 (ML-KEM), Nielsen & Chuang (2010), Preskill lecture notes, Mermin (2007) | KB primary sources (see `fixtures/kb-examples/`) | citation only | the verified KB itself |
 
 Attribution for the two vendored texts is in each file's header. If a licence above is wrong, open an issue and the file is removed.

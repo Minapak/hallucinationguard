@@ -1,0 +1,301 @@
+{
+  "id": "hadamard_gate",
+  "certainty": "established",
+  "sourceRef": "Barenco et al., Phys. Rev. A 52, 3457 (1995), doi:10.1103/PhysRevA.52.3457",
+  "etymology": {
+    "certainty": "established",
+    "sourceRef": "etymonline.com/word/gate; OED, 'logic gate' first attested 1955; standard eponym: Jacques Hadamard (Hadamard matrices)",
+    "english": "Named for the French mathematician Jacques Hadamard, whose ±1 'Hadamard matrices' the gate is built from. 'Gate' goes back to Old English geat, 'an opening in a wall or fence'; the phrase 'logic gate' is first attested in 1955.",
+    "cjk": {
+      "hanja": null,
+      "breakdown": "하다마드 — 프랑스 수학자 이름(Jacques Hadamard)의 음역; 게이트는 '문(門)'을 뜻하는 외래어",
+      "kpsOfficial": null,
+      "ja": "アダマールゲート",
+      "zh": "阿达马门（Hadamard 门）"
+    },
+    "translations": {
+      "en": "The gate carries the name of Jacques Hadamard, a French mathematician who studied square grids of +1s and -1s now called Hadamard matrices — the quantum gate is built from the smallest one. 'Gate' goes back to Old English geat, 'an opening in a wall or fence', and engineers first said 'logic gate' in 1955. So the name means: Hadamard's doorway.",
+      "ko": "프랑스 수학자 자크 아다마르(Jacques Hadamard)의 이름을 딴 게이트예요. 그는 +1과 -1로만 채운 정사각 행렬을 연구했는데, 지금은 '아다마르 행렬'이라 불리고, 이 양자 게이트는 그중 가장 작은 것으로 만들어졌죠. gate는 고대 영어 geat(담장의 트인 곳, 문)에서 왔고 '논리 게이트'라는 표현은 1955년에 처음 기록됐어요. 그러니 이름의 뜻은 '아다마르의 문'이랍니다.",
+      "ja": "フランスの数学者ジャック・アダマール（Jacques Hadamard）にちなむゲートです。彼は＋1と−1だけを並べた正方行列を研究し、それは今「アダマール行列」と呼ばれています — この量子ゲートはその一番小さなものから作られています。gate は古英語の geat（塀の開き口、門）にさかのぼり、「論理ゲート」という言い方は1955年に初めて記録されました。つまり名前の意味は「アダマールの門」です。",
+      "zh-Hans": "这个门以法国数学家雅克·阿达马（Jacques Hadamard）命名。他研究过只由 +1 和 -1 填成的方阵，如今被称为“阿达马矩阵”——这个量子门正是由其中最小的一个构成的。gate 可追溯到古英语 geat，“墙上的开口、门”；“逻辑门”的说法1955年首次见于文献。所以这个名字的意思就是：阿达马的门。",
+      "de": "Das Gatter trägt den Namen von Jacques Hadamard, einem französischen Mathematiker, der quadratische Gitter aus +1 und -1 untersuchte — heute Hadamard-Matrizen genannt; das Quantengatter ist aus der kleinsten gebaut. 'Gate' geht auf das altenglische geat zurück, 'eine Öffnung in Mauer oder Zaun'; 'logic gate' ist erstmals 1955 belegt. Der Name bedeutet also: Hadamards Türöffnung.",
+      "fr": "La porte porte le nom de Jacques Hadamard, mathématicien français qui étudia des grilles carrées de +1 et de -1, appelées aujourd'hui matrices de Hadamard — la porte quantique est construite à partir de la plus petite d'entre elles. « Gate » remonte au vieil anglais geat, « ouverture dans un mur ou une clôture », et l'expression « logic gate » est attestée en 1955. Le nom signifie donc : la porte de Hadamard.",
+      "es": "La puerta lleva el nombre de Jacques Hadamard, un matemático francés que estudió cuadrículas de +1 y -1 hoy llamadas matrices de Hadamard — la puerta cuántica se construye a partir de la más pequeña. 'Gate' se remonta al inglés antiguo geat, 'una abertura en un muro o cerca', y la expresión 'logic gate' se documenta en 1955. Así que el nombre significa: la puerta de Hadamard."
+    }
+  },
+  "category": "singleQubitGates",
+  "difficultyLevel": 1,
+  "prerequisites": [
+    "qubit",
+    "superposition",
+    "braket_notation"
+  ],
+  "translations": {
+    "en": {
+      "title": "Hadamard Gate",
+      "shortDefinition": "The Hadamard gate (H) is a single-qubit gate that creates an equal superposition, mapping |0⟩ to (|0⟩+|1⟩)/√2 and |1⟩ to (|0⟩−|1⟩)/√2.",
+      "detailedExplanation": "The Hadamard gate is one of the most important gates in quantum computing. It performs a rotation that maps the computational basis states to the diagonal basis states: H|0⟩ = |+⟩ and H|1⟩ = |−⟩. On the Bloch sphere, it corresponds to a 180-degree rotation about the axis halfway between x and z. The Hadamard gate is its own inverse (H² = I), making it self-adjoint. It is essential for creating superpositions at the start of quantum algorithms (like Grover's and Deutsch-Jozsa), implementing quantum Fourier transforms, and converting between the Z and X measurement bases. Combined with T gates and CNOT, the Hadamard gate forms part of a universal gate set.",
+      "analogies": [
+        "On the Bloch sphere the Hadamard gate is a half-turn (π rotation) about the axis halfway between x and z, (x+z)/√2: it swings the arrow from the north pole |0⟩ to the equator point |+⟩, and a second half-turn brings it back exactly (H² = I). Nothing is randomized; the result is a definite state.",
+        "Think of it as a beam splitter in optics: a single photon entering from one port exits in a superposition of both output ports."
+      ],
+      "commonMisconceptions": [
+        "The Hadamard gate does NOT simply randomize the qubit — it creates a specific, deterministic superposition with well-defined relative phases (+1 or −1).",
+        "Applying the Hadamard gate twice does NOT produce a random outcome — it returns the qubit to its original state because H² = I."
+      ],
+      "keyTakeaways": [
+        "The Hadamard gate creates equal superpositions: H|0⟩ = |+⟩ = (|0⟩+|1⟩)/√2 and H|1⟩ = |−⟩ = (|0⟩−|1⟩)/√2.",
+        "It is self-inverse: applying H twice returns to the original state (H² = I).",
+        "The Hadamard gate is a cornerstone of virtually every quantum algorithm."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "What state does the Hadamard gate produce when applied to |1⟩?",
+          "questionType": "multipleChoice",
+          "options": [
+            "(|0⟩+|1⟩)/√2",
+            "(|0⟩−|1⟩)/√2",
+            "|0⟩",
+            "|1⟩"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "H|1⟩ = (|0⟩−|1⟩)/√2 = |−⟩. The Hadamard gate maps |1⟩ to the minus state with a relative phase of −1.",
+          "difficultyLevel": 1
+        }
+      ]
+    },
+    "ko": {
+      "title": "아다마르 게이트",
+      "shortDefinition": "아다마르 게이트(H)는 동일한 중첩을 만드는 단일 큐비트 게이트로, |0⟩을 (|0⟩+|1⟩)/√2로, |1⟩을 (|0⟩−|1⟩)/√2로 매핑합니다.",
+      "detailedExplanation": "아다마르 게이트는 양자 컴퓨팅에서 가장 중요한 게이트 중 하나입니다. 계산 기저 상태를 대각 기저 상태로 매핑하는 회전을 수행합니다: H|0⟩ = |+⟩, H|1⟩ = |−⟩. 블로흐 구에서 x축과 z축 사이의 축을 중심으로 180도 회전에 대응합니다. 아다마르 게이트는 자체 역원(H² = I)으로 자기 수반입니다. 양자 알고리즘 시작 시 중첩 생성, 양자 푸리에 변환 구현, Z와 X 측정 기저 간 변환에 필수적입니다. T 게이트 및 CNOT과 결합하면 보편 게이트 세트의 일부를 형성합니다.",
+      "analogies": [
+        "블로흐 구에서 아다마르 게이트는 x축과 z축 한가운데 축((x+z)/√2)을 중심으로 한 반 바퀴(π) 회전입니다: 북극 |0⟩의 화살표를 적도의 |+⟩로 돌리고, 한 번 더 반 바퀴 돌리면 정확히 원래대로 돌아옵니다(H² = I). 무작위로 섞는 것이 아니라 확정된 상태를 만듭니다.",
+        "광학의 빔 분할기로 생각하세요: 한 포트로 들어가는 단일 광자가 두 출력 포트의 중첩으로 나옵니다."
+      ],
+      "commonMisconceptions": [
+        "아다마르 게이트는 단순히 큐비트를 무작위화하지 않습니다 — 잘 정의된 상대 위상(+1 또는 −1)을 가진 특정하고 결정론적인 중첩을 만듭니다.",
+        "아다마르 게이트를 두 번 적용하면 무작위 결과가 나오지 않습니다 — H² = I이므로 큐비트가 원래 상태로 돌아갑니다."
+      ],
+      "keyTakeaways": [
+        "아다마르 게이트는 동일 중첩을 만듭니다: H|0⟩ = |+⟩ = (|0⟩+|1⟩)/√2, H|1⟩ = |−⟩ = (|0⟩−|1⟩)/√2.",
+        "자체 역원입니다: H를 두 번 적용하면 원래 상태로 돌아갑니다 (H² = I).",
+        "아다마르 게이트는 거의 모든 양자 알고리즘의 초석입니다."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "아다마르 게이트를 |1⟩에 적용하면 어떤 상태가 만들어집니까?",
+          "questionType": "multipleChoice",
+          "options": [
+            "(|0⟩+|1⟩)/√2",
+            "(|0⟩−|1⟩)/√2",
+            "|0⟩",
+            "|1⟩"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "H|1⟩ = (|0⟩−|1⟩)/√2 = |−⟩. 아다마르 게이트는 |1⟩을 −1의 상대 위상을 가진 마이너스 상태로 매핑합니다.",
+          "difficultyLevel": 1
+        }
+      ]
+    },
+    "ja": {
+      "title": "アダマールゲート",
+      "shortDefinition": "アダマールゲート（H）は、等しい重ね合わせを作る単一量子ビットゲートで、|0⟩を(|0⟩+|1⟩)/√2に、|1⟩を(|0⟩−|1⟩)/√2にマッピングします。",
+      "detailedExplanation": "アダマールゲートは量子コンピューティングで最も重要なゲートの一つです。計算基底状態を対角基底状態にマッピングする回転を行います：H|0⟩ = |+⟩、H|1⟩ = |−⟩。ブロッホ球ではxとzの中間軸周りの180度回転に対応します。自己逆元（H² = I）で自己随伴です。量子アルゴリズムの開始時の重ね合わせ生成、量子フーリエ変換の実装、ZとX測定基底間の変換に不可欠です。",
+      "analogies": [
+        "ブロッホ球上でアダマールゲートは、x軸とz軸のちょうど中間の軸（(x+z)/√2）まわりの半回転（π回転）です：北極|0⟩の矢印を赤道上の|+⟩へ回し、もう一度半回転するとぴったり元に戻ります（H² = I）。ランダム化ではなく、確定した状態を作ります。",
+        "光学のビームスプリッターと考えてください：一つのポートから入る単一光子が両方の出力ポートの重ね合わせとして出てきます。"
+      ],
+      "commonMisconceptions": [
+        "アダマールゲートは単に量子ビットをランダム化するのではありません — 明確な相対位相（+1または-1）を持つ特定の決定論的重ね合わせを作ります。",
+        "アダマールゲートを2回適用してもランダムな結果にはなりません — H² = Iなので元の状態に戻ります。"
+      ],
+      "keyTakeaways": [
+        "アダマールゲートは等しい重ね合わせを作ります：H|0⟩ = |+⟩、H|1⟩ = |−⟩。",
+        "自己逆元です：Hを2回適用すると元の状態に戻ります（H² = I）。",
+        "アダマールゲートは事実上すべての量子アルゴリズムの基礎です。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "アダマールゲートを|1⟩に適用するとどの状態になりますか？",
+          "questionType": "multipleChoice",
+          "options": [
+            "(|0⟩+|1⟩)/√2",
+            "(|0⟩−|1⟩)/√2",
+            "|0⟩",
+            "|1⟩"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "H|1⟩ = (|0⟩−|1⟩)/√2 = |−⟩。アダマールゲートは|1⟩を−1の相対位相を持つマイナス状態にマッピングします。",
+          "difficultyLevel": 1
+        }
+      ]
+    },
+    "zh-Hans": {
+      "title": "阿达马门",
+      "shortDefinition": "阿达马门（H）是一种单量子比特门，创建等量叠加，将|0⟩映射为(|0⟩+|1⟩)/√2，将|1⟩映射为(|0⟩−|1⟩)/√2。",
+      "detailedExplanation": "阿达马门是量子计算中最重要的门之一。它执行将计算基态映射到对角基态的旋转：H|0⟩ = |+⟩，H|1⟩ = |−⟩。在布洛赫球上对应于x和z轴之间轴的180度旋转。阿达马门是自逆的（H² = I）。它对于在量子算法开始时创建叠加态、实现量子傅里叶变换以及在Z和X测量基之间转换至关重要。与T门和CNOT结合构成通用门集的一部分。",
+      "analogies": [
+        "在布洛赫球上，阿达马门是绕x轴与z轴正中间的轴（(x+z)/√2）转半圈（旋转π）：它把指向北极|0⟩的箭头转到赤道上的|+⟩，再转半圈就精确回到原位（H² = I）。它不是随机化，而是得到一个确定的状态。",
+        "把它想象为光学中的分束器：从一个端口进入的单个光子以两个输出端口的叠加态出来。"
+      ],
+      "commonMisconceptions": [
+        "阿达马门不是简单地随机化量子比特——它创建具有明确相对相位（+1或−1）的特定确定性叠加。",
+        "两次应用阿达马门不会产生随机结果——因为H² = I，量子比特回到原始状态。"
+      ],
+      "keyTakeaways": [
+        "阿达马门创建等量叠加：H|0⟩ = |+⟩ = (|0⟩+|1⟩)/√2，H|1⟩ = |−⟩ = (|0⟩−|1⟩)/√2。",
+        "它是自逆的：两次应用H回到原始状态（H² = I）。",
+        "阿达马门是几乎所有量子算法的基石。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "阿达马门作用于|1⟩时产生什么状态？",
+          "questionType": "multipleChoice",
+          "options": [
+            "(|0⟩+|1⟩)/√2",
+            "(|0⟩−|1⟩)/√2",
+            "|0⟩",
+            "|1⟩"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "H|1⟩ = (|0⟩−|1⟩)/√2 = |−⟩。阿达马门将|1⟩映射到具有−1相对相位的减状态。",
+          "difficultyLevel": 1
+        }
+      ]
+    },
+    "de": {
+      "title": "Hadamard-Gatter",
+      "shortDefinition": "Das Hadamard-Gatter (H) ist ein Einzelqubit-Gatter, das eine gleiche Superposition erzeugt und |0⟩ auf (|0⟩+|1⟩)/√2 und |1⟩ auf (|0⟩−|1⟩)/√2 abbildet.",
+      "detailedExplanation": "Das Hadamard-Gatter ist eines der wichtigsten Gatter im Quantencomputing. Es führt eine Rotation durch, die die Rechenbasis-Zustände auf die Diagonalbasis-Zustände abbildet: H|0⟩ = |+⟩, H|1⟩ = |−⟩. Auf der Bloch-Kugel entspricht es einer 180-Grad-Rotation um die Achse zwischen x und z. Es ist selbstinvers (H² = I) und wesentlich für die Erzeugung von Superpositionen in Quantenalgorithmen, die Implementierung der Quanten-Fourier-Transformation und die Konvertierung zwischen Z- und X-Messbasis.",
+      "analogies": [
+        "Auf der Bloch-Kugel ist das Hadamard-Gatter eine halbe Drehung (π) um die Achse genau zwischen x und z, (x+z)/√2: Es dreht den Pfeil vom Nordpol |0⟩ zum Äquatorpunkt |+⟩, und eine zweite halbe Drehung bringt ihn exakt zurück (H² = I). Nichts wird zufällig; das Ergebnis ist ein bestimmter Zustand.",
+        "Denken Sie an einen optischen Strahlteiler: Ein einzelnes Photon, das von einem Port eintritt, verlässt in einer Superposition beider Ausgangsports."
+      ],
+      "commonMisconceptions": [
+        "Das Hadamard-Gatter randomisiert das Qubit NICHT einfach — es erzeugt eine bestimmte, deterministische Superposition mit definierten relativen Phasen.",
+        "Zweimaliges Anwenden des Hadamard-Gatters erzeugt KEIN zufälliges Ergebnis — es gibt den Originalzustand zurück (H² = I)."
+      ],
+      "keyTakeaways": [
+        "Das Hadamard-Gatter erzeugt gleiche Superpositionen: H|0⟩ = |+⟩, H|1⟩ = |−⟩.",
+        "Es ist selbstinvers: Zweimaliges Anwenden gibt den Originalzustand zurück (H² = I).",
+        "Das Hadamard-Gatter ist ein Grundstein praktisch jedes Quantenalgorithmus."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Welchen Zustand erzeugt das Hadamard-Gatter, wenn es auf |1⟩ angewendet wird?",
+          "questionType": "multipleChoice",
+          "options": [
+            "(|0⟩+|1⟩)/√2",
+            "(|0⟩−|1⟩)/√2",
+            "|0⟩",
+            "|1⟩"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "H|1⟩ = (|0⟩−|1⟩)/√2 = |−⟩. Das Hadamard-Gatter bildet |1⟩ auf den Minus-Zustand mit relativer Phase −1 ab.",
+          "difficultyLevel": 1
+        }
+      ]
+    },
+    "fr": {
+      "title": "Porte de Hadamard",
+      "shortDefinition": "La porte de Hadamard (H) est une porte à qubit unique qui crée une superposition égale, mappant |0⟩ à (|0⟩+|1⟩)/√2 et |1⟩ à (|0⟩−|1⟩)/√2.",
+      "detailedExplanation": "La porte de Hadamard est l'une des portes les plus importantes en informatique quantique. Elle effectue une rotation mappant les états de base computationnelle aux états de base diagonale : H|0⟩ = |+⟩, H|1⟩ = |−⟩. Sur la sphère de Bloch, elle correspond à une rotation de 180 degrés autour de l'axe entre x et z. Elle est auto-inverse (H² = I) et essentielle pour créer des superpositions, implémenter la transformée de Fourier quantique et convertir entre les bases de mesure Z et X.",
+      "analogies": [
+        "Sur la sphère de Bloch, la porte de Hadamard est un demi-tour (rotation de π) autour de l'axe à mi-chemin entre x et z, (x+z)/√2 : elle amène la flèche du pôle nord |0⟩ au point |+⟩ de l'équateur, et un second demi-tour la ramène exactement (H² = I). Rien n'est rendu aléatoire : le résultat est un état défini.",
+        "Pensez-y comme un séparateur de faisceau en optique : un photon unique entrant par un port sort en superposition des deux ports de sortie."
+      ],
+      "commonMisconceptions": [
+        "La porte de Hadamard ne randomise PAS simplement le qubit — elle crée une superposition spécifique et déterministe avec des phases relatives bien définies.",
+        "Appliquer la porte de Hadamard deux fois ne produit PAS un résultat aléatoire — elle ramène au état original (H² = I)."
+      ],
+      "keyTakeaways": [
+        "La porte de Hadamard crée des superpositions égales : H|0⟩ = |+⟩, H|1⟩ = |−⟩.",
+        "Elle est auto-inverse : appliquer H deux fois ramène à l'état original (H² = I).",
+        "La porte de Hadamard est la pierre angulaire de pratiquement tous les algorithmes quantiques."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Quel état la porte de Hadamard produit-elle lorsqu'elle est appliquée à |1⟩ ?",
+          "questionType": "multipleChoice",
+          "options": [
+            "(|0⟩+|1⟩)/√2",
+            "(|0⟩−|1⟩)/√2",
+            "|0⟩",
+            "|1⟩"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "H|1⟩ = (|0⟩−|1⟩)/√2 = |−⟩. La porte de Hadamard mappe |1⟩ à l'état moins avec une phase relative de −1.",
+          "difficultyLevel": 1
+        }
+      ]
+    },
+    "es": {
+      "title": "Puerta de Hadamard",
+      "shortDefinition": "La puerta de Hadamard (H) es una puerta de un solo qubit que crea una superposición igual, mapeando |0⟩ a (|0⟩+|1⟩)/√2 y |1⟩ a (|0⟩−|1⟩)/√2.",
+      "detailedExplanation": "La puerta de Hadamard es una de las puertas más importantes en computación cuántica. Realiza una rotación que mapea los estados de la base computacional a los estados de la base diagonal: H|0⟩ = |+⟩, H|1⟩ = |−⟩. En la esfera de Bloch corresponde a una rotación de 180 grados alrededor del eje entre x y z. Es auto-inversa (H² = I) y esencial para crear superposiciones, implementar la transformada de Fourier cuántica y convertir entre las bases de medición Z y X.",
+      "analogies": [
+        "En la esfera de Bloch, la puerta de Hadamard es media vuelta (rotación de π) alrededor del eje a medio camino entre x y z, (x+z)/√2: lleva la flecha del polo norte |0⟩ al punto |+⟩ del ecuador, y una segunda media vuelta la devuelve exactamente (H² = I). No aleatoriza nada: el resultado es un estado definido.",
+        "Piénsalo como un divisor de haz en óptica: un fotón individual que entra por un puerto sale en superposición de ambos puertos de salida."
+      ],
+      "commonMisconceptions": [
+        "La puerta de Hadamard NO simplemente aleatoriza el qubit — crea una superposición específica y determinista con fases relativas bien definidas.",
+        "Aplicar la puerta de Hadamard dos veces NO produce un resultado aleatorio — devuelve al estado original (H² = I)."
+      ],
+      "keyTakeaways": [
+        "La puerta de Hadamard crea superposiciones iguales: H|0⟩ = |+⟩, H|1⟩ = |−⟩.",
+        "Es auto-inversa: aplicar H dos veces devuelve al estado original (H² = I).",
+        "La puerta de Hadamard es la piedra angular de virtualmente todos los algoritmos cuánticos."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "¿Qué estado produce la puerta de Hadamard cuando se aplica a |1⟩?",
+          "questionType": "multipleChoice",
+          "options": [
+            "(|0⟩+|1⟩)/√2",
+            "(|0⟩−|1⟩)/√2",
+            "|0⟩",
+            "|1⟩"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "H|1⟩ = (|0⟩−|1⟩)/√2 = |−⟩. La puerta de Hadamard mapea |1⟩ al estado menos con una fase relativa de −1.",
+          "difficultyLevel": 1
+        }
+      ]
+    }
+  },
+  "relatedFormulas": [
+    {
+      "latex": "H = \\frac{1}{\\sqrt{2}}\\begin{pmatrix} 1 & 1 \\\\ 1 & -1 \\end{pmatrix}",
+      "plainTextDescription": {
+        "en": "Matrix representation of the Hadamard gate",
+        "ko": "아다마르 게이트의 행렬 표현"
+      },
+      "variables": [
+        {
+          "symbol": "H",
+          "meaning": {
+            "en": "Hadamard gate operator",
+            "ko": "아다마르 게이트 연산자"
+          }
+        }
+      ]
+    }
+  ],
+  "visualizationType": "circuitDiagram",
+  "verifiedBy": {
+    "verifierName": "Eunmin Park",
+    "verifierCredentials": "IEEE Member, Quantum Computing Educator",
+    "verificationDate": "2026-04-07",
+    "reviewedSources": [
+      "Nielsen & Chuang (2010)",
+      "IBM Qiskit Textbook"
+    ],
+    "confidenceLevel": "undisputed"
+  },
+  "lastReviewed": "2026-09-29",
+  "citationReferences": [
+    "Nielsen, M. A., & Chuang, I. L. (2010). Quantum Computation and Quantum Information. Cambridge University Press.",
+    "IBM Qiskit Textbook — Single Qubit Gates."
+  ],
+  "certaintyNote": "Extracted 2026-12-20 from the production KB, text unchanged; verifiedBy is the owner's earlier record and is not updated by this pass. Source cross-check 2026-12-20 (automated, sources opened that day; details in docs/KB-SOURCE-LOG.md): H|0> = |+> supported (Stanford SEP qt-quantcomp; Preskill Ph229 ch. 6; MIT OCW 18.435J; IBM Quantum Learning). H^2 = I follows from the opened sources but none writes it as an equation."
+}

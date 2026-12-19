@@ -1,0 +1,308 @@
+{
+  "id": "born_rule",
+  "certainty": "established",
+  "sourceRef": "M. Born, Z. Phys. 37, 863 (1926), doi:10.1007/BF01397477",
+  "etymology": {
+    "certainty": "established",
+    "sourceRef": "etymonline.com/word/rule; M. Born, Z. Phys. 37, 863 (1926), doi:10.1007/BF01397477",
+    "english": "Named after Max Born, who stated in 1926 that measurement probabilities are given by the squared magnitude of the amplitude — work honored with the 1954 Nobel Prize in Physics. 'Rule' comes from Latin regula, 'a straight stick, a ruler'.",
+    "cjk": {
+      "hanja": "規則",
+      "breakdown": "규칙(規則) = 規(법 규) + 則(법칙 칙) — '지켜야 할 법'; 보른은 사람 이름(Max Born)의 음역",
+      "kpsOfficial": null,
+      "ja": "ボルンの規則（ボルン則）",
+      "zh": "玻恩规则"
+    },
+    "translations": {
+      "en": "The rule is named after the German physicist Max Born, who wrote in 1926 that the probability of a measurement outcome equals the squared size of the quantum amplitude — an insight that earned him the 1954 Nobel Prize in Physics. 'Rule' itself comes from Latin regula, 'a straight stick': the ruler you measure and draw straight lines with became the word for any law you must follow.",
+      "ko": "독일 물리학자 막스 보른(Max Born)의 이름을 딴 규칙이에요. 그는 1926년 논문에서 측정 확률이 진폭 크기의 제곱과 같다고 밝혔고, 이 업적으로 1954년 노벨 물리학상을 받았죠. rule은 라틴어 regula(곧은 막대, 자)에서 왔어요 — 줄을 곧게 긋는 '자'가 꼭 지켜야 할 '법칙'이라는 뜻이 된 거예요. 규칙(規則)은 법 규(規) + 법칙 칙(則)이랍니다.",
+      "ja": "ドイツの物理学者マックス・ボルン（Max Born）にちなむ規則です。彼は1926年の論文で、測定の確率は振幅の大きさの二乗に等しいと述べ、この業績で1954年にノーベル物理学賞を受賞しました。英語の rule はラテン語 regula（まっすぐな棒、定規）に由来します — まっすぐ線を引く「定規」が、守るべき「規則」の意味になったのです。",
+      "zh-Hans": "这条规则以德国物理学家马克斯·玻恩（Max Born）命名。他在1926年的论文中指出：测量结果的概率等于振幅大小的平方，这一洞见让他获得了1954年诺贝尔物理学奖。英文 rule 来自拉丁语 regula，“直棍、尺子”——用来画直线的尺子，后来变成了人人要遵守的“规则”。“规则”二字也是 规（规矩）+ 则（法则）。",
+      "de": "Die Regel trägt den Namen des deutschen Physikers Max Born, der 1926 schrieb, dass die Wahrscheinlichkeit eines Messergebnisses gleich dem Quadrat der Amplitude ist — dafür erhielt er 1954 den Physik-Nobelpreis. 'Regel' kommt vom lateinischen regula, 'gerader Stab, Lineal': Aus dem Stab, mit dem man gerade Linien zieht, wurde das Wort für ein Gesetz, an das man sich hält.",
+      "fr": "La règle porte le nom du physicien allemand Max Born, qui écrivit en 1926 que la probabilité d'un résultat de mesure est égale au carré de l'amplitude — une idée récompensée par le prix Nobel de physique 1954. « Règle » vient du latin regula, « bâton droit » : la règle qui sert à tracer des lignes droites est devenue le mot désignant une loi à suivre.",
+      "es": "La regla lleva el nombre del físico alemán Max Born, quien escribió en 1926 que la probabilidad de un resultado de medición es igual al cuadrado de la amplitud — un hallazgo premiado con el Nobel de Física de 1954. 'Regla' viene del latín regula, 'palo recto': la regla con la que trazas líneas rectas acabó nombrando también las leyes que hay que cumplir."
+    }
+  },
+  "category": "foundations",
+  "difficultyLevel": 1,
+  "prerequisites": [
+    "qubit",
+    "measurement",
+    "braket_notation"
+  ],
+  "translations": {
+    "en": {
+      "title": "Born Rule",
+      "shortDefinition": "The Born rule states that the probability of obtaining a specific measurement outcome is the squared modulus of the corresponding probability amplitude: P(i) = |⟨i|ψ⟩|².",
+      "detailedExplanation": "The Born rule, proposed by Max Born in 1926, is the fundamental bridge between the mathematical formalism of quantum mechanics and experimental observations. Given a quantum state |ψ⟩ and a measurement in basis {|i⟩}, the probability of obtaining outcome i is P(i) = |⟨i|ψ⟩|². This rule is remarkable because the state vector contains complex amplitudes (with phase information), but measurements yield only real probabilities. The Born rule is considered a postulate of quantum mechanics — it cannot be derived from more basic principles, though there have been many attempts. It applies to all quantum measurements and generalizes to mixed states via the density matrix formalism: P(i) = Tr(ρ|i⟩⟨i|).",
+      "analogies": [
+        "The Born rule is like converting a recipe's ingredient proportions into the probability of tasting each flavor — the proportions (amplitudes) determine the likelihood, but you square them to get the actual probabilities.",
+        "Think of it as a lens that converts the complex quantum world into the real-valued probabilities we observe: the quantum state is like an intricate interference pattern, and the Born rule tells you how bright each spot will appear."
+      ],
+      "commonMisconceptions": [
+        "The Born rule does NOT say probabilities equal amplitudes — probabilities are the SQUARED MODULUS of the amplitudes, which is critical because amplitudes are complex numbers.",
+        "The Born rule is NOT derived from other quantum postulates — it is itself a fundamental postulate of quantum mechanics, though some interpretations attempt to derive it."
+      ],
+      "keyTakeaways": [
+        "The probability of a measurement outcome is the squared modulus of the corresponding amplitude: P(i) = |⟨i|ψ⟩|².",
+        "The Born rule connects the mathematical formalism of quantum states to experimentally observable probabilities.",
+        "Complex phases in amplitudes affect interference patterns but not individual measurement probabilities."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "A qubit is in state |ψ⟩ = (√3/2)|0⟩ + (1/2)|1⟩. According to the Born rule, what is the probability of measuring |1⟩?",
+          "questionType": "multipleChoice",
+          "options": [
+            "1/2",
+            "√3/4",
+            "1/4",
+            "3/4"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "By the Born rule, P(1) = |⟨1|ψ⟩|² = |1/2|² = 1/4.",
+          "difficultyLevel": 1
+        }
+      ]
+    },
+    "ko": {
+      "title": "보른 규칙",
+      "shortDefinition": "보른 규칙은 특정 측정 결과를 얻을 확률이 해당 확률 진폭의 절대값 제곱이라고 명시합니다: P(i) = |⟨i|ψ⟩|².",
+      "detailedExplanation": "1926년 막스 보른이 제안한 보른 규칙은 양자역학의 수학적 형식주의와 실험적 관측 사이의 근본적 다리입니다. 양자 상태 |ψ⟩와 기저 {|i⟩}에서의 측정이 주어지면, 결과 i를 얻을 확률은 P(i) = |⟨i|ψ⟩|²입니다. 이 규칙은 상태 벡터가 위상 정보가 있는 복소 진폭을 포함하지만, 측정은 실수 확률만 산출한다는 점에서 주목할 만합니다. 보른 규칙은 양자역학의 공리로 간주됩니다 — 더 기본적인 원리에서 도출될 수 없지만 많은 시도가 있었습니다. 모든 양자 측정에 적용되며 밀도 행렬 형식주의를 통해 혼합 상태로 일반화됩니다: P(i) = Tr(ρ|i⟩⟨i|).",
+      "analogies": [
+        "보른 규칙은 레시피의 재료 비율을 각 맛을 느낄 확률로 변환하는 것과 같습니다 — 비율(진폭)이 가능성을 결정하지만, 실제 확률을 얻으려면 제곱해야 합니다.",
+        "복잡한 양자 세계를 관측 가능한 실수값 확률로 변환하는 렌즈라고 생각하세요: 양자 상태는 복잡한 간섭 패턴과 같고, 보른 규칙은 각 지점이 얼마나 밝게 나타날지 알려줍니다."
+      ],
+      "commonMisconceptions": [
+        "보른 규칙은 확률이 진폭과 같다고 말하지 않습니다 — 확률은 진폭의 절대값 제곱이며, 진폭이 복소수이므로 이것은 매우 중요합니다.",
+        "보른 규칙은 다른 양자 공리에서 도출되지 않습니다 — 그 자체가 양자역학의 근본적 공리이지만, 일부 해석에서 이를 도출하려는 시도가 있습니다."
+      ],
+      "keyTakeaways": [
+        "측정 결과의 확률은 해당 진폭의 절대값 제곱입니다: P(i) = |⟨i|ψ⟩|².",
+        "보른 규칙은 양자 상태의 수학적 형식주의를 실험적으로 관측 가능한 확률에 연결합니다.",
+        "진폭의 복소 위상은 간섭 패턴에 영향을 미치지만 개별 측정 확률에는 영향을 미치지 않습니다."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "큐비트가 |ψ⟩ = (√3/2)|0⟩ + (1/2)|1⟩ 상태에 있습니다. 보른 규칙에 따르면 |1⟩을 측정할 확률은 얼마입니까?",
+          "questionType": "multipleChoice",
+          "options": [
+            "1/2",
+            "√3/4",
+            "1/4",
+            "3/4"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "보른 규칙에 따르면 P(1) = |⟨1|ψ⟩|² = |1/2|² = 1/4입니다.",
+          "difficultyLevel": 1
+        }
+      ]
+    },
+    "ja": {
+      "title": "ボルンの規則",
+      "shortDefinition": "ボルンの規則は、特定の測定結果を得る確率が対応する確率振幅の絶対値の二乗であることを述べています：P(i) = |⟨i|ψ⟩|²。",
+      "detailedExplanation": "1926年にマックス・ボルンによって提案されたボルンの規則は、量子力学の数学的形式と実験的観測の間の根本的な橋渡しです。量子状態|ψ⟩と基底{|i⟩}での測定が与えられると、結果iを得る確率はP(i) = |⟨i|ψ⟩|²です。この規則は、状態ベクトルが位相情報を持つ複素振幅を含むにもかかわらず、測定が実数の確率のみを与えるという点で注目に値します。ボルンの規則は量子力学の公理と見なされ、より基本的な原理からは導出できませんが、多くの試みがあります。すべての量子測定に適用され、密度行列形式を介して混合状態に一般化されます：P(i) = Tr(ρ|i⟩⟨i|)。",
+      "analogies": [
+        "ボルンの規則はレシピの材料比率を各味を感じる確率に変換するようなものです — 比率（振幅）が可能性を決定しますが、実際の確率を得るにはそれを二乗する必要があります。",
+        "複雑な量子世界を観測可能な実数値の確率に変換するレンズと考えてください：量子状態は複雑な干渉パターンのようで、ボルンの規則は各点がどれだけ明るく見えるかを教えてくれます。"
+      ],
+      "commonMisconceptions": [
+        "ボルンの規則は確率が振幅に等しいとは言っていません — 確率は振幅の絶対値の二乗であり、振幅は複素数であるためこれは重要です。",
+        "ボルンの規則は他の量子公理から導出されません — それ自体が量子力学の基本的な公理ですが、一部の解釈ではそれを導出しようと試みています。"
+      ],
+      "keyTakeaways": [
+        "測定結果の確率は対応する振幅の絶対値の二乗です：P(i) = |⟨i|ψ⟩|²。",
+        "ボルンの規則は量子状態の数学的形式と実験的に観測可能な確率を結びつけます。",
+        "振幅の複素位相は干渉パターンに影響しますが、個々の測定確率には影響しません。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "量子ビットが|ψ⟩ = (√3/2)|0⟩ + (1/2)|1⟩の状態にあります。ボルンの規則によると、|1⟩を測定する確率はいくつですか？",
+          "questionType": "multipleChoice",
+          "options": [
+            "1/2",
+            "√3/4",
+            "1/4",
+            "3/4"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "ボルンの規則により、P(1) = |⟨1|ψ⟩|² = |1/2|² = 1/4です。",
+          "difficultyLevel": 1
+        }
+      ]
+    },
+    "zh-Hans": {
+      "title": "玻恩规则",
+      "shortDefinition": "玻恩规则指出，获得特定测量结果的概率是相应概率幅的模的平方：P(i) = |⟨i|ψ⟩|²。",
+      "detailedExplanation": "玻恩规则由马克斯·玻恩于1926年提出，是量子力学数学形式与实验观测之间的根本桥梁。给定量子态|ψ⟩和基{|i⟩}中的测量，获得结果i的概率为P(i) = |⟨i|ψ⟩|²。这个规则的显著之处在于，状态向量包含复数振幅（带有相位信息），但测量只产生实数概率。玻恩规则被视为量子力学的公设——它无法从更基本的原理导出，尽管有许多尝试。它适用于所有量子测量，并通过密度矩阵形式推广到混合态：P(i) = Tr(ρ|i⟩⟨i|)。",
+      "analogies": [
+        "玻恩规则就像将食谱的配料比例转换为品尝到每种味道的概率——比例（振幅）决定了可能性，但你需要将它们平方才能得到实际概率。",
+        "把它想象为将复杂量子世界转换为我们观察到的实值概率的透镜：量子态像一个复杂的干涉图样，玻恩规则告诉你每个点会有多亮。"
+      ],
+      "commonMisconceptions": [
+        "玻恩规则并不是说概率等于振幅——概率是振幅模的平方，这很关键，因为振幅是复数。",
+        "玻恩规则不是从其他量子公设推导出来的——它本身就是量子力学的基本公设，尽管一些解释试图推导它。"
+      ],
+      "keyTakeaways": [
+        "测量结果的概率是相应振幅模的平方：P(i) = |⟨i|ψ⟩|²。",
+        "玻恩规则将量子态的数学形式与实验可观测的概率联系起来。",
+        "振幅中的复数相位影响干涉图样，但不影响单个测量概率。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "一个量子比特处于|ψ⟩ = (√3/2)|0⟩ + (1/2)|1⟩状态。根据玻恩规则，测量到|1⟩的概率是多少？",
+          "questionType": "multipleChoice",
+          "options": [
+            "1/2",
+            "√3/4",
+            "1/4",
+            "3/4"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "根据玻恩规则，P(1) = |⟨1|ψ⟩|² = |1/2|² = 1/4。",
+          "difficultyLevel": 1
+        }
+      ]
+    },
+    "de": {
+      "title": "Bornsche Regel",
+      "shortDefinition": "Die Bornsche Regel besagt, dass die Wahrscheinlichkeit eines bestimmten Messergebnisses der Betragsquadrat der entsprechenden Wahrscheinlichkeitsamplitude ist: P(i) = |⟨i|ψ⟩|².",
+      "detailedExplanation": "Die 1926 von Max Born vorgeschlagene Bornsche Regel ist die fundamentale Brücke zwischen dem mathematischen Formalismus der Quantenmechanik und experimentellen Beobachtungen. Für einen Quantenzustand |ψ⟩ und eine Messung in der Basis {|i⟩} ist die Wahrscheinlichkeit des Ergebnisses i P(i) = |⟨i|ψ⟩|². Diese Regel ist bemerkenswert, weil der Zustandsvektor komplexe Amplituden enthält, aber Messungen nur reelle Wahrscheinlichkeiten ergeben. Die Bornsche Regel wird als Postulat der Quantenmechanik betrachtet — sie kann nicht aus grundlegenderen Prinzipien abgeleitet werden. Sie gilt für alle Quantenmessungen und verallgemeinert sich über den Dichtematrix-Formalismus auf gemischte Zustände: P(i) = Tr(ρ|i⟩⟨i|).",
+      "analogies": [
+        "Die Bornsche Regel ist wie die Umwandlung von Rezeptzutaten-Verhältnissen in die Wahrscheinlichkeit, jeden Geschmack zu schmecken — die Verhältnisse (Amplituden) bestimmen die Wahrscheinlichkeit, aber man muss sie quadrieren, um die tatsächlichen Wahrscheinlichkeiten zu erhalten.",
+        "Denken Sie daran als Linse, die die komplexe Quantenwelt in die reellwertigen Wahrscheinlichkeiten umwandelt: Der Quantenzustand ist wie ein kompliziertes Interferenzmuster, und die Bornsche Regel sagt Ihnen, wie hell jeder Punkt erscheinen wird."
+      ],
+      "commonMisconceptions": [
+        "Die Bornsche Regel sagt NICHT, dass Wahrscheinlichkeiten gleich Amplituden sind — Wahrscheinlichkeiten sind das BETRAGSQUADRAT der Amplituden, was entscheidend ist, da Amplituden komplexe Zahlen sind.",
+        "Die Bornsche Regel wird NICHT aus anderen Quantenpostulaten abgeleitet — sie ist selbst ein fundamentales Postulat der Quantenmechanik."
+      ],
+      "keyTakeaways": [
+        "Die Wahrscheinlichkeit eines Messergebnisses ist das Betragsquadrat der entsprechenden Amplitude: P(i) = |⟨i|ψ⟩|².",
+        "Die Bornsche Regel verbindet den mathematischen Formalismus der Quantenzustände mit experimentell beobachtbaren Wahrscheinlichkeiten.",
+        "Komplexe Phasen in Amplituden beeinflussen Interferenzmuster, aber nicht einzelne Messwahrscheinlichkeiten."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Ein Qubit befindet sich im Zustand |ψ⟩ = (√3/2)|0⟩ + (1/2)|1⟩. Was ist gemäß der Bornschen Regel die Wahrscheinlichkeit, |1⟩ zu messen?",
+          "questionType": "multipleChoice",
+          "options": [
+            "1/2",
+            "√3/4",
+            "1/4",
+            "3/4"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "Nach der Bornschen Regel ist P(1) = |⟨1|ψ⟩|² = |1/2|² = 1/4.",
+          "difficultyLevel": 1
+        }
+      ]
+    },
+    "fr": {
+      "title": "Règle de Born",
+      "shortDefinition": "La règle de Born stipule que la probabilité d'obtenir un résultat de mesure spécifique est le module au carré de l'amplitude de probabilité correspondante : P(i) = |⟨i|ψ⟩|².",
+      "detailedExplanation": "Proposée par Max Born en 1926, la règle de Born est le pont fondamental entre le formalisme mathématique de la mécanique quantique et les observations expérimentales. Pour un état quantique |ψ⟩ et une mesure dans la base {|i⟩}, la probabilité d'obtenir le résultat i est P(i) = |⟨i|ψ⟩|². Cette règle est remarquable car le vecteur d'état contient des amplitudes complexes, mais les mesures ne donnent que des probabilités réelles. La règle de Born est considérée comme un postulat de la mécanique quantique — elle ne peut être dérivée de principes plus fondamentaux. Elle s'applique à toutes les mesures quantiques et se généralise aux états mixtes via le formalisme de la matrice densité : P(i) = Tr(ρ|i⟩⟨i|).",
+      "analogies": [
+        "La règle de Born est comme convertir les proportions des ingrédients d'une recette en probabilité de goûter chaque saveur — les proportions (amplitudes) déterminent la probabilité, mais vous devez les mettre au carré pour obtenir les probabilités réelles.",
+        "Pensez-y comme une lentille qui convertit le monde quantique complexe en probabilités réelles observables : l'état quantique est comme un motif d'interférence complexe, et la règle de Born vous dit quelle sera la luminosité de chaque point."
+      ],
+      "commonMisconceptions": [
+        "La règle de Born ne dit PAS que les probabilités sont égales aux amplitudes — les probabilités sont le MODULE AU CARRÉ des amplitudes, ce qui est crucial car les amplitudes sont des nombres complexes.",
+        "La règle de Born n'est PAS dérivée d'autres postulats quantiques — c'est elle-même un postulat fondamental de la mécanique quantique."
+      ],
+      "keyTakeaways": [
+        "La probabilité d'un résultat de mesure est le module au carré de l'amplitude correspondante : P(i) = |⟨i|ψ⟩|².",
+        "La règle de Born relie le formalisme mathématique des états quantiques aux probabilités expérimentalement observables.",
+        "Les phases complexes dans les amplitudes affectent les motifs d'interférence mais pas les probabilités de mesure individuelles."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Un qubit est dans l'état |ψ⟩ = (√3/2)|0⟩ + (1/2)|1⟩. Selon la règle de Born, quelle est la probabilité de mesurer |1⟩ ?",
+          "questionType": "multipleChoice",
+          "options": [
+            "1/2",
+            "√3/4",
+            "1/4",
+            "3/4"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "D'après la règle de Born, P(1) = |⟨1|ψ⟩|² = |1/2|² = 1/4.",
+          "difficultyLevel": 1
+        }
+      ]
+    },
+    "es": {
+      "title": "Regla de Born",
+      "shortDefinition": "La regla de Born establece que la probabilidad de obtener un resultado de medición específico es el módulo al cuadrado de la amplitud de probabilidad correspondiente: P(i) = |⟨i|ψ⟩|².",
+      "detailedExplanation": "Propuesta por Max Born en 1926, la regla de Born es el puente fundamental entre el formalismo matemático de la mecánica cuántica y las observaciones experimentales. Para un estado cuántico |ψ⟩ y una medición en la base {|i⟩}, la probabilidad de obtener el resultado i es P(i) = |⟨i|ψ⟩|². Esta regla es notable porque el vector de estado contiene amplitudes complejas, pero las mediciones solo producen probabilidades reales. La regla de Born se considera un postulado de la mecánica cuántica — no puede derivarse de principios más básicos. Se aplica a todas las mediciones cuánticas y se generaliza a estados mixtos mediante el formalismo de la matriz densidad: P(i) = Tr(ρ|i⟩⟨i|).",
+      "analogies": [
+        "La regla de Born es como convertir las proporciones de ingredientes de una receta en la probabilidad de saborear cada sabor — las proporciones (amplitudes) determinan la probabilidad, pero debes elevarlas al cuadrado para obtener las probabilidades reales.",
+        "Piénsalo como una lente que convierte el complejo mundo cuántico en las probabilidades de valor real que observamos: el estado cuántico es como un patrón de interferencia intrincado, y la regla de Born te dice cuán brillante aparecerá cada punto."
+      ],
+      "commonMisconceptions": [
+        "La regla de Born NO dice que las probabilidades son iguales a las amplitudes — las probabilidades son el MÓDULO AL CUADRADO de las amplitudes, lo cual es crítico porque las amplitudes son números complejos.",
+        "La regla de Born NO se deriva de otros postulados cuánticos — es en sí misma un postulado fundamental de la mecánica cuántica."
+      ],
+      "keyTakeaways": [
+        "La probabilidad de un resultado de medición es el módulo al cuadrado de la amplitud correspondiente: P(i) = |⟨i|ψ⟩|².",
+        "La regla de Born conecta el formalismo matemático de los estados cuánticos con las probabilidades experimentalmente observables.",
+        "Las fases complejas en las amplitudes afectan los patrones de interferencia pero no las probabilidades de medición individuales."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Un qubit está en el estado |ψ⟩ = (√3/2)|0⟩ + (1/2)|1⟩. Según la regla de Born, ¿cuál es la probabilidad de medir |1⟩?",
+          "questionType": "multipleChoice",
+          "options": [
+            "1/2",
+            "√3/4",
+            "1/4",
+            "3/4"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "Según la regla de Born, P(1) = |⟨1|ψ⟩|² = |1/2|² = 1/4.",
+          "difficultyLevel": 1
+        }
+      ]
+    }
+  },
+  "relatedFormulas": [
+    {
+      "latex": "P(i) = |\\langle i|\\psi\\rangle|^2",
+      "plainTextDescription": {
+        "en": "Born rule for measurement probability",
+        "ko": "측정 확률에 대한 보른 규칙"
+      },
+      "variables": [
+        {
+          "symbol": "P(i)",
+          "meaning": {
+            "en": "Probability of measuring outcome i",
+            "ko": "결과 i를 측정할 확률"
+          }
+        },
+        {
+          "symbol": "⟨i|ψ⟩",
+          "meaning": {
+            "en": "Probability amplitude for outcome i",
+            "ko": "결과 i에 대한 확률 진폭"
+          }
+        }
+      ]
+    }
+  ],
+  "visualizationType": "probabilityHistogram",
+  "verifiedBy": {
+    "verifierName": "Eunmin Park",
+    "verifierCredentials": "IEEE Member, Quantum Computing Educator",
+    "verificationDate": "2026-04-07",
+    "reviewedSources": [
+      "Nielsen & Chuang (2010)",
+      "Born, M. (1926)"
+    ],
+    "confidenceLevel": "undisputed"
+  },
+  "lastReviewed": "2026-04-07",
+  "citationReferences": [
+    "Born, M. (1926). Zur Quantenmechanik der Stoßvorgänge. Zeitschrift für Physik, 37(12), 863-867.",
+    "Nielsen, M. A., & Chuang, I. L. (2010). Quantum Computation and Quantum Information. Cambridge University Press."
+  ],
+  "certaintyNote": "Extracted 2026-12-20 from the production KB, text unchanged; verifiedBy is the owner's earlier record and is not updated by this pass. Source cross-check 2026-12-20 (automated, sources opened that day; details in docs/KB-SOURCE-LOG.md): rule and its density-matrix form supported (IBM Quantum Learning; Watrous arXiv:2507.11536; Preskill Ph219 ch. 2); Born 1926 confirmed as a bibliographic record only (Crossref), the paper itself was not opened."
+}

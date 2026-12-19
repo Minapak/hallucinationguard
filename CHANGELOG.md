@@ -2,6 +2,24 @@
 
 All notable changes to this repository. Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions track `CITATION.cff`.
 
+## [0.9.0] — 2026-12-20 · KB 12 → 20: production entries added after a source cross-check
+
+### Added
+- 8 KB entries in `fixtures/kb-examples/`, copied from the production KB with their text, grade and `verifiedBy` unchanged: `no_cloning`, `quantum_teleportation`, `born_rule`, `oracle`, `phase_kickback`, `hadamard_gate` (established) and `magic_states`, `qldpc_codes` (timebound, asOfDate 2026-07-10). Each `certaintyNote` records the pass.
+- [`docs/KB-SOURCE-LOG.md`](docs/KB-SOURCE-LOG.md): per entry, which statements official sources supported and which sources were opened on 2026-12-20 (Crossref, Stanford SEP, Caltech Ph219/229, MIT OCW, IBM Quantum Learning, arXiv, nature.com, NIST, Federal Register).
+
+### Changed
+- `tests/test_kb_wiki.py` reads the KB size from the directory (floor 12) instead of pinning 12.
+
+### Fixed
+- CI: the runner is pinned to `ubuntu-24.04`. The v0.8.0 push run (2026-12-10) failed at `setup-python` because `ubuntu-latest` had moved to 26.04, which has no CPython 3.9 build. No test ran in that run, so v0.8.0 was pushed without a CI result. The same suite passed locally on 3.9 and 3.15.
+
+### Honest accounting
+- The cross-check is automated. It is not a new human verification, and `verifiedBy` was not touched.
+- 2 entries were held: `post_quantum_migration` (two statements do not match the sources) and `logical_qubit` (the forbidden-claim gate false-blocks its en text; the gate was not loosened).
+- No harvard.edu source was opened. Original papers were checked as Crossref records only.
+- All 20 entries pass the wiki gate in 7 locales. The pinned scorer matrices are unchanged.
+
 ## [0.8.0] — 2026-12-10 · Logic X-ray results (closed-source layer, results only)
 
 ### Added

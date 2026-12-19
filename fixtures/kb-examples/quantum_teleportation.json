@@ -1,0 +1,310 @@
+{
+  "id": "quantum_teleportation",
+  "certainty": "established",
+  "sourceRef": "Bennett et al., Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels, Phys. Rev. Lett. 70, 1895 (1993), doi:10.1103/PhysRevLett.70.1895",
+  "etymology": {
+    "certainty": "established",
+    "sourceRef": "etymonline.com/word/teleportation; Bennett et al., Phys. Rev. Lett. 70, 1895 (1993), doi:10.1103/PhysRevLett.70.1895",
+    "english": "From Greek tele ('far') + Latin portare ('to carry') — 'to carry far'. The word was coined by the writer Charles Fort in 1931 for mysterious science-fiction-style transport, and physicists led by Charles Bennett adopted it in 1993 for their quantum state-transfer protocol.",
+    "cjk": {
+      "hanja": "瞬間移動",
+      "breakdown": "순간이동(瞬間移動) = 瞬(눈깜짝일 순) + 間(사이 간) + 移(옮길 이) + 動(움직일 동) — '눈 깜짝할 사이에 옮겨 감'(통용 표현; 전문 문헌은 음역 '텔레포테이션'도 사용)",
+      "kpsOfficial": "양자 원격 이동 (KPS 2020; 통용: 양자 텔레포테이션)",
+      "ja": "量子テレポーテーション",
+      "zh": "量子隐形传态（yǐnxíng chuántài）"
+    },
+    "translations": {
+      "en": "'Teleportation' welds Greek tele ('far') onto Latin portare ('to carry') — 'to carry far'. The word was not born in a lab: the writer Charles Fort coined it in 1931 for mysterious vanishing-and-reappearing acts, and science fiction made it famous. In 1993 Charles Bennett and his colleagues borrowed it, with a wink, for their protocol that transfers a quantum state — the state travels, not the stuff.",
+      "ko": "teleportation은 그리스어 tele(멀리)와 라틴어 portare(나르다)를 이어 붙인 말 — '멀리 나르다'라는 뜻이에요. 실험실이 아니라 작가 찰스 포트가 1931년에 만든 단어로, SF가 유명하게 만들었죠. 1993년 찰스 베넷 연구팀이 양자 상태를 옮기는 프로토콜에 이 이름을 살짝 장난스럽게 빌려왔어요 — 옮겨지는 건 물질이 아니라 상태랍니다. 통용되는 '순간이동(瞬間移動)'은 눈깜짝일 순 + 사이 간 + 옮길 이 + 움직일 동, '눈 깜짝할 사이에 옮겨 감'이라는 뜻이에요.",
+      "ja": "teleportation はギリシャ語の tele（遠く）とラテン語の portare（運ぶ）をつないだ言葉で、「遠くへ運ぶ」という意味です。実験室ではなく、作家チャールズ・フォートが1931年に作った言葉で、SFがそれを有名にしました。1993年、チャールズ・ベネットたちが量子状態を転送するプロトコルにこの名前を少し茶目っ気を込めて借りてきました — 運ばれるのはモノではなく「状態」です。日本語ではそのまま「量子テレポーテーション」と呼びます。",
+      "zh-Hans": "teleportation 把希腊语 tele（远）和拉丁语 portare（搬运）焊在一起——“运到远方”。这个词不是实验室里诞生的：作家查尔斯·福特在1931年为神秘的凭空消失现象造了它，科幻小说让它家喻户晓。1993年，贝内特等物理学家带着一丝幽默把它借来命名量子态传输协议。中文译名“量子隐形传态”更严谨：隐形（看不见地）+ 传（传送）+ 态（状态）——传的是状态，不是物体。",
+      "de": "'Teleportation' schweißt das griechische tele ('fern') an das lateinische portare ('tragen') — 'in die Ferne tragen'. Das Wort stammt nicht aus dem Labor: Der Schriftsteller Charles Fort prägte es 1931 für rätselhafte Verschwinde-Phänomene, und die Science-Fiction machte es berühmt. 1993 borgten Charles Bennett und Kollegen es sich augenzwinkernd für ihr Protokoll, das einen Quantenzustand überträgt — es reist der Zustand, nicht der Stoff.",
+      "fr": "« Téléportation » soude le grec tele (« loin ») au latin portare (« porter ») — « porter au loin ». Le mot n'est pas né dans un laboratoire : l'écrivain Charles Fort l'a inventé en 1931 pour des disparitions mystérieuses, et la science-fiction l'a rendu célèbre. En 1993, Charles Bennett et ses collègues l'ont emprunté, avec un clin d'œil, pour leur protocole de transfert d'état quantique — c'est l'état qui voyage, pas la matière.",
+      "es": "'Teleportación' suelda el griego tele ('lejos') al latín portare ('llevar') — 'llevar lejos'. La palabra no nació en un laboratorio: el escritor Charles Fort la acuñó en 1931 para desapariciones misteriosas, y la ciencia ficción la hizo famosa. En 1993, Charles Bennett y sus colegas la tomaron prestada, con un guiño, para su protocolo de transferencia de estados cuánticos — viaja el estado, no la materia."
+    }
+  },
+  "category": "foundations",
+  "difficultyLevel": 2,
+  "prerequisites": [
+    "qubit",
+    "entanglement",
+    "bell_states",
+    "measurement",
+    "cnot_gate"
+  ],
+  "translations": {
+    "en": {
+      "title": "Quantum Teleportation",
+      "shortDefinition": "Quantum teleportation is a protocol that transfers an unknown quantum state from one qubit to another using shared entanglement and classical communication, without physically transmitting the qubit.",
+      "detailedExplanation": "Quantum teleportation, proposed by Bennett et al. in 1993, allows Alice to transfer an unknown quantum state |ψ⟩ to Bob using a pre-shared Bell pair and two classical bits of communication. The protocol consists of three steps: (1) Alice performs a Bell measurement on her unknown qubit and her half of the entangled pair, (2) she sends the two-bit measurement result to Bob via a classical channel, and (3) Bob applies the corresponding Pauli correction (I, X, Z, or XZ) to his half of the entangled pair, recovering the original state |ψ⟩. Crucially, the original state at Alice's location is destroyed in the process (satisfying no-cloning), and the quantum information cannot travel faster than light because the classical bits are required.",
+      "analogies": [
+        "Quantum teleportation is like faxing a document where the original is shredded during transmission — the content arrives at the destination, but the original is destroyed, and you need both the fax line (entanglement) and a phone call (classical bits) to complete the transfer.",
+        "Think of two magic envelopes (entangled pair): when Alice writes her message by combining it with her envelope and then calls Bob with instructions, Bob can reconstruct the exact message using his envelope — but Alice's message is gone."
+      ],
+      "commonMisconceptions": [
+        "Quantum teleportation does NOT allow faster-than-light communication — classical communication is required to complete the protocol, which is limited to the speed of light.",
+        "Quantum teleportation does NOT transport matter or energy — it transfers only the quantum state (information) from one qubit to another."
+      ],
+      "keyTakeaways": [
+        "Quantum teleportation requires a shared entangled pair and two classical bits of communication.",
+        "The original state is destroyed during teleportation, consistent with the no-cloning theorem.",
+        "Teleportation is a key primitive in quantum networking, quantum error correction, and measurement-based quantum computing."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "How many classical bits must Alice send to Bob to complete quantum teleportation of one qubit?",
+          "questionType": "multipleChoice",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "Alice must send 2 classical bits encoding her Bell measurement result, which Bob uses to apply the correct Pauli correction to his qubit.",
+          "difficultyLevel": 2
+        }
+      ]
+    },
+    "ko": {
+      "title": "양자 텔레포테이션",
+      "shortDefinition": "양자 텔레포테이션은 공유된 얽힘과 고전적 통신을 사용하여 미지의 양자 상태를 물리적 전송 없이 한 큐비트에서 다른 큐비트로 전달하는 프로토콜입니다.",
+      "detailedExplanation": "1993년 Bennett 등이 제안한 양자 텔레포테이션은 사전 공유된 벨 쌍과 두 고전적 비트의 통신을 사용하여 앨리스가 미지의 양자 상태 |ψ⟩를 밥에게 전달할 수 있게 합니다. 프로토콜은 세 단계로 구성됩니다: (1) 앨리스가 미지의 큐비트와 얽힌 쌍의 자신의 절반에 대해 벨 측정을 수행, (2) 두 비트 측정 결과를 고전적 채널로 밥에게 전송, (3) 밥이 얽힌 쌍의 자신의 절반에 해당하는 파울리 보정(I, X, Z, 또는 XZ)을 적용하여 원래 상태 |ψ⟩를 복구. 중요한 것은 앨리스 위치의 원래 상태가 과정에서 파괴되고(복제 불가 만족), 고전적 비트가 필요하므로 양자 정보가 빛보다 빠르게 전달될 수 없다는 것입니다.",
+      "analogies": [
+        "양자 텔레포테이션은 전송 중 원본이 파쇄되는 팩스와 같습니다 — 내용은 목적지에 도착하지만 원본은 파괴되고, 전송을 완료하려면 팩스 라인(얽힘)과 전화(고전적 비트) 모두 필요합니다.",
+        "두 개의 마법 봉투(얽힌 쌍)를 생각해보세요: 앨리스가 자신의 봉투와 메시지를 결합하여 쓰고 밥에게 지시를 전화하면, 밥은 자신의 봉투로 정확한 메시지를 재구성할 수 있습니다 — 하지만 앨리스의 메시지는 사라집니다."
+      ],
+      "commonMisconceptions": [
+        "양자 텔레포테이션은 초광속 통신을 허용하지 않습니다 — 프로토콜을 완료하기 위해 빛의 속도로 제한되는 고전적 통신이 필요합니다.",
+        "양자 텔레포테이션은 물질이나 에너지를 전송하지 않습니다 — 한 큐비트에서 다른 큐비트로 양자 상태(정보)만 전달합니다."
+      ],
+      "keyTakeaways": [
+        "양자 텔레포테이션은 공유된 얽힌 쌍과 두 고전적 비트의 통신이 필요합니다.",
+        "원래 상태는 텔레포테이션 중 파괴되어 복제 불가 정리와 일치합니다.",
+        "텔레포테이션은 양자 네트워킹, 양자 오류 수정, 측정 기반 양자 컴퓨팅의 핵심 원시 연산입니다."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "한 큐비트의 양자 텔레포테이션을 완료하기 위해 앨리스가 밥에게 보내야 하는 고전적 비트 수는?",
+          "questionType": "multipleChoice",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "앨리스는 벨 측정 결과를 인코딩하는 2개의 고전적 비트를 보내야 하며, 밥은 이를 사용하여 자신의 큐비트에 올바른 파울리 보정을 적용합니다.",
+          "difficultyLevel": 2
+        }
+      ]
+    },
+    "ja": {
+      "title": "量子テレポーテーション",
+      "shortDefinition": "量子テレポーテーションは、共有されたエンタングルメントと古典通信を使用して、量子ビットを物理的に送信することなく未知の量子状態を一つの量子ビットから別の量子ビットに転送するプロトコルです。",
+      "detailedExplanation": "1993年にBennettらによって提案された量子テレポーテーションは、事前共有されたベルペアと2つの古典ビットの通信を使用して、アリスが未知の量子状態|ψ⟩をボブに転送できるようにします。プロトコルは3つのステップで構成されます：(1)アリスが未知の量子ビットとエンタングルペアの自分の半分にベル測定を実行、(2)2ビットの測定結果を古典チャネルでボブに送信、(3)ボブがエンタングルペアの自分の半分に対応するパウリ補正を適用して元の状態を回復。重要なのは、アリスの位置の元の状態がプロセスで破壊され（複製不可能を満たす）、古典ビットが必要なため量子情報が光速より速く伝わることができないことです。",
+      "analogies": [
+        "量子テレポーテーションは送信中に原本が細断されるファックスのようなものです — 内容は目的地に届きますが原本は破壊され、転送を完了するにはファックス回線（エンタングルメント）と電話（古典ビット）の両方が必要です。",
+        "2つの魔法の封筒（エンタングルペア）を考えてください：アリスが自分の封筒とメッセージを組み合わせて書き、ボブに指示を電話すると、ボブは自分の封筒を使って正確なメッセージを再構成できます — しかしアリスのメッセージは消えます。"
+      ],
+      "commonMisconceptions": [
+        "量子テレポーテーションは光速超の通信を可能にしません — プロトコルを完了するには光速に制限される古典通信が必要です。",
+        "量子テレポーテーションは物質やエネルギーを輸送しません — 一つの量子ビットから別の量子ビットへ量子状態（情報）のみを転送します。"
+      ],
+      "keyTakeaways": [
+        "量子テレポーテーションには共有されたエンタングルペアと2つの古典ビットの通信が必要です。",
+        "元の状態はテレポーテーション中に破壊され、複製不可能定理と一致します。",
+        "テレポーテーションは量子ネットワーキング、量子誤り訂正、測定ベース量子計算の重要なプリミティブです。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "1量子ビットの量子テレポーテーションを完了するために、アリスはボブに何ビットの古典ビットを送る必要がありますか？",
+          "questionType": "multipleChoice",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "アリスはベル測定結果をエンコードする2つの古典ビットを送る必要があり、ボブはこれを使って自分の量子ビットに正しいパウリ補正を適用します。",
+          "difficultyLevel": 2
+        }
+      ]
+    },
+    "zh-Hans": {
+      "title": "量子隐形传态",
+      "shortDefinition": "量子隐形传态是一种协议，使用共享纠缠和经典通信，在不物理传输量子比特的情况下将未知量子态从一个量子比特传递到另一个。",
+      "detailedExplanation": "量子隐形传态由Bennett等人于1993年提出，允许Alice使用预先共享的贝尔对和两个经典比特的通信将未知量子态|ψ⟩传递给Bob。协议包含三个步骤：(1)Alice对她的未知量子比特和纠缠对的一半进行贝尔测量，(2)通过经典信道将两比特测量结果发送给Bob，(3)Bob对纠缠对的另一半应用相应的泡利修正恢复原始态。关键是Alice位置的原始态在过程中被销毁（满足不可克隆），量子信息不能超光速传播因为需要经典比特。",
+      "analogies": [
+        "量子隐形传态就像传真时原件被碎纸——内容到达目的地但原件被销毁，你需要传真线（纠缠）和电话（经典比特）来完成传输。",
+        "想象两个魔法信封（纠缠对）：当Alice将她的消息与信封结合并打电话告诉Bob指令时，Bob可以用他的信封重建精确的消息——但Alice的消息消失了。"
+      ],
+      "commonMisconceptions": [
+        "量子隐形传态不允许超光速通信——完成协议需要受光速限制的经典通信。",
+        "量子隐形传态不传输物质或能量——它只将量子态（信息）从一个量子比特转移到另一个。"
+      ],
+      "keyTakeaways": [
+        "量子隐形传态需要共享纠缠对和两个经典比特的通信。",
+        "原始态在隐形传态过程中被销毁，与不可克隆定理一致。",
+        "隐形传态是量子网络、量子纠错和基于测量的量子计算的关键基元。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "要完成一个量子比特的量子隐形传态，Alice必须向Bob发送多少经典比特？",
+          "questionType": "multipleChoice",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "Alice必须发送编码贝尔测量结果的2个经典比特，Bob使用这些比特对他的量子比特应用正确的泡利修正。",
+          "difficultyLevel": 2
+        }
+      ]
+    },
+    "de": {
+      "title": "Quantenteleportation",
+      "shortDefinition": "Quantenteleportation ist ein Protokoll, das einen unbekannten Quantenzustand unter Verwendung geteilter Verschränkung und klassischer Kommunikation von einem Qubit auf ein anderes überträgt, ohne das Qubit physisch zu senden.",
+      "detailedExplanation": "Die 1993 von Bennett et al. vorgeschlagene Quantenteleportation ermöglicht es Alice, einen unbekannten Quantenzustand |ψ⟩ an Bob zu übertragen, unter Verwendung eines vorab geteilten Bell-Paares und zweier klassischer Bits. Das Protokoll besteht aus drei Schritten: (1) Alice führt eine Bell-Messung durch, (2) sie sendet das Zwei-Bit-Ergebnis klassisch an Bob, (3) Bob wendet die entsprechende Pauli-Korrektur an. Der Originalzustand bei Alice wird dabei zerstört (No-Cloning), und die Information kann nicht schneller als Licht reisen, da die klassischen Bits erforderlich sind.",
+      "analogies": [
+        "Quantenteleportation ist wie das Faxen eines Dokuments, bei dem das Original geschreddert wird — der Inhalt kommt am Ziel an, aber das Original wird zerstört, und Sie brauchen sowohl die Faxleitung (Verschränkung) als auch einen Anruf (klassische Bits).",
+        "Denken Sie an zwei magische Briefumschläge (verschränktes Paar): Alice schreibt ihre Nachricht durch Kombination mit ihrem Umschlag und ruft Bob mit Anweisungen an — Bob rekonstruiert die Nachricht, aber Alices Nachricht ist weg."
+      ],
+      "commonMisconceptions": [
+        "Quantenteleportation ermöglicht KEINE Überlichtgeschwindigkeitskommunikation — klassische Kommunikation ist erforderlich.",
+        "Quantenteleportation transportiert KEINE Materie oder Energie — sie überträgt nur den Quantenzustand (Information)."
+      ],
+      "keyTakeaways": [
+        "Quantenteleportation erfordert ein geteiltes verschränktes Paar und zwei klassische Bits Kommunikation.",
+        "Der Originalzustand wird während der Teleportation zerstört, konsistent mit dem No-Cloning-Theorem.",
+        "Teleportation ist ein Schlüsselprimitiv in Quantennetzwerken, Quantenfehlerkorrektur und messungsbasierter Quantenberechnung."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Wie viele klassische Bits muss Alice an Bob senden, um die Quantenteleportation eines Qubits abzuschließen?",
+          "questionType": "multipleChoice",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "Alice muss 2 klassische Bits senden, die ihr Bell-Messergebnis kodieren, damit Bob die richtige Pauli-Korrektur anwenden kann.",
+          "difficultyLevel": 2
+        }
+      ]
+    },
+    "fr": {
+      "title": "Téléportation quantique",
+      "shortDefinition": "La téléportation quantique est un protocole qui transfère un état quantique inconnu d'un qubit à un autre en utilisant l'intrication partagée et la communication classique, sans transmettre physiquement le qubit.",
+      "detailedExplanation": "Proposée par Bennett et al. en 1993, la téléportation quantique permet à Alice de transférer un état quantique inconnu |ψ⟩ à Bob en utilisant une paire de Bell pré-partagée et deux bits classiques. Le protocole comprend trois étapes : (1) Alice effectue une mesure de Bell, (2) elle envoie le résultat de deux bits classiquement à Bob, (3) Bob applique la correction de Pauli correspondante. L'état original chez Alice est détruit (respectant le non-clonage), et l'information ne peut pas voyager plus vite que la lumière car les bits classiques sont nécessaires.",
+      "analogies": [
+        "La téléportation quantique est comme faxer un document où l'original est déchiqueté — le contenu arrive à destination mais l'original est détruit, et vous avez besoin de la ligne de fax (intrication) et d'un appel (bits classiques).",
+        "Imaginez deux enveloppes magiques (paire intriquée) : Alice écrit son message en le combinant avec son enveloppe et appelle Bob avec des instructions — Bob reconstruit le message exact, mais celui d'Alice a disparu."
+      ],
+      "commonMisconceptions": [
+        "La téléportation quantique ne permet PAS la communication supraluminique — la communication classique est nécessaire.",
+        "La téléportation quantique ne transporte PAS de matière ou d'énergie — elle ne transfère que l'état quantique (information)."
+      ],
+      "keyTakeaways": [
+        "La téléportation quantique nécessite une paire intriquée partagée et deux bits classiques de communication.",
+        "L'état original est détruit pendant la téléportation, conformément au théorème de non-clonage.",
+        "La téléportation est un primitive clé en réseau quantique, correction d'erreurs et calcul quantique basé sur la mesure."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Combien de bits classiques Alice doit-elle envoyer à Bob pour compléter la téléportation quantique d'un qubit ?",
+          "questionType": "multipleChoice",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "Alice doit envoyer 2 bits classiques encodant son résultat de mesure de Bell, que Bob utilise pour appliquer la correction de Pauli correcte.",
+          "difficultyLevel": 2
+        }
+      ]
+    },
+    "es": {
+      "title": "Teleportación cuántica",
+      "shortDefinition": "La teleportación cuántica es un protocolo que transfiere un estado cuántico desconocido de un qubit a otro usando entrelazamiento compartido y comunicación clásica, sin transmitir físicamente el qubit.",
+      "detailedExplanation": "Propuesta por Bennett et al. en 1993, la teleportación cuántica permite a Alice transferir un estado cuántico desconocido |ψ⟩ a Bob usando un par de Bell pre-compartido y dos bits clásicos. El protocolo consta de tres pasos: (1) Alice realiza una medición de Bell, (2) envía el resultado de dos bits clásicamente a Bob, (3) Bob aplica la corrección de Pauli correspondiente. El estado original en la ubicación de Alice se destruye (satisfaciendo no clonación), y la información no puede viajar más rápido que la luz porque se requieren los bits clásicos.",
+      "analogies": [
+        "La teleportación cuántica es como enviar un fax donde el original se tritura — el contenido llega al destino pero el original se destruye, y necesitas la línea de fax (entrelazamiento) y una llamada (bits clásicos).",
+        "Imagina dos sobres mágicos (par entrelazado): Alice escribe su mensaje combinándolo con su sobre y llama a Bob con instrucciones — Bob reconstruye el mensaje exacto, pero el de Alice desapareció."
+      ],
+      "commonMisconceptions": [
+        "La teleportación cuántica NO permite comunicación más rápida que la luz — se requiere comunicación clásica.",
+        "La teleportación cuántica NO transporta materia ni energía — solo transfiere el estado cuántico (información)."
+      ],
+      "keyTakeaways": [
+        "La teleportación cuántica requiere un par entrelazado compartido y dos bits clásicos de comunicación.",
+        "El estado original se destruye durante la teleportación, consistente con el teorema de no clonación.",
+        "La teleportación es un primitivo clave en redes cuánticas, corrección de errores y computación cuántica basada en medición."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "¿Cuántos bits clásicos debe enviar Alice a Bob para completar la teleportación cuántica de un qubit?",
+          "questionType": "multipleChoice",
+          "options": [
+            "0",
+            "1",
+            "2",
+            "3"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "Alice debe enviar 2 bits clásicos que codifican su resultado de medición de Bell, que Bob usa para aplicar la corrección de Pauli correcta.",
+          "difficultyLevel": 2
+        }
+      ]
+    }
+  },
+  "relatedFormulas": [
+    {
+      "latex": "|\\psi\\rangle_{\\text{in}} \\otimes |\\Phi^+\\rangle_{AB} \\xrightarrow{\\text{Bell meas. + correction}} |\\psi\\rangle_{\\text{out}}",
+      "plainTextDescription": {
+        "en": "Quantum teleportation protocol: input state + Bell pair -> output state via Bell measurement and Pauli correction",
+        "ko": "양자 텔레포테이션 프로토콜: 입력 상태 + 벨 쌍 -> 벨 측정과 파울리 보정을 통한 출력 상태"
+      },
+      "variables": [
+        {
+          "symbol": "|ψ⟩",
+          "meaning": {
+            "en": "Unknown quantum state to be teleported",
+            "ko": "텔레포트할 미지의 양자 상태"
+          }
+        },
+        {
+          "symbol": "|Φ⁺⟩",
+          "meaning": {
+            "en": "Shared Bell state between Alice and Bob",
+            "ko": "앨리스와 밥 사이의 공유된 벨 상태"
+          }
+        }
+      ]
+    }
+  ],
+  "visualizationType": "circuitDiagram",
+  "verifiedBy": {
+    "verifierName": "Eunmin Park",
+    "verifierCredentials": "IEEE Member, Quantum Computing Educator",
+    "verificationDate": "2026-04-07",
+    "reviewedSources": [
+      "Nielsen & Chuang (2010)",
+      "Bennett et al. (1993)"
+    ],
+    "confidenceLevel": "undisputed"
+  },
+  "lastReviewed": "2026-04-07",
+  "citationReferences": [
+    "Bennett, C. H., et al. (1993). Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels. Physical Review Letters, 70(13), 1895.",
+    "Nielsen, M. A., & Chuang, I. L. (2010). Quantum Computation and Quantum Information. Cambridge University Press."
+  ],
+  "certaintyNote": "Extracted 2026-12-20 from the production KB, text unchanged; verifiedBy is the owner's earlier record and is not updated by this pass. Source cross-check 2026-12-20 (automated, sources opened that day; details in docs/KB-SOURCE-LOG.md): protocol (one e-bit, two classical bits, Pauli correction, original destroyed) supported (Crossref; IBM Quantum Learning; Preskill Ph229 ch. 4; MIT OCW 8.05). No opened source states the no-faster-than-light point for teleportation in those words."
+}

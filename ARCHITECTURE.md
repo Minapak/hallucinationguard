@@ -18,7 +18,7 @@ hallucinationguard/
 │   ├── samples/hgm_misconceptions_3.json # 3 synthetic misconception items (schema v3.1, HGM01-03):
 │   │                                  #   spinning coin / "simply both 0 and 1" / hidden definite value
 │   │                                  #   — authored wrong answers, NOT part of HG120
-│   └── kb-examples/*.json             # 12 verified KB concepts: certainty grade, DOI sourceRef,
+│   └── kb-examples/*.json             # 20 verified KB concepts: certainty grade, DOI sourceRef,
 │                                      #   7-locale translations, verifier record
 ├── reference/score_v0.py              # the production V0 baseline scorer (single file, stdlib only)
 ├── reference/dimensions_v1.py         # separate-dimension report: correctness · attribution ·
@@ -45,8 +45,10 @@ hallucinationguard/
 │   │   (+ provenance_matrix_pins.json)#   pinned per-locale state matrix over the 20-item sample
 │   └── test_semantic_entropy.py       # clustering + discrete entropy with a fake judge
 ├── docs/                              # SCHEMA.md · TEST_GUIDE.md · AUDIT-2026-07-19.md · KB-WIKI.md
+│                                      #   · KB-SOURCE-LOG.md (dated source cross-check passes)
+│                                      #   · LOGIC-XRAY-RESULTS-2026-12-10.md (+ .json; results only)
 │   └── literature/                    #   vendored CC BY 4.0 full texts + licence table of every source
-└── .github/workflows/ci.yml           # SHA-pinned, least-privilege, Python 3.9+3.14 matrix
+└── .github/workflows/ci.yml           # SHA-pinned, least-privilege, Python 3.9+3.14 matrix on ubuntu-24.04
 ```
 
 ## Data flow of the scorer

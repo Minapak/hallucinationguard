@@ -1,6 +1,6 @@
 # KB concept wiki with a verification gate (v0.6.0)
 
-`reference/kb_wiki.py` turns the 12 verified concepts in `fixtures/kb-examples/` into an
+`reference/kb_wiki.py` turns the verified concepts in `fixtures/kb-examples/` into an
 interlinked wiki, and puts every write behind the HallucinationGuard gate. Zero dependencies,
 CPython 3.9+, offline, no LLM (rules mode).
 
@@ -24,9 +24,9 @@ Every command builds a fresh in-memory wiki and ends with the page count and the
   `reference/sq_memory/NOTICE.md` and the repo `NOTICE`.
 - One **source per concept** (`source_id` = concept id, page `source-<id>`).
 - Explicit entities, so pages link through what concepts share:
-  - **term pages**: the 12 concept titles in the build locale ("Superposition" collects notes
+  - **term pages**: the concept titles in the build locale ("Superposition" collects notes
     from Qubit, Decoherence, Bloch Sphere, Interference, …);
-  - **DOI pages**: one per DOI cited in `sourceRef` / `certaintyNote` (12 in total). Qubit and
+  - **DOI pages**: one per DOI cited in `sourceRef` / `certaintyNote`. Qubit and
     Superposition both cite Nielsen & Chuang, so `doi-10-1017-cbo9780511976667` links the two.
 - Ingested per concept: short definition, detailed explanation, key takeaways, and one generated
   line per cited DOI (`"Qubit cites doi:… (primary source)."`). Raw citation strings are not
@@ -57,7 +57,7 @@ quantum_error_correction). Checked field by field, 0 of 12 do. This result is pi
 text. So score_v0 adds the misconception gate here, not a truth check: the concepts are verified
 upstream (verifier records, DOIs).
 
-Result today: all 12 concepts pass in all 7 locales (`unverified queue 0`).
+Result on 2026-12-20: all 20 concepts pass in all 7 locales (`unverified queue 0`). The 3-of-12 measurement above was taken on the original 12 concepts. One production entry, `logical_qubit`, false-blocks the same way and was left out ([KB-SOURCE-LOG.md](KB-SOURCE-LOG.md)).
 
 ### Proposed text (`KBWiki.propose(candidate_text, concept_id=None)`)
 
@@ -109,6 +109,6 @@ SQLAlchemy may pass `KBWiki(store=SQLStore(engine))`.
 
 ## Scope
 
-This is a reference build over 12 sample concepts, not a production service. The queue lives in
+This is a reference build over 20 sample concepts, not a production service. The queue lives in
 memory for the life of the `KBWiki` object. The wiki does not decide truth: it only admits text
 that the repo's documented gates fail to object to.

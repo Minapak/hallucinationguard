@@ -1,0 +1,408 @@
+{
+  "id": "qldpc_codes",
+  "certainty": "timebound",
+  "certaintyNote": "Graded 2026-07-10 (human sign-off): timebound, asOfDate 2026-07-10 — IBM roadmap dates (Kookaburra 2026, Starling 2029, Blue Jay 2033) are corporate plans, not achievements, and may slip; the ~67 µs real-time decoding record (NVIDIA GH200 + Quantinuum Helios, Nov 2025) is a fast-moving benchmark. The [[144,12,12]] gross-code result itself is peer-reviewed (Nature 627, 2024). Extracted 2026-12-20 from the production KB, text unchanged; verifiedBy is the owner's earlier record and is not updated by this pass. Source cross-check 2026-12-20 (automated, sources opened that day; details in docs/KB-SOURCE-LOG.md): Bravyi et al. record supported by Crossref (12 logical qubits, 288 physical qubits; pages 778-782); the [[144,12,12]] notation was not checked in the paper body. IBM's roadmap page still lists Kookaburra under 2026 and Starling for 2029; no delivery announcement for Kookaburra was found on 2026-12-20, and the page does not use the word 'logical' for the 200-qubit Starling target. The ~67 us decoding figure was not re-checked. asOfDate is left at the owner's 2026-07-10 grading.",
+  "sourceRef": "Bravyi et al., Nature 627 (March 2024), doi:10.1038/s41586-024-07107-7",
+  "asOfDate": "2026-07-10",
+  "category": "errorCorrection",
+  "difficultyLevel": 4,
+  "prerequisites": [
+    "quantum_error_correction",
+    "logical_qubit"
+  ],
+  "translations": {
+    "en": {
+      "title": "qLDPC Codes",
+      "shortDefinition": "Quantum low-density parity-check (qLDPC) codes protect many logical qubits with far fewer physical qubits than surface codes: IBM's bivariate-bicycle 'gross code' [[144,12,12]] stores 12 logical qubits in 288 physical qubits — matching surface-code performance with about 10x fewer qubits.",
+      "detailedExplanation": "The surface code encodes just one logical qubit per patch, so a useful machine would need millions of physical qubits. qLDPC codes attack this overhead. 'Low-density' means each parity check involves only a few qubits and each qubit participates in only a few checks — but unlike the surface code, the checks may connect distant qubits, and that long-range structure buys a much higher encoding rate. The landmark result: IBM's bivariate-bicycle 'gross code' [[144,12,12]] (Bravyi et al., Nature 627, March 2024) encodes 12 logical qubits at distance 12 using 144 data plus 144 check qubits = 288 physical qubits, matching surface-code performance with roughly 10x fewer qubits. The trade-offs are real: the required long-range couplers are hard to build in superconducting hardware, decoding is heavier, and logical operations are less mature than surface-code lattice surgery. IBM's roadmap builds on the gross code: Kookaburra (2026, first qLDPC memory module), Starling (2029, 200 logical qubits and 100 million gates), Blue Jay (2033, 2,000 logical qubits). These roadmap entries are plans, not achievements — dates can slip and targets can change. Meanwhile the classical side is catching up: the first real-time qLDPC decoding was demonstrated at about 67 µs median latency using an NVIDIA GH200 attached to Quantinuum's Helios (NVIDIA Technical Blog, 2025-11-17).",
+      "analogies": [
+        "Guarding 12 treasures at school: you could give every treasure its own huge team of 100 guards (surface code) — or set up one clever neighborhood watch where each guard checks only a few lockers and each locker is checked by a few guards, some patrolling across the whole school. That shared watch protects all 12 treasures with far fewer guards.",
+        "qLDPC is the quantum cousin of classical LDPC codes — the error-correcting codes already inside your phone's Wi-Fi and 5G. The classical version took decades from invention to deployment; the quantum version is in the middle of that journey."
+      ],
+      "commonMisconceptions": [
+        "'10x fewer qubits' is not free: the gross code needs long-range connections between distant qubits (hard in 2D superconducting chips, where the surface code only needs nearest neighbors), heavier real-time decoding, and its logical-gate toolbox is less mature than surface-code lattice surgery.",
+        "IBM's Kookaburra (2026), Starling (2029) and Blue Jay (2033) are roadmap PLANS, not demonstrated machines — treat the dates as intentions, not facts.",
+        "qLDPC does not replace the threshold theorem or make errors disappear — it reduces the physical-qubit overhead per logical qubit; error correction is still continuous, and decoding must keep up in real time."
+      ],
+      "keyTakeaways": [
+        "qLDPC codes use sparse parity checks with long-range connections to encode many logical qubits per block, unlike the one-per-patch surface code.",
+        "IBM's bivariate-bicycle 'gross code' [[144,12,12]] (Bravyi et al., Nature 627, March 2024): 12 logical qubits at distance 12 in 144 data + 144 check = 288 physical qubits — about 10x fewer than comparable surface codes.",
+        "The price: long-range couplers, heavier decoding, and less mature logical operations than surface-code lattice surgery.",
+        "IBM's roadmap (Kookaburra 2026 → Starling 2029, 200 logical qubits / 100M gates → Blue Jay 2033, 2,000 logical qubits) is a plan, not an achievement.",
+        "First real-time qLDPC decoding: ~67 µs median, NVIDIA GH200 + Quantinuum Helios (NVIDIA Technical Blog, 2025-11-17)."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "What does the code notation [[144,12,12]] of IBM's gross code mean?",
+          "questionType": "multipleChoice",
+          "options": [
+            "144 logical qubits, 12 physical qubits, 12 gates",
+            "144 data qubits encode 12 logical qubits with code distance 12",
+            "144 checks run 12 times over 12 qubits",
+            "A code that corrects exactly 144 errors"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "In [[n,k,d]] notation, n=144 data qubits encode k=12 logical qubits at distance d=12. With 144 additional check qubits, the gross code uses 288 physical qubits — about 10x fewer than surface codes of comparable performance.",
+          "difficultyLevel": 4
+        },
+        {
+          "questionText": "What is the main hardware price of the gross code's ~10x qubit savings compared with the surface code?",
+          "questionType": "multipleChoice",
+          "options": [
+            "It only works at room temperature",
+            "It requires long-range connections between distant qubits, while the surface code needs only nearest-neighbor links",
+            "It cannot detect phase errors",
+            "It needs no classical decoding"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "The gross code's high encoding rate comes from checks that connect distant qubits — hard to build in 2D superconducting chips. It also demands heavier real-time decoding, and its logical operations are less mature than surface-code lattice surgery.",
+          "difficultyLevel": 4
+        }
+      ]
+    },
+    "ko": {
+      "title": "qLDPC 코드",
+      "shortDefinition": "양자 저밀도 패리티 검사(qLDPC) 코드는 표면 코드보다 훨씬 적은 물리 큐비트로 많은 논리 큐비트를 보호합니다: IBM의 이변수 자전거(bivariate-bicycle) '그로스 코드' [[144,12,12]]는 288개 물리 큐비트에 논리 큐비트 12개를 저장하며 — 약 10배 적은 큐비트로 표면 코드와 같은 성능을 냅니다.",
+      "detailedExplanation": "표면 코드는 패치 하나당 논리 큐비트 하나만 인코딩하므로, 유용한 기계에는 수백만 개의 물리 큐비트가 필요합니다. qLDPC 코드는 이 오버헤드를 공략합니다. '저밀도'란 각 패리티 검사가 소수의 큐비트만 포함하고, 각 큐비트가 소수의 검사에만 참여한다는 뜻입니다 — 다만 표면 코드와 달리 검사가 멀리 떨어진 큐비트를 연결할 수 있고, 이 장거리 구조가 훨씬 높은 인코딩 비율을 사줍니다. 이정표가 된 결과: IBM의 이변수 자전거 '그로스 코드' [[144,12,12]](Bravyi 외, Nature 627, 2024년 3월)는 데이터 큐비트 144개 + 검사 큐비트 144개 = 물리 큐비트 288개로 거리 12의 논리 큐비트 12개를 인코딩하며, 약 10배 적은 큐비트로 표면 코드와 같은 성능을 냅니다. 대가도 실재합니다: 필요한 장거리 커플러는 초전도 하드웨어에서 만들기 어렵고, 디코딩이 더 무겁고, 논리 연산은 표면 코드의 격자 수술(lattice surgery)보다 덜 성숙합니다. IBM 로드맵은 그로스 코드 위에 서 있습니다: Kookaburra(2026, 최초의 qLDPC 메모리 모듈) → Starling(2029, 논리 큐비트 200개 / 게이트 1억 개) → Blue Jay(2033, 논리 큐비트 2,000개). 이 로드맵 항목들은 계획이지 성취가 아닙니다 — 날짜는 밀릴 수 있고 목표는 바뀔 수 있습니다. 한편 고전 측도 따라오고 있습니다: 최초의 실시간 qLDPC 디코딩이 퀀티뉴엄 Helios에 부착된 NVIDIA GH200으로 중앙값 약 67 µs에 시연되었습니다(NVIDIA 기술 블로그, 2025-11-17).",
+      "analogies": [
+        "학교에서 보물 12개를 지키기: 보물마다 100명짜리 큰 경비팀을 따로 붙일 수도 있어요(표면 코드) — 아니면 경비원 한 명이 사물함 몇 개만 확인하고, 사물함 하나는 경비원 몇 명이 나눠 확인하는 똑똑한 마을 순찰대를 만들 수도 있어요. 몇몇은 학교 전체를 가로질러 순찰하죠. 이 공유 순찰대는 훨씬 적은 경비원으로 보물 12개를 한꺼번에 지켜요.",
+        "qLDPC는 고전 LDPC 코드의 양자 사촌입니다 — 이미 여러분 휴대폰의 Wi-Fi와 5G 안에 들어 있는 오류정정 코드죠. 고전 버전은 발명에서 상용화까지 수십 년이 걸렸고, 양자 버전은 그 여정의 한가운데에 있습니다."
+      ],
+      "commonMisconceptions": [
+        "'10배 적은 큐비트'는 공짜가 아닙니다: 그로스 코드는 멀리 떨어진 큐비트 사이의 장거리 연결이 필요하고(최근접 이웃만 필요한 표면 코드와 달리 2D 초전도 칩에서 어렵습니다), 실시간 디코딩이 더 무겁고, 논리 게이트 도구상자는 표면 코드의 격자 수술보다 덜 성숙합니다.",
+        "IBM의 Kookaburra(2026), Starling(2029), Blue Jay(2033)는 로드맵 '계획'이지 시연된 기계가 아닙니다 — 날짜는 의도이지 사실이 아닙니다.",
+        "qLDPC는 임계값 정리를 대체하거나 오류를 없애지 않습니다 — 논리 큐비트당 물리 큐비트 오버헤드를 줄일 뿐이며, 오류정정은 여전히 지속적이고 디코딩은 실시간으로 따라가야 합니다."
+      ],
+      "keyTakeaways": [
+        "qLDPC 코드는 장거리 연결을 가진 희소 패리티 검사로 블록당 많은 논리 큐비트를 인코딩합니다 — 패치당 하나뿐인 표면 코드와 다릅니다.",
+        "IBM 이변수 자전거 '그로스 코드' [[144,12,12]](Bravyi 외, Nature 627, 2024년 3월): 데이터 144 + 검사 144 = 물리 큐비트 288개에 거리 12 논리 큐비트 12개 — 비슷한 성능의 표면 코드보다 약 10배 적음.",
+        "대가: 장거리 커플러, 더 무거운 디코딩, 표면 코드 격자 수술보다 덜 성숙한 논리 연산.",
+        "IBM 로드맵(Kookaburra 2026 → Starling 2029, 논리 200개/게이트 1억 → Blue Jay 2033, 논리 2,000개)은 계획이지 성취가 아닙니다.",
+        "최초의 실시간 qLDPC 디코딩: 중앙값 약 67 µs, NVIDIA GH200 + 퀀티뉴엄 Helios(NVIDIA 기술 블로그, 2025-11-17)."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "IBM 그로스 코드의 표기 [[144,12,12]]는 무엇을 뜻합니까?",
+          "questionType": "multipleChoice",
+          "options": [
+            "논리 큐비트 144개, 물리 큐비트 12개, 게이트 12개",
+            "데이터 큐비트 144개가 코드 거리 12로 논리 큐비트 12개를 인코딩",
+            "검사 144개를 큐비트 12개에 12번 실행",
+            "정확히 144개의 오류를 수정하는 코드"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "[[n,k,d]] 표기에서 데이터 큐비트 n=144개가 거리 d=12로 논리 큐비트 k=12개를 인코딩합니다. 검사 큐비트 144개를 더해 그로스 코드는 물리 큐비트 288개를 사용합니다 — 비슷한 성능의 표면 코드보다 약 10배 적습니다.",
+          "difficultyLevel": 4
+        },
+        {
+          "questionText": "그로스 코드가 표면 코드 대비 약 10배의 큐비트 절감을 얻는 대신 치르는 주된 하드웨어 대가는?",
+          "questionType": "multipleChoice",
+          "options": [
+            "상온에서만 작동한다",
+            "멀리 떨어진 큐비트 사이의 장거리 연결이 필요하다(표면 코드는 최근접 이웃 연결만 필요)",
+            "위상 오류를 감지할 수 없다",
+            "고전 디코딩이 필요 없다"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "그로스 코드의 높은 인코딩 비율은 멀리 떨어진 큐비트를 연결하는 검사에서 나옵니다 — 2D 초전도 칩에서 만들기 어렵습니다. 또한 더 무거운 실시간 디코딩을 요구하고, 논리 연산은 표면 코드 격자 수술보다 덜 성숙합니다.",
+          "difficultyLevel": 4
+        }
+      ]
+    },
+    "ja": {
+      "title": "qLDPC符号",
+      "shortDefinition": "量子低密度パリティ検査（qLDPC）符号は、表面符号よりはるかに少ない物理量子ビットで多くの論理量子ビットを保護します：IBMの二変数バイシクル「グロス符号」[[144,12,12]]は288個の物理量子ビットに12個の論理量子ビットを格納し — 約10分の1の量子ビット数で表面符号と同等の性能を出します。",
+      "detailedExplanation": "表面符号はパッチ1つにつき論理量子ビット1個しか符号化できないため、有用な機械には数百万個の物理量子ビットが必要になります。qLDPC符号はこのオーバーヘッドに挑みます。「低密度」とは、各パリティ検査が少数の量子ビットしか含まず、各量子ビットが少数の検査にしか参加しないことを意味します — ただし表面符号と違い、検査は遠く離れた量子ビットを結んでよく、この長距離構造がはるかに高い符号化率をもたらします。画期的な成果：IBMの二変数バイシクル「グロス符号」[[144,12,12]]（Bravyi他、Nature 627、2024年3月）は、データ量子ビット144個＋検査量子ビット144個＝物理量子ビット288個で距離12の論理量子ビット12個を符号化し、約10分の1の量子ビット数で表面符号と同等の性能を達成しました。代償も現実です：必要な長距離カプラは超伝導ハードウェアで作りにくく、デコードはより重く、論理演算は表面符号の格子手術（lattice surgery）ほど成熟していません。IBMのロードマップはグロス符号の上に築かれています：Kookaburra（2026年、初のqLDPCメモリモジュール）→ Starling（2029年、論理量子ビット200個・ゲート1億回）→ Blue Jay（2033年、論理量子ビット2,000個）。これらのロードマップ項目は計画であって達成ではありません — 日付はずれ、目標は変わりえます。一方、古典側も追いついてきています：初のリアルタイムqLDPCデコードが、QuantinuumのHeliosに接続されたNVIDIA GH200で中央値約67 µsで実証されました（NVIDIA技術ブログ、2025年11月17日）。",
+      "analogies": [
+        "学校で宝物12個を守る方法：宝物ごとに100人の大警備チームをつける（表面符号）こともできるし、1人の警備員がロッカーを数個だけ確認し、1つのロッカーを数人の警備員で分担する賢い見回り隊を作ることもできます。何人かは学校全体を横断して巡回します。この共有見回り隊なら、ずっと少ない警備員で12個の宝物を一度に守れます。",
+        "qLDPCは古典LDPC符号の量子版のいとこです — スマホのWi-Fiや5Gの中にすでに入っている誤り訂正符号です。古典版は発明から実用化まで数十年かかりました。量子版はその旅の途中にいます。"
+      ],
+      "commonMisconceptions": [
+        "「量子ビット10分の1」はタダではありません：グロス符号は遠く離れた量子ビット間の長距離接続が必要で（最近接接続だけでよい表面符号と違い、2D超伝導チップでは困難）、リアルタイムデコードはより重く、論理ゲートの道具箱は表面符号の格子手術ほど成熟していません。",
+        "IBMのKookaburra（2026）、Starling（2029）、Blue Jay（2033）はロードマップの「計画」であり、実証された機械ではありません — 日付は意図であって事実ではありません。",
+        "qLDPCは閾値定理を置き換えたりエラーを消したりしません — 論理量子ビットあたりの物理オーバーヘッドを減らすだけで、誤り訂正は依然として継続的であり、デコードはリアルタイムで追いつく必要があります。"
+      ],
+      "keyTakeaways": [
+        "qLDPC符号は長距離接続を持つ疎なパリティ検査で、ブロックあたり多数の論理量子ビットを符号化します — パッチあたり1個の表面符号と異なります。",
+        "IBM二変数バイシクル「グロス符号」[[144,12,12]]（Bravyi他、Nature 627、2024年3月）：データ144＋検査144＝物理288個に距離12の論理量子ビット12個 — 同等性能の表面符号の約10分の1。",
+        "代償：長距離カプラ、より重いデコード、表面符号の格子手術より未成熟な論理演算。",
+        "IBMロードマップ（Kookaburra 2026 → Starling 2029、論理200個/ゲート1億 → Blue Jay 2033、論理2,000個）は計画であって達成ではありません。",
+        "初のリアルタイムqLDPCデコード：中央値約67 µs、NVIDIA GH200＋Quantinuum Helios（NVIDIA技術ブログ、2025年11月17日）。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "IBMグロス符号の表記[[144,12,12]]は何を意味しますか？",
+          "questionType": "multipleChoice",
+          "options": [
+            "論理量子ビット144個、物理量子ビット12個、ゲート12個",
+            "データ量子ビット144個が符号距離12で論理量子ビット12個を符号化",
+            "検査144個を量子ビット12個に12回実行",
+            "ちょうど144個のエラーを訂正する符号"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "[[n,k,d]]表記では、n=144個のデータ量子ビットが距離d=12でk=12個の論理量子ビットを符号化します。検査量子ビット144個を加え、グロス符号は物理量子ビット288個を使います — 同等性能の表面符号の約10分の1です。",
+          "difficultyLevel": 4
+        },
+        {
+          "questionText": "グロス符号が表面符号に比べ約10分の1の量子ビット数で済む代わりに払う主なハードウェア上の代償は？",
+          "questionType": "multipleChoice",
+          "options": [
+            "室温でしか動かない",
+            "遠く離れた量子ビット間の長距離接続が必要（表面符号は最近接接続のみ）",
+            "位相エラーを検出できない",
+            "古典デコードが不要になる"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "グロス符号の高い符号化率は遠くの量子ビットを結ぶ検査から来ます — 2D超伝導チップでは作りにくい構造です。さらに重いリアルタイムデコードを要求し、論理演算は表面符号の格子手術ほど成熟していません。",
+          "difficultyLevel": 4
+        }
+      ]
+    },
+    "zh-Hans": {
+      "title": "qLDPC码",
+      "shortDefinition": "量子低密度奇偶校验（qLDPC）码用比表面码少得多的物理量子比特保护多个逻辑量子比特：IBM的双变量自行车'gross码'[[144,12,12]]在288个物理量子比特中存储12个逻辑量子比特——以约十分之一的量子比特数达到与表面码相当的性能。",
+      "detailedExplanation": "表面码每个纠错块只编码一个逻辑量子比特，因此有用的机器需要数百万物理量子比特。qLDPC码正是针对这一开销。'低密度'意味着每个奇偶校验只涉及少数量子比特，每个量子比特只参与少数校验——但与表面码不同，校验可以连接相距很远的量子比特，这种长程结构换来高得多的编码率。里程碑成果：IBM的双变量自行车'gross码'[[144,12,12]]（Bravyi等，Nature 627，2024年3月）用144个数据量子比特加144个校验量子比特（共288个物理量子比特）编码12个距离为12的逻辑量子比特，以约十分之一的量子比特数达到与表面码相当的性能。代价是真实存在的：所需的长程耦合器在超导硬件中很难制造，解码负担更重，逻辑运算也不如表面码的格点手术（lattice surgery）成熟。IBM的路线图建立在gross码之上：Kookaburra（2026年，首个qLDPC存储模块）→ Starling（2029年，200个逻辑量子比特、1亿次门操作）→ Blue Jay（2033年，2000个逻辑量子比特）。这些路线图条目是计划，不是成就——日期可能推迟，目标可能改变。与此同时，经典一侧也在跟进：首次实时qLDPC解码在连接Quantinuum Helios的NVIDIA GH200上实现，中位延迟约67微秒（NVIDIA技术博客，2025年11月17日）。",
+      "analogies": [
+        "在学校守护12件宝物：可以给每件宝物单独配一支100人的大卫队（表面码）——也可以组建一支聪明的邻里巡逻队：每个警卫只检查几个储物柜，每个储物柜由几个警卫分担检查，有些警卫还跨越整个学校巡逻。这支共享巡逻队用少得多的警卫同时保护全部12件宝物。",
+        "qLDPC是经典LDPC码的量子表亲——后者就是你手机Wi-Fi和5G里已经在用的纠错码。经典版本从发明到落地花了几十年，量子版本正处在这段旅程的中途。"
+      ],
+      "commonMisconceptions": [
+        "'量子比特省10倍'不是免费的：gross码需要远距离量子比特之间的长程连接（表面码只需最近邻连接，而长程连接在2D超导芯片上很难做），实时解码更重，逻辑门工具箱也不如表面码的格点手术成熟。",
+        "IBM的Kookaburra（2026）、Starling（2029）和Blue Jay（2033）是路线图'计划'，不是已演示的机器——日期是意向，不是事实。",
+        "qLDPC不会取代阈值定理或让错误消失——它只是降低每个逻辑量子比特的物理开销；纠错仍是持续的，解码必须实时跟上。"
+      ],
+      "keyTakeaways": [
+        "qLDPC码用带长程连接的稀疏奇偶校验在每个码块中编码多个逻辑量子比特——不同于每块只编码一个的表面码。",
+        "IBM双变量自行车'gross码'[[144,12,12]]（Bravyi等，Nature 627，2024年3月）：数据144 + 校验144 = 288个物理量子比特编码12个距离12的逻辑量子比特——比性能相当的表面码少约10倍。",
+        "代价：长程耦合器、更重的解码、比表面码格点手术更不成熟的逻辑运算。",
+        "IBM路线图（Kookaburra 2026 → Starling 2029，200逻辑/1亿门 → Blue Jay 2033，2000逻辑）是计划，不是成就。",
+        "首次实时qLDPC解码：中位约67微秒，NVIDIA GH200 + Quantinuum Helios（NVIDIA技术博客，2025年11月17日）。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "IBM gross码的记号[[144,12,12]]是什么意思？",
+          "questionType": "multipleChoice",
+          "options": [
+            "144个逻辑量子比特、12个物理量子比特、12个门",
+            "144个数据量子比特以码距离12编码12个逻辑量子比特",
+            "对12个量子比特运行144次校验、共12轮",
+            "恰好纠正144个错误的码"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "在[[n,k,d]]记号中，n=144个数据量子比特以距离d=12编码k=12个逻辑量子比特。加上144个校验量子比特，gross码共用288个物理量子比特——比性能相当的表面码少约10倍。",
+          "difficultyLevel": 4
+        },
+        {
+          "questionText": "gross码相对表面码省约10倍量子比特，主要付出的硬件代价是什么？",
+          "questionType": "multipleChoice",
+          "options": [
+            "只能在室温下工作",
+            "需要远距离量子比特之间的长程连接，而表面码只需最近邻连接",
+            "无法检测相位错误",
+            "不再需要经典解码"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "gross码的高编码率来自连接远处量子比特的校验——这在2D超导芯片上很难实现。它还要求更重的实时解码，且逻辑运算不如表面码的格点手术成熟。",
+          "difficultyLevel": 4
+        }
+      ]
+    },
+    "de": {
+      "title": "qLDPC-Codes",
+      "shortDefinition": "Quanten-Low-Density-Parity-Check-Codes (qLDPC) schützen viele logische Qubits mit weit weniger physischen Qubits als Surface-Codes: IBMs bivariater Bicycle-'Gross-Code' [[144,12,12]] speichert 12 logische Qubits in 288 physischen Qubits — Surface-Code-Leistung mit etwa 10-mal weniger Qubits.",
+      "detailedExplanation": "Der Surface-Code kodiert nur ein logisches Qubit pro Patch, sodass eine nützliche Maschine Millionen physischer Qubits bräuchte. qLDPC-Codes greifen diesen Overhead an. 'Low-density' bedeutet: Jede Paritätsprüfung umfasst nur wenige Qubits, und jedes Qubit nimmt an nur wenigen Prüfungen teil — aber anders als beim Surface-Code dürfen die Prüfungen entfernte Qubits verbinden, und diese Langstreckenstruktur erkauft eine viel höhere Kodierungsrate. Das Meilenstein-Ergebnis: IBMs bivariater Bicycle-'Gross-Code' [[144,12,12]] (Bravyi et al., Nature 627, März 2024) kodiert 12 logische Qubits bei Distanz 12 mit 144 Daten- plus 144 Prüf-Qubits = 288 physischen Qubits und erreicht Surface-Code-Leistung mit rund 10-mal weniger Qubits. Die Kompromisse sind real: Die nötigen Langstrecken-Koppler sind in supraleitender Hardware schwer zu bauen, das Dekodieren ist aufwendiger, und logische Operationen sind weniger ausgereift als die Lattice Surgery des Surface-Codes. IBMs Roadmap baut auf dem Gross-Code auf: Kookaburra (2026, erstes qLDPC-Speichermodul), Starling (2029, 200 logische Qubits und 100 Millionen Gatter), Blue Jay (2033, 2.000 logische Qubits). Diese Roadmap-Einträge sind Pläne, keine Errungenschaften — Termine können rutschen, Ziele sich ändern. Derweil holt die klassische Seite auf: Das erste Echtzeit-qLDPC-Dekodieren wurde mit etwa 67 µs Medianlatenz auf einem an Quantinuums Helios angeschlossenen NVIDIA GH200 demonstriert (NVIDIA Technical Blog, 17.11.2025).",
+      "analogies": [
+        "12 Schätze in der Schule bewachen: Man könnte jedem Schatz ein eigenes riesiges Team aus 100 Wachen geben (Surface-Code) — oder eine clevere Nachbarschaftswache aufstellen, bei der jede Wache nur ein paar Spinde prüft und jeder Spind von ein paar Wachen geprüft wird, manche patrouillieren quer durch die ganze Schule. Diese geteilte Wache schützt alle 12 Schätze mit weit weniger Wachen.",
+        "qLDPC ist der Quanten-Cousin der klassischen LDPC-Codes — der Fehlerkorrektur-Codes, die bereits im WLAN und 5G deines Handys stecken. Die klassische Version brauchte Jahrzehnte von der Erfindung bis zum Einsatz; die Quantenversion ist mitten auf dieser Reise."
+      ],
+      "commonMisconceptions": [
+        "'10-mal weniger Qubits' ist nicht gratis: Der Gross-Code braucht Langstreckenverbindungen zwischen entfernten Qubits (schwer in 2D-supraleitenden Chips, wo der Surface-Code nur nächste Nachbarn braucht), aufwendigeres Echtzeit-Dekodieren, und sein Werkzeugkasten für logische Gatter ist weniger ausgereift als die Lattice Surgery des Surface-Codes.",
+        "IBMs Kookaburra (2026), Starling (2029) und Blue Jay (2033) sind Roadmap-PLÄNE, keine demonstrierten Maschinen — die Termine sind Absichten, keine Fakten.",
+        "qLDPC ersetzt weder den Schwellwertsatz noch lässt es Fehler verschwinden — es senkt den physischen Overhead pro logischem Qubit; die Fehlerkorrektur bleibt kontinuierlich, und das Dekodieren muss in Echtzeit mithalten."
+      ],
+      "keyTakeaways": [
+        "qLDPC-Codes nutzen dünnbesetzte Paritätsprüfungen mit Langstreckenverbindungen, um viele logische Qubits pro Block zu kodieren — anders als der Ein-pro-Patch-Surface-Code.",
+        "IBMs bivariater Bicycle-'Gross-Code' [[144,12,12]] (Bravyi et al., Nature 627, März 2024): 12 logische Qubits bei Distanz 12 in 144 Daten- + 144 Prüf- = 288 physischen Qubits — etwa 10-mal weniger als vergleichbare Surface-Codes.",
+        "Der Preis: Langstrecken-Koppler, aufwendigeres Dekodieren und weniger ausgereifte logische Operationen als Surface-Code-Lattice-Surgery.",
+        "IBMs Roadmap (Kookaburra 2026 → Starling 2029, 200 logische Qubits / 100 Mio. Gatter → Blue Jay 2033, 2.000 logische Qubits) ist ein Plan, keine Errungenschaft.",
+        "Erstes Echtzeit-qLDPC-Dekodieren: ~67 µs Median, NVIDIA GH200 + Quantinuum Helios (NVIDIA Technical Blog, 17.11.2025)."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Was bedeutet die Code-Notation [[144,12,12]] von IBMs Gross-Code?",
+          "questionType": "multipleChoice",
+          "options": [
+            "144 logische Qubits, 12 physische Qubits, 12 Gatter",
+            "144 Daten-Qubits kodieren 12 logische Qubits mit Code-Distanz 12",
+            "144 Prüfungen laufen 12-mal über 12 Qubits",
+            "Ein Code, der genau 144 Fehler korrigiert"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "In der [[n,k,d]]-Notation kodieren n=144 Daten-Qubits k=12 logische Qubits bei Distanz d=12. Mit 144 zusätzlichen Prüf-Qubits nutzt der Gross-Code 288 physische Qubits — etwa 10-mal weniger als Surface-Codes vergleichbarer Leistung.",
+          "difficultyLevel": 4
+        },
+        {
+          "questionText": "Was ist der hardwareseitige Hauptpreis für die ~10-fache Qubit-Ersparnis des Gross-Codes gegenüber dem Surface-Code?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Er funktioniert nur bei Raumtemperatur",
+            "Er erfordert Langstreckenverbindungen zwischen entfernten Qubits, während der Surface-Code nur Nächste-Nachbar-Verbindungen braucht",
+            "Er kann keine Phasenfehler erkennen",
+            "Er braucht kein klassisches Dekodieren"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Die hohe Kodierungsrate des Gross-Codes stammt aus Prüfungen, die entfernte Qubits verbinden — schwer zu bauen in 2D-supraleitenden Chips. Zudem verlangt er aufwendigeres Echtzeit-Dekodieren, und seine logischen Operationen sind weniger ausgereift als Surface-Code-Lattice-Surgery.",
+          "difficultyLevel": 4
+        }
+      ]
+    },
+    "fr": {
+      "title": "Codes qLDPC",
+      "shortDefinition": "Les codes quantiques à contrôle de parité de faible densité (qLDPC) protègent de nombreux qubits logiques avec bien moins de qubits physiques que les codes de surface : le « gross code » bicyclette-bivarié d'IBM [[144,12,12]] stocke 12 qubits logiques dans 288 qubits physiques — la performance d'un code de surface avec environ 10 fois moins de qubits.",
+      "detailedExplanation": "Le code de surface n'encode qu'un qubit logique par patch : une machine utile exigerait des millions de qubits physiques. Les codes qLDPC s'attaquent à ce surcoût. « Faible densité » signifie que chaque contrôle de parité n'implique que quelques qubits et que chaque qubit ne participe qu'à quelques contrôles — mais contrairement au code de surface, les contrôles peuvent relier des qubits éloignés, et cette structure à longue portée achète un taux d'encodage bien plus élevé. Le résultat marquant : le « gross code » bicyclette-bivarié d'IBM [[144,12,12]] (Bravyi et al., Nature 627, mars 2024) encode 12 qubits logiques à distance 12 avec 144 qubits de données plus 144 qubits de contrôle = 288 qubits physiques, égalant la performance des codes de surface avec environ 10 fois moins de qubits. Les compromis sont réels : les coupleurs à longue portée requis sont difficiles à construire en matériel supraconducteur, le décodage est plus lourd, et les opérations logiques sont moins mûres que la lattice surgery du code de surface. La feuille de route d'IBM s'appuie sur le gross code : Kookaburra (2026, premier module mémoire qLDPC), Starling (2029, 200 qubits logiques et 100 millions de portes), Blue Jay (2033, 2 000 qubits logiques). Ces entrées de feuille de route sont des plans, pas des réalisations — les dates peuvent glisser et les cibles changer. Pendant ce temps, le côté classique rattrape : le premier décodage qLDPC en temps réel a été démontré à environ 67 µs de latence médiane avec un NVIDIA GH200 attaché à l'Helios de Quantinuum (NVIDIA Technical Blog, 17/11/2025).",
+      "analogies": [
+        "Garder 12 trésors à l'école : on peut donner à chaque trésor sa propre équipe géante de 100 gardes (code de surface) — ou monter une ronde de quartier astucieuse où chaque garde ne vérifie que quelques casiers et chaque casier est vérifié par quelques gardes, certains patrouillant à travers toute l'école. Cette ronde partagée protège les 12 trésors avec bien moins de gardes.",
+        "Le qLDPC est le cousin quantique des codes LDPC classiques — les codes correcteurs déjà présents dans le Wi-Fi et la 5G de ton téléphone. La version classique a mis des décennies entre invention et déploiement ; la version quantique est au milieu de ce voyage."
+      ],
+      "commonMisconceptions": [
+        "« 10 fois moins de qubits » n'est pas gratuit : le gross code exige des connexions à longue portée entre qubits éloignés (difficiles dans les puces supraconductrices 2D, où le code de surface n'a besoin que des plus proches voisins), un décodage temps réel plus lourd, et sa boîte à outils de portes logiques est moins mûre que la lattice surgery du code de surface.",
+        "Kookaburra (2026), Starling (2029) et Blue Jay (2033) d'IBM sont des PLANS de feuille de route, pas des machines démontrées — les dates sont des intentions, pas des faits.",
+        "Le qLDPC ne remplace pas le théorème de seuil et ne fait pas disparaître les erreurs — il réduit le surcoût physique par qubit logique ; la correction reste continue et le décodage doit suivre en temps réel."
+      ],
+      "keyTakeaways": [
+        "Les codes qLDPC utilisent des contrôles de parité épars avec des connexions à longue portée pour encoder de nombreux qubits logiques par bloc — contrairement au code de surface, un par patch.",
+        "Le « gross code » bicyclette-bivarié d'IBM [[144,12,12]] (Bravyi et al., Nature 627, mars 2024) : 12 qubits logiques à distance 12 dans 144 données + 144 contrôles = 288 qubits physiques — environ 10 fois moins que des codes de surface comparables.",
+        "Le prix : coupleurs à longue portée, décodage plus lourd, et opérations logiques moins mûres que la lattice surgery du code de surface.",
+        "La feuille de route d'IBM (Kookaburra 2026 → Starling 2029, 200 qubits logiques / 100 M de portes → Blue Jay 2033, 2 000 qubits logiques) est un plan, pas une réalisation.",
+        "Premier décodage qLDPC en temps réel : ~67 µs en médiane, NVIDIA GH200 + Quantinuum Helios (NVIDIA Technical Blog, 17/11/2025)."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Que signifie la notation [[144,12,12]] du gross code d'IBM ?",
+          "questionType": "multipleChoice",
+          "options": [
+            "144 qubits logiques, 12 qubits physiques, 12 portes",
+            "144 qubits de données encodent 12 qubits logiques avec une distance de code de 12",
+            "144 contrôles exécutés 12 fois sur 12 qubits",
+            "Un code qui corrige exactement 144 erreurs"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Dans la notation [[n,k,d]], n=144 qubits de données encodent k=12 qubits logiques à distance d=12. Avec 144 qubits de contrôle supplémentaires, le gross code utilise 288 qubits physiques — environ 10 fois moins que des codes de surface de performance comparable.",
+          "difficultyLevel": 4
+        },
+        {
+          "questionText": "Quel est le principal prix matériel de l'économie d'environ 10x du gross code par rapport au code de surface ?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Il ne fonctionne qu'à température ambiante",
+            "Il exige des connexions à longue portée entre qubits éloignés, alors que le code de surface n'a besoin que de liens entre plus proches voisins",
+            "Il ne peut pas détecter les erreurs de phase",
+            "Il n'a pas besoin de décodage classique"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Le taux d'encodage élevé du gross code vient de contrôles reliant des qubits éloignés — difficiles à construire dans des puces supraconductrices 2D. Il exige aussi un décodage temps réel plus lourd, et ses opérations logiques sont moins mûres que la lattice surgery du code de surface.",
+          "difficultyLevel": 4
+        }
+      ]
+    },
+    "es": {
+      "title": "Códigos qLDPC",
+      "shortDefinition": "Los códigos cuánticos de comprobación de paridad de baja densidad (qLDPC) protegen muchos cúbits lógicos con muchos menos cúbits físicos que los códigos de superficie: el 'gross code' bicicleta-bivariado de IBM [[144,12,12]] almacena 12 cúbits lógicos en 288 cúbits físicos — rendimiento de código de superficie con unas 10 veces menos cúbits.",
+      "detailedExplanation": "El código de superficie codifica solo un cúbit lógico por parche, así que una máquina útil necesitaría millones de cúbits físicos. Los códigos qLDPC atacan ese sobrecoste. 'Baja densidad' significa que cada comprobación de paridad involucra solo unos pocos cúbits y cada cúbit participa en solo unas pocas comprobaciones — pero, a diferencia del código de superficie, las comprobaciones pueden conectar cúbits distantes, y esa estructura de largo alcance compra una tasa de codificación mucho mayor. El resultado histórico: el 'gross code' bicicleta-bivariado de IBM [[144,12,12]] (Bravyi et al., Nature 627, marzo 2024) codifica 12 cúbits lógicos a distancia 12 con 144 cúbits de datos más 144 de comprobación = 288 cúbits físicos, igualando el rendimiento del código de superficie con unas 10 veces menos cúbits. Los compromisos son reales: los acopladores de largo alcance requeridos son difíciles de construir en hardware superconductor, la decodificación es más pesada y las operaciones lógicas están menos maduras que la lattice surgery del código de superficie. La hoja de ruta de IBM se apoya en el gross code: Kookaburra (2026, primer módulo de memoria qLDPC), Starling (2029, 200 cúbits lógicos y 100 millones de puertas), Blue Jay (2033, 2.000 cúbits lógicos). Estas entradas de la hoja de ruta son planes, no logros — las fechas pueden retrasarse y los objetivos cambiar. Mientras tanto, el lado clásico se pone al día: la primera decodificación qLDPC en tiempo real se demostró con una latencia mediana de unos 67 µs usando un NVIDIA GH200 conectado al Helios de Quantinuum (NVIDIA Technical Blog, 17/11/2025).",
+      "analogies": [
+        "Custodiar 12 tesoros en la escuela: puedes dar a cada tesoro su propio equipo enorme de 100 guardias (código de superficie) — o montar una ronda vecinal ingeniosa donde cada guardia revisa solo unas pocas taquillas y cada taquilla es revisada por unos pocos guardias, algunos patrullando a través de toda la escuela. Esa ronda compartida protege los 12 tesoros con muchos menos guardias.",
+        "El qLDPC es el primo cuántico de los códigos LDPC clásicos — los códigos correctores que ya están dentro del Wi-Fi y el 5G de tu teléfono. La versión clásica tardó décadas de la invención al despliegue; la versión cuántica está a mitad de ese viaje."
+      ],
+      "commonMisconceptions": [
+        "'10 veces menos cúbits' no es gratis: el gross code necesita conexiones de largo alcance entre cúbits distantes (difíciles en chips superconductores 2D, donde el código de superficie solo necesita vecinos más próximos), decodificación en tiempo real más pesada, y su caja de herramientas de puertas lógicas está menos madura que la lattice surgery del código de superficie.",
+        "Kookaburra (2026), Starling (2029) y Blue Jay (2033) de IBM son PLANES de hoja de ruta, no máquinas demostradas — las fechas son intenciones, no hechos.",
+        "El qLDPC no sustituye el teorema del umbral ni hace desaparecer los errores — reduce el sobrecoste físico por cúbit lógico; la corrección sigue siendo continua y la decodificación debe seguir el ritmo en tiempo real."
+      ],
+      "keyTakeaways": [
+        "Los códigos qLDPC usan comprobaciones de paridad dispersas con conexiones de largo alcance para codificar muchos cúbits lógicos por bloque — a diferencia del código de superficie, uno por parche.",
+        "El 'gross code' bicicleta-bivariado de IBM [[144,12,12]] (Bravyi et al., Nature 627, marzo 2024): 12 cúbits lógicos a distancia 12 en 144 de datos + 144 de comprobación = 288 cúbits físicos — unas 10 veces menos que códigos de superficie comparables.",
+        "El precio: acopladores de largo alcance, decodificación más pesada y operaciones lógicas menos maduras que la lattice surgery del código de superficie.",
+        "La hoja de ruta de IBM (Kookaburra 2026 → Starling 2029, 200 cúbits lógicos / 100 M de puertas → Blue Jay 2033, 2.000 cúbits lógicos) es un plan, no un logro.",
+        "Primera decodificación qLDPC en tiempo real: ~67 µs de mediana, NVIDIA GH200 + Quantinuum Helios (NVIDIA Technical Blog, 17/11/2025)."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "¿Qué significa la notación [[144,12,12]] del gross code de IBM?",
+          "questionType": "multipleChoice",
+          "options": [
+            "144 cúbits lógicos, 12 cúbits físicos, 12 puertas",
+            "144 cúbits de datos codifican 12 cúbits lógicos con distancia de código 12",
+            "144 comprobaciones ejecutadas 12 veces sobre 12 cúbits",
+            "Un código que corrige exactamente 144 errores"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "En la notación [[n,k,d]], n=144 cúbits de datos codifican k=12 cúbits lógicos a distancia d=12. Con 144 cúbits de comprobación adicionales, el gross code usa 288 cúbits físicos — unas 10 veces menos que códigos de superficie de rendimiento comparable.",
+          "difficultyLevel": 4
+        },
+        {
+          "questionText": "¿Cuál es el principal precio de hardware del ahorro de ~10x del gross code frente al código de superficie?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Solo funciona a temperatura ambiente",
+            "Requiere conexiones de largo alcance entre cúbits distantes, mientras que el código de superficie solo necesita enlaces entre vecinos más próximos",
+            "No puede detectar errores de fase",
+            "No necesita decodificación clásica"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "La alta tasa de codificación del gross code proviene de comprobaciones que conectan cúbits distantes — difíciles de construir en chips superconductores 2D. También exige decodificación en tiempo real más pesada, y sus operaciones lógicas están menos maduras que la lattice surgery del código de superficie.",
+          "difficultyLevel": 4
+        }
+      ]
+    }
+  },
+  "relatedFormulas": [
+    {
+      "latex": "[[144,12,12]] \\Rightarrow k/n = 12/144 = 1/12",
+      "plainTextDescription": {
+        "en": "IBM's gross code: 144 data qubits encode 12 logical qubits at distance 12 (plus 144 check qubits, 288 physical total) — an encoding rate of 1/12, versus roughly 1 logical qubit per hundreds-to-thousands of physical qubits for comparable surface codes.",
+        "ko": "IBM 그로스 코드: 데이터 큐비트 144개가 거리 12로 논리 큐비트 12개를 인코딩(검사 큐비트 144개 포함 물리 총 288개) — 인코딩 비율 1/12로, 비슷한 성능의 표면 코드(논리 1개당 물리 수백~수천 개)보다 훨씬 높습니다."
+      },
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": {
+            "en": "Number of data qubits (144)",
+            "ko": "데이터 큐비트 수(144)"
+          }
+        },
+        {
+          "symbol": "k",
+          "meaning": {
+            "en": "Number of logical qubits (12)",
+            "ko": "논리 큐비트 수(12)"
+          }
+        },
+        {
+          "symbol": "d",
+          "meaning": {
+            "en": "Code distance (12)",
+            "ko": "코드 거리(12)"
+          }
+        }
+      ]
+    }
+  ],
+  "visualizationType": null,
+  "verifiedBy": {
+    "verifierName": "Eunmin Park",
+    "verifierCredentials": "IEEE Member, Quantum Computing Educator",
+    "verificationDate": "2026-07-10",
+    "reviewedSources": [
+      "Bravyi et al., Nature 627 (March 2024), doi:10.1038/s41586-024-07107-7 (bivariate-bicycle gross code [[144,12,12]])",
+      "IBM quantum roadmap: Kookaburra (2026), Starling (2029, 200 logical qubits / 100M gates), Blue Jay (2033, 2000 logical qubits) — plans, not achievements",
+      "NVIDIA Technical Blog (2025-11-17): first real-time qLDPC decoding, ~67 µs median, NVIDIA GH200 + Quantinuum Helios"
+    ],
+    "confidenceLevel": "emerging"
+  },
+  "lastReviewed": "2026-07-10",
+  "citationReferences": [
+    "Bravyi et al. Nature 627 (March 2024). doi:10.1038/s41586-024-07107-7 — IBM bivariate-bicycle 'gross code' [[144,12,12]]: 12 logical qubits in 288 physical, ~10x fewer than surface codes.",
+    "IBM quantum roadmap — Kookaburra (2026, first qLDPC memory module), Starling (2029, 200 logical qubits / 100M gates), Blue Jay (2033, 2000 logical qubits); roadmap plans, not achievements.",
+    "NVIDIA Technical Blog (2025-11-17) — first real-time qLDPC decoding, ~67 µs median (NVIDIA GH200 + Quantinuum Helios)."
+  ]
+}

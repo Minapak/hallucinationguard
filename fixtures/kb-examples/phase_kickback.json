@@ -1,0 +1,325 @@
+{
+  "id": "phase_kickback",
+  "certainty": "established",
+  "certaintyNote": "Graded 2026-07-10 (human sign-off): established — phase kickback as used in Deutsch–Jozsa and phase estimation per Nielsen & Chuang (2010) §1.4.3–§1.4.4 and §5.2, Preskill Ph219, and the IBM Qiskit Textbook chapter on phase kickback. Pending human grading. Extracted 2026-12-20 from the production KB, text unchanged; verifiedBy is the owner's earlier record and is not updated by this pass. Source cross-check 2026-12-20 (automated, sources opened that day; details in docs/KB-SOURCE-LOG.md): both identities supported (Watrous arXiv:2507.11536 lessons 5 and 7; IBM Quantum Learning; Preskill Ph229 ch. 6 has the algebra without the name).",
+  "sourceRef": "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), doi:10.1017/CBO9780511976667",
+  "category": "algorithms",
+  "difficultyLevel": 3,
+  "prerequisites": [
+    "amplitude",
+    "oracle"
+  ],
+  "translations": {
+    "en": {
+      "title": "Phase Kickback",
+      "shortDefinition": "Phase kickback is the effect where applying a controlled operation to a target in an eigenstate leaves the target unchanged and instead imprints the eigenvalue's phase onto the control register.",
+      "detailedExplanation": "Suppose |ψ⟩ is an eigenstate of a unitary U with eigenvalue e^{iφ}, i.e., U|ψ⟩ = e^{iφ}|ψ⟩. Apply controlled-U with the control in superposition: the |0⟩ branch does nothing, while the |1⟩ branch picks up the factor e^{iφ}. Because the target returns to exactly |ψ⟩ in both branches, the phase cannot be attributed to the target — it appears as a relative phase in the control register: (|0⟩ + |1⟩)/√2 becomes (|0⟩ + e^{iφ}|1⟩)/√2. The information has been 'kicked back' from target to control. The textbook example uses an oracle with target |−⟩ = (|0⟩ − |1⟩)/√2, an eigenstate of the XOR oracle: Uf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩, so each input branch x acquires the sign (−1)^{f(x)} while the helper qubit stays |−⟩ throughout. This converts function values into amplitude signs, exactly the form interference can act on. Phase kickback is the working core of the Deutsch–Jozsa algorithm, quantum phase estimation (and hence Shor's algorithm), and Grover's oracle marking step.",
+      "analogies": [
+        "Phase kickback is like a magic hand-stamp at the fair: your friend (the helper qubit) walks through the gate for you, but the ink stamp magically appears on YOUR hand, not theirs — and your friend comes back exactly as they left. The answer gets written on the register that asked, while the helper stays unchanged.",
+        "It is like pressing on a perfectly rigid spring at its natural resting shape: the spring (the eigenstate) does not deform at all — instead, the push comes back into your own hand. The eigenstate absorbs nothing; the phase recoils into the control."
+      ],
+      "commonMisconceptions": [
+        "The phase does NOT end up on the target qubit — the target is an eigenstate and exits the operation exactly as it entered. Bookkeeping that assigns the phase to the target misses the point: the physically meaningful change is the relative phase in the control register.",
+        "Phase kickback is not a new physical interaction or a violation of causality — it is ordinary linearity: each control branch evolves as unitarity dictates, and the eigenvalue phase, being a scalar, factors out to wherever the superposition lives.",
+        "Kickback would be invisible if the control were in a definite basis state — a phase on a single branch is a global phase with no physical effect. The control must be in superposition for the kicked-back phase to become a measurable relative phase."
+      ],
+      "keyTakeaways": [
+        "If U|ψ⟩ = e^{iφ}|ψ⟩, then controlled-U maps (|0⟩ + |1⟩)|ψ⟩/√2 to (|0⟩ + e^{iφ}|1⟩)|ψ⟩/√2: the phase lands on the control.",
+        "With the helper qubit in |−⟩, an XOR oracle acts as Uf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩, turning function values into amplitude signs.",
+        "Phase kickback converts an oracle's output into phases that interference can then exploit — it is the engine room of Deutsch–Jozsa, phase estimation, and Grover marking.",
+        "The effect requires the target to be in an eigenstate and the control to be in superposition."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "An XOR oracle Uf is applied with the input register in (|0⟩ + |1⟩)/√2 and the helper qubit prepared in |−⟩. Where does the information about f appear afterward?",
+          "questionType": "multipleChoice",
+          "options": [
+            "In the helper qubit, which flips to |+⟩ when f = 1",
+            "As relative signs (−1)^{f(x)} on the input register's branches, while the helper stays |−⟩",
+            "Nowhere — the state is unchanged",
+            "In a classical register inside the oracle"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Because |−⟩ is an eigenstate of the XOR action, Uf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩. The helper qubit is unchanged; each branch x of the input register acquires the sign (−1)^{f(x)}. That is phase kickback: the function value is imprinted as a phase on the register that asked.",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "ko": {
+      "title": "위상 킥백",
+      "shortDefinition": "위상 킥백은 고유 상태에 있는 표적에 제어 연산을 적용할 때, 표적은 변하지 않고 대신 고윳값의 위상이 제어 레지스터에 새겨지는 효과입니다.",
+      "detailedExplanation": "|ψ⟩가 유니터리 U의 고유 상태이고 고윳값이 e^{iφ}라고 합시다. 즉 U|ψ⟩ = e^{iφ}|ψ⟩입니다. 제어 큐비트를 중첩에 두고 제어-U를 적용하면, |0⟩ 분기는 아무 일도 하지 않고 |1⟩ 분기는 인자 e^{iφ}를 얻습니다. 두 분기 모두에서 표적이 정확히 |ψ⟩로 되돌아오므로 이 위상을 표적의 것으로 볼 수 없습니다 — 위상은 제어 레지스터의 상대 위상으로 나타납니다: (|0⟩ + |1⟩)/√2가 (|0⟩ + e^{iφ}|1⟩)/√2가 됩니다. 정보가 표적에서 제어로 '되차인(킥백)' 것입니다. 교과서의 예는 XOR 오라클의 고유 상태인 표적 |−⟩ = (|0⟩ − |1⟩)/√2를 사용합니다: Uf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩이므로, 보조 큐비트는 내내 |−⟩로 유지되는 동안 각 입력 분기 x가 부호 (−1)^{f(x)}를 얻습니다. 이는 함수 값을 진폭의 부호로 변환하는 것으로, 간섭이 작용할 수 있는 바로 그 형태입니다. 위상 킥백은 도이치-조사 알고리즘, 양자 위상 추정(따라서 쇼어 알고리즘), 그리고 그로버의 오라클 표시 단계의 작동 핵심입니다.",
+      "analogies": [
+        "위상 킥백은 놀이공원의 마법 손도장과 같습니다: 친구(보조 큐비트)가 여러분 대신 입구를 통과하는데, 잉크 도장은 마법처럼 친구가 아니라 '여러분' 손에 찍힙니다 — 그리고 친구는 떠날 때 모습 그대로 돌아옵니다. 답은 질문한 레지스터에 기록되고, 보조자는 변하지 않습니다.",
+        "완벽하게 단단한 용수철을 자연스러운 모양 그대로 누르는 것과 같습니다: 용수철(고유 상태)은 전혀 변형되지 않고 — 대신 미는 힘이 여러분의 손으로 되돌아옵니다. 고유 상태는 아무것도 흡수하지 않고, 위상은 제어 쪽으로 반동합니다."
+      ],
+      "commonMisconceptions": [
+        "위상은 표적 큐비트에 남지 않습니다 — 표적은 고유 상태이므로 들어갈 때와 정확히 같은 모습으로 연산을 빠져나옵니다. 위상을 표적에 귀속시키는 장부 정리는 요점을 놓친 것입니다: 물리적으로 의미 있는 변화는 제어 레지스터의 상대 위상입니다.",
+        "위상 킥백은 새로운 물리적 상호작용이나 인과율 위반이 아닙니다 — 그저 평범한 선형성입니다: 각 제어 분기는 유니터리성이 정하는 대로 진화하며, 스칼라인 고윳값 위상은 중첩이 있는 곳으로 인수분해되어 나올 뿐입니다.",
+        "제어가 확정된 기저 상태에 있다면 킥백은 보이지 않습니다 — 단일 분기의 위상은 물리적 효과가 없는 전역 위상이기 때문입니다. 되차인 위상이 측정 가능한 상대 위상이 되려면 제어가 중첩에 있어야 합니다."
+      ],
+      "keyTakeaways": [
+        "U|ψ⟩ = e^{iφ}|ψ⟩이면, 제어-U는 (|0⟩ + |1⟩)|ψ⟩/√2를 (|0⟩ + e^{iφ}|1⟩)|ψ⟩/√2로 보냅니다: 위상이 제어에 실립니다.",
+        "보조 큐비트를 |−⟩에 두면 XOR 오라클은 Uf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩로 작용하여 함수 값을 진폭의 부호로 바꿉니다.",
+        "위상 킥백은 오라클의 출력을 간섭이 활용할 수 있는 위상으로 변환합니다 — 도이치-조사, 위상 추정, 그로버 표시 단계의 기관실입니다.",
+        "이 효과에는 표적이 고유 상태에 있고 제어가 중첩에 있어야 합니다."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "입력 레지스터가 (|0⟩ + |1⟩)/√2에 있고 보조 큐비트가 |−⟩로 준비된 상태에서 XOR 오라클 Uf를 적용했습니다. 이후 f에 대한 정보는 어디에 나타납니까?",
+          "questionType": "multipleChoice",
+          "options": [
+            "보조 큐비트에 — f = 1이면 |+⟩로 뒤집힘",
+            "입력 레지스터의 분기들에 상대 부호 (−1)^{f(x)}로 나타나며, 보조 큐비트는 |−⟩로 유지됨",
+            "어디에도 나타나지 않음 — 상태는 변하지 않음",
+            "오라클 내부의 고전 레지스터에"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "|−⟩는 XOR 작용의 고유 상태이므로 Uf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩입니다. 보조 큐비트는 변하지 않고, 입력 레지스터의 각 분기 x가 부호 (−1)^{f(x)}를 얻습니다. 이것이 위상 킥백입니다: 함수 값이 질문한 레지스터에 위상으로 새겨집니다.",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "ja": {
+      "title": "位相キックバック",
+      "shortDefinition": "位相キックバックとは、固有状態にあるターゲットに制御演算を適用すると、ターゲットは変化せず、代わりに固有値の位相が制御レジスタに刻み込まれる効果です。",
+      "detailedExplanation": "|ψ⟩がユニタリUの固有状態で、固有値がe^{iφ}だとしましょう。すなわちU|ψ⟩ = e^{iφ}|ψ⟩です。制御量子ビットを重ね合わせにして制御Uを適用すると、|0⟩の分岐は何もせず、|1⟩の分岐は因子e^{iφ}を獲得します。どちらの分岐でもターゲットは正確に|ψ⟩に戻るため、この位相をターゲットに帰属させることはできません — 位相は制御レジスタの相対位相として現れます：(|0⟩ + |1⟩)/√2が(|0⟩ + e^{iφ}|1⟩)/√2になります。情報がターゲットから制御へ「蹴り返された（キックバックされた）」のです。教科書の例では、XORオラクルの固有状態であるターゲット|−⟩ = (|0⟩ − |1⟩)/√2を使います：Uf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩となり、補助量子ビットが終始|−⟩のままである間に、各入力分岐xが符号(−1)^{f(x)}を獲得します。これは関数値を振幅の符号に変換することであり、まさに干渉が作用できる形です。位相キックバックは、ドイチュ＝ジョザアルゴリズム、量子位相推定（したがってショアのアルゴリズム）、そしてグローバーのオラクルによるマーキング段階の動作の核心です。",
+      "analogies": [
+        "位相キックバックは遊園地の魔法のハンドスタンプのようなものです：友だち（補助量子ビット）があなたの代わりにゲートをくぐるのに、インクのスタンプは魔法のように友だちではなく「あなた」の手に現れます — そして友だちは出かけたときとまったく同じ姿で帰ってきます。答えは尋ねたレジスタに書き込まれ、助っ人は変わらないままです。",
+        "自然な形のまま完全に硬いバネを押すようなものです：バネ（固有状態）はまったく変形せず — 代わりに押した力があなた自身の手に返ってきます。固有状態は何も吸収せず、位相は制御側へ跳ね返るのです。"
+      ],
+      "commonMisconceptions": [
+        "位相はターゲット量子ビットには残りません — ターゲットは固有状態なので、入ったときとまったく同じ姿で演算を出ていきます。位相をターゲットに割り当てる帳簿づけは要点を外しています：物理的に意味のある変化は制御レジスタの相対位相です。",
+        "位相キックバックは新しい物理的相互作用でも因果律の破れでもありません — ただの線形性です：各制御分岐はユニタリ性の定めるとおりに発展し、スカラーである固有値の位相は、重ね合わせのある場所へ因子として括り出されるだけです。",
+        "制御が確定した基底状態にあればキックバックは見えません — 単一分岐の位相は物理的効果のないグローバル位相だからです。蹴り返された位相が測定可能な相対位相になるには、制御が重ね合わせになければなりません。"
+      ],
+      "keyTakeaways": [
+        "U|ψ⟩ = e^{iφ}|ψ⟩ならば、制御Uは(|0⟩ + |1⟩)|ψ⟩/√2を(|0⟩ + e^{iφ}|1⟩)|ψ⟩/√2に写します：位相は制御に載ります。",
+        "補助量子ビットを|−⟩にすると、XORオラクルはUf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩として作用し、関数値を振幅の符号に変えます。",
+        "位相キックバックはオラクルの出力を、干渉が利用できる位相に変換します — ドイチュ＝ジョザ、位相推定、グローバーのマーキングの機関室です。",
+        "この効果には、ターゲットが固有状態にあり、制御が重ね合わせにあることが必要です。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "入力レジスタが(|0⟩ + |1⟩)/√2にあり、補助量子ビットが|−⟩に準備された状態でXORオラクルUfを適用しました。その後、fに関する情報はどこに現れますか？",
+          "questionType": "multipleChoice",
+          "options": [
+            "補助量子ビットに — f = 1なら|+⟩に反転する",
+            "入力レジスタの各分岐に相対符号(−1)^{f(x)}として現れ、補助量子ビットは|−⟩のまま",
+            "どこにも現れない — 状態は変化しない",
+            "オラクル内部の古典レジスタに"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "|−⟩はXOR作用の固有状態なので、Uf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩となります。補助量子ビットは変化せず、入力レジスタの各分岐xが符号(−1)^{f(x)}を獲得します。これが位相キックバックです：関数値が、尋ねたレジスタに位相として刻まれるのです。",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "zh-Hans": {
+      "title": "相位反冲（Phase Kickback）",
+      "shortDefinition": "相位反冲是这样一种效应：对处于本征态的目标施加受控操作时，目标保持不变，而本征值的相位却被印刻到控制寄存器上。",
+      "detailedExplanation": "设|ψ⟩是幺正算子U的本征态，本征值为e^{iφ}，即U|ψ⟩ = e^{iφ}|ψ⟩。让控制量子比特处于叠加态并施加受控U：|0⟩分支什么也不做，而|1⟩分支获得因子e^{iφ}。由于两个分支中目标都精确地回到|ψ⟩，这个相位无法归属于目标——它表现为控制寄存器中的相对相位：(|0⟩ + |1⟩)/√2变成(|0⟩ + e^{iφ}|1⟩)/√2。信息从目标被'反冲'回了控制端。教科书的例子使用处于|−⟩ = (|0⟩ − |1⟩)/√2的目标，它是XOR预言机的本征态：Uf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩，于是辅助量子比特始终保持|−⟩，而每个输入分支x获得符号(−1)^{f(x)}。这把函数值转换成了振幅的符号——恰好是干涉能够作用的形式。相位反冲是Deutsch–Jozsa算法、量子相位估计（因而也是Shor算法）以及Grover预言机标记步骤的工作核心。",
+      "analogies": [
+        "相位反冲就像游乐园里的魔法手章：你的朋友（辅助量子比特）替你走过大门，但墨水印章却神奇地出现在'你'的手上，而不是朋友手上——朋友回来时和出发时一模一样。答案写在提问的寄存器上，帮手却保持不变。",
+        "它就像去按一根处于自然形状、完全刚硬的弹簧：弹簧（本征态）丝毫不变形——推力反而弹回到你自己的手上。本征态什么也不吸收；相位反冲到控制端。"
+      ],
+      "commonMisconceptions": [
+        "相位并不会留在目标量子比特上——目标是本征态，离开操作时和进入时完全一样。把相位记在目标账上的记法没有抓住要点：物理上有意义的变化是控制寄存器中的相对相位。",
+        "相位反冲不是一种新的物理相互作用，也不违反因果律——它只是普通的线性性：每个控制分支都按幺正性的规定演化，而本征值相位作为标量，被提取到叠加所在的地方。",
+        "如果控制处于确定的基态，反冲将不可见——单一分支上的相位只是没有物理效应的全局相位。控制必须处于叠加态，被反冲的相位才能成为可测量的相对相位。"
+      ],
+      "keyTakeaways": [
+        "若U|ψ⟩ = e^{iφ}|ψ⟩，则受控U把(|0⟩ + |1⟩)|ψ⟩/√2映射为(|0⟩ + e^{iφ}|1⟩)|ψ⟩/√2：相位落在控制端。",
+        "辅助量子比特处于|−⟩时，XOR预言机的作用是Uf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩，把函数值变成振幅的符号。",
+        "相位反冲把预言机的输出转换为干涉可以利用的相位——它是Deutsch–Jozsa、相位估计和Grover标记步骤的动力舱。",
+        "该效应要求目标处于本征态，且控制处于叠加态。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "输入寄存器处于(|0⟩ + |1⟩)/√2，辅助量子比特制备在|−⟩，施加XOR预言机Uf之后，关于f的信息出现在哪里？",
+          "questionType": "multipleChoice",
+          "options": [
+            "在辅助量子比特上——当f = 1时它翻转为|+⟩",
+            "作为相对符号(−1)^{f(x)}出现在输入寄存器的各分支上，而辅助量子比特保持|−⟩",
+            "哪里都没有——状态没有改变",
+            "在预言机内部的经典寄存器中"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "因为|−⟩是XOR作用的本征态，Uf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩。辅助量子比特不变；输入寄存器的每个分支x获得符号(−1)^{f(x)}。这就是相位反冲：函数值以相位的形式印刻在提问的寄存器上。",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "de": {
+      "title": "Phase-Kickback",
+      "shortDefinition": "Phase-Kickback ist der Effekt, bei dem eine kontrollierte Operation auf ein Ziel im Eigenzustand das Ziel unverändert lässt und stattdessen die Phase des Eigenwerts dem Kontrollregister aufprägt.",
+      "detailedExplanation": "Sei |ψ⟩ ein Eigenzustand eines Unitärs U mit Eigenwert e^{iφ}, also U|ψ⟩ = e^{iφ}|ψ⟩. Wendet man kontrolliertes U mit der Kontrolle in Superposition an, tut der |0⟩-Zweig nichts, während der |1⟩-Zweig den Faktor e^{iφ} aufnimmt. Da das Ziel in beiden Zweigen exakt zu |ψ⟩ zurückkehrt, kann die Phase nicht dem Ziel zugeschrieben werden — sie erscheint als relative Phase im Kontrollregister: (|0⟩ + |1⟩)/√2 wird zu (|0⟩ + e^{iφ}|1⟩)/√2. Die Information wurde vom Ziel zur Kontrolle 'zurückgekickt'. Das Lehrbuchbeispiel verwendet ein Orakel mit dem Ziel |−⟩ = (|0⟩ − |1⟩)/√2, einem Eigenzustand des XOR-Orakels: Uf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩ — jeder Eingabezweig x erhält das Vorzeichen (−1)^{f(x)}, während das Hilfsqubit durchgehend |−⟩ bleibt. So werden Funktionswerte in Amplitudenvorzeichen verwandelt, genau die Form, auf die Interferenz wirken kann. Phase-Kickback ist der Arbeitskern des Deutsch–Jozsa-Algorithmus, der Quantenphasenschätzung (und damit von Shors Algorithmus) sowie des Markierungsschritts von Grovers Orakel.",
+      "analogies": [
+        "Phase-Kickback ist wie ein magischer Handstempel auf dem Jahrmarkt: Dein Freund (das Hilfsqubit) geht für dich durchs Tor, aber der Tintenstempel erscheint wie durch Zauberei auf DEINER Hand, nicht auf seiner — und dein Freund kommt genau so zurück, wie er losgegangen ist. Die Antwort wird auf das Register geschrieben, das gefragt hat, während der Helfer unverändert bleibt.",
+        "Es ist, als drückte man auf eine vollkommen starre Feder in ihrer natürlichen Ruheform: Die Feder (der Eigenzustand) verformt sich überhaupt nicht — stattdessen kehrt der Druck in die eigene Hand zurück. Der Eigenzustand nimmt nichts auf; die Phase prallt in die Kontrolle zurück."
+      ],
+      "commonMisconceptions": [
+        "Die Phase landet NICHT auf dem Zielqubit — das Ziel ist ein Eigenzustand und verlässt die Operation exakt so, wie es hineinging. Eine Buchführung, die die Phase dem Ziel zuschreibt, verfehlt den Punkt: Die physikalisch bedeutsame Änderung ist die relative Phase im Kontrollregister.",
+        "Phase-Kickback ist keine neue physikalische Wechselwirkung und keine Verletzung der Kausalität — es ist gewöhnliche Linearität: Jeder Kontrollzweig entwickelt sich, wie es die Unitarität vorgibt, und die Eigenwertphase, ein Skalar, faktorisiert dorthin, wo die Superposition lebt.",
+        "Der Kickback wäre unsichtbar, wenn die Kontrolle in einem definiten Basiszustand wäre — eine Phase auf einem einzelnen Zweig ist eine globale Phase ohne physikalischen Effekt. Die Kontrolle muss in Superposition sein, damit die zurückgekickte Phase zu einer messbaren relativen Phase wird."
+      ],
+      "keyTakeaways": [
+        "Wenn U|ψ⟩ = e^{iφ}|ψ⟩, dann bildet kontrolliertes U (|0⟩ + |1⟩)|ψ⟩/√2 auf (|0⟩ + e^{iφ}|1⟩)|ψ⟩/√2 ab: Die Phase landet auf der Kontrolle.",
+        "Mit dem Hilfsqubit in |−⟩ wirkt ein XOR-Orakel als Uf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩ und verwandelt Funktionswerte in Amplitudenvorzeichen.",
+        "Phase-Kickback wandelt die Ausgabe eines Orakels in Phasen um, die die Interferenz anschließend ausnutzen kann — der Maschinenraum von Deutsch–Jozsa, Phasenschätzung und Grover-Markierung.",
+        "Der Effekt erfordert, dass das Ziel in einem Eigenzustand und die Kontrolle in Superposition ist."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Ein XOR-Orakel Uf wird angewendet, wobei das Eingaberegister in (|0⟩ + |1⟩)/√2 und das Hilfsqubit in |−⟩ präpariert ist. Wo erscheint danach die Information über f?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Im Hilfsqubit, das bei f = 1 zu |+⟩ kippt",
+            "Als relative Vorzeichen (−1)^{f(x)} auf den Zweigen des Eingaberegisters, während das Hilfsqubit |−⟩ bleibt",
+            "Nirgends — der Zustand ist unverändert",
+            "In einem klassischen Register im Inneren des Orakels"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Da |−⟩ ein Eigenzustand der XOR-Wirkung ist, gilt Uf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩. Das Hilfsqubit bleibt unverändert; jeder Zweig x des Eingaberegisters erhält das Vorzeichen (−1)^{f(x)}. Das ist Phase-Kickback: Der Funktionswert wird als Phase in das fragende Register eingeprägt.",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "fr": {
+      "title": "Rétroaction de phase (phase kickback)",
+      "shortDefinition": "La rétroaction de phase est l'effet par lequel une opération contrôlée appliquée à une cible dans un état propre laisse la cible inchangée et imprime au contraire la phase de la valeur propre sur le registre de contrôle.",
+      "detailedExplanation": "Supposons que |ψ⟩ soit un état propre d'un unitaire U avec la valeur propre e^{iφ}, c'est-à-dire U|ψ⟩ = e^{iφ}|ψ⟩. Appliquons U-contrôlé avec le contrôle en superposition : la branche |0⟩ ne fait rien, tandis que la branche |1⟩ acquiert le facteur e^{iφ}. Comme la cible revient exactement à |ψ⟩ dans les deux branches, la phase ne peut pas être attribuée à la cible — elle apparaît comme une phase relative dans le registre de contrôle : (|0⟩ + |1⟩)/√2 devient (|0⟩ + e^{iφ}|1⟩)/√2. L'information a été « renvoyée » de la cible vers le contrôle. L'exemple des manuels utilise un oracle avec une cible |−⟩ = (|0⟩ − |1⟩)/√2, état propre de l'oracle XOR : Uf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩ — chaque branche d'entrée x acquiert le signe (−1)^{f(x)} tandis que le qubit auxiliaire reste |−⟩ du début à la fin. Cela convertit les valeurs de la fonction en signes d'amplitude, exactement la forme sur laquelle l'interférence peut agir. La rétroaction de phase est le cœur opérationnel de l'algorithme de Deutsch–Jozsa, de l'estimation de phase quantique (et donc de l'algorithme de Shor) et de l'étape de marquage de l'oracle de Grover.",
+      "analogies": [
+        "La rétroaction de phase est comme un tampon magique à la fête foraine : ton ami (le qubit auxiliaire) franchit le portail à ta place, mais le tampon d'encre apparaît par magie sur TA main, pas sur la sienne — et ton ami revient exactement comme il est parti. La réponse s'écrit sur le registre qui a posé la question, tandis que l'assistant reste inchangé.",
+        "C'est comme appuyer sur un ressort parfaitement rigide dans sa forme de repos : le ressort (l'état propre) ne se déforme pas du tout — la poussée revient au contraire dans votre propre main. L'état propre n'absorbe rien ; la phase recule dans le contrôle."
+      ],
+      "commonMisconceptions": [
+        "La phase ne finit PAS sur le qubit cible — la cible est un état propre et sort de l'opération exactement comme elle y est entrée. Une comptabilité qui attribue la phase à la cible passe à côté de l'essentiel : le changement physiquement significatif est la phase relative dans le registre de contrôle.",
+        "La rétroaction de phase n'est ni une nouvelle interaction physique ni une violation de la causalité — c'est de la linéarité ordinaire : chaque branche de contrôle évolue comme l'unitarité le dicte, et la phase de la valeur propre, étant un scalaire, se factorise là où vit la superposition.",
+        "La rétroaction serait invisible si le contrôle était dans un état de base défini — une phase sur une seule branche est une phase globale sans effet physique. Le contrôle doit être en superposition pour que la phase renvoyée devienne une phase relative mesurable."
+      ],
+      "keyTakeaways": [
+        "Si U|ψ⟩ = e^{iφ}|ψ⟩, alors U-contrôlé envoie (|0⟩ + |1⟩)|ψ⟩/√2 sur (|0⟩ + e^{iφ}|1⟩)|ψ⟩/√2 : la phase atterrit sur le contrôle.",
+        "Avec le qubit auxiliaire en |−⟩, un oracle XOR agit comme Uf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩, transformant les valeurs de la fonction en signes d'amplitude.",
+        "La rétroaction de phase convertit la sortie d'un oracle en phases que l'interférence peut ensuite exploiter — c'est la salle des machines de Deutsch–Jozsa, de l'estimation de phase et du marquage de Grover.",
+        "L'effet exige que la cible soit dans un état propre et que le contrôle soit en superposition."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Un oracle XOR Uf est appliqué avec le registre d'entrée dans (|0⟩ + |1⟩)/√2 et le qubit auxiliaire préparé en |−⟩. Où l'information sur f apparaît-elle ensuite ?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Dans le qubit auxiliaire, qui bascule vers |+⟩ quand f = 1",
+            "Sous forme de signes relatifs (−1)^{f(x)} sur les branches du registre d'entrée, tandis que l'auxiliaire reste |−⟩",
+            "Nulle part — l'état est inchangé",
+            "Dans un registre classique à l'intérieur de l'oracle"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Comme |−⟩ est un état propre de l'action XOR, Uf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩. Le qubit auxiliaire est inchangé ; chaque branche x du registre d'entrée acquiert le signe (−1)^{f(x)}. C'est la rétroaction de phase : la valeur de la fonction est imprimée comme une phase sur le registre qui a posé la question.",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "es": {
+      "title": "Retroceso de fase (phase kickback)",
+      "shortDefinition": "El retroceso de fase es el efecto por el cual aplicar una operación controlada a un objetivo en un estado propio deja el objetivo sin cambios y, en su lugar, imprime la fase del valor propio en el registro de control.",
+      "detailedExplanation": "Supongamos que |ψ⟩ es un estado propio de un unitario U con valor propio e^{iφ}, es decir, U|ψ⟩ = e^{iφ}|ψ⟩. Apliquemos U-controlado con el control en superposición: la rama |0⟩ no hace nada, mientras que la rama |1⟩ adquiere el factor e^{iφ}. Como el objetivo regresa exactamente a |ψ⟩ en ambas ramas, la fase no puede atribuirse al objetivo — aparece como una fase relativa en el registro de control: (|0⟩ + |1⟩)/√2 se convierte en (|0⟩ + e^{iφ}|1⟩)/√2. La información ha 'retrocedido' del objetivo al control. El ejemplo de los libros de texto usa un oráculo con el objetivo |−⟩ = (|0⟩ − |1⟩)/√2, un estado propio del oráculo XOR: Uf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩ — cada rama de entrada x adquiere el signo (−1)^{f(x)} mientras el qubit auxiliar permanece en |−⟩ todo el tiempo. Esto convierte los valores de la función en signos de amplitud, exactamente la forma sobre la que puede actuar la interferencia. El retroceso de fase es el núcleo operativo del algoritmo de Deutsch–Jozsa, de la estimación de fase cuántica (y por tanto del algoritmo de Shor) y del paso de marcado del oráculo de Grover.",
+      "analogies": [
+        "El retroceso de fase es como un sello mágico de mano en la feria: tu amigo (el qubit auxiliar) cruza la puerta por ti, pero el sello de tinta aparece mágicamente en TU mano, no en la suya — y tu amigo vuelve exactamente igual que como se fue. La respuesta se escribe en el registro que preguntó, mientras el ayudante queda sin cambios.",
+        "Es como presionar un resorte perfectamente rígido en su forma natural de reposo: el resorte (el estado propio) no se deforma en absoluto — en cambio, el empuje vuelve a tu propia mano. El estado propio no absorbe nada; la fase rebota hacia el control."
+      ],
+      "commonMisconceptions": [
+        "La fase NO termina en el qubit objetivo — el objetivo es un estado propio y sale de la operación exactamente como entró. Una contabilidad que asigna la fase al objetivo pierde el punto: el cambio físicamente significativo es la fase relativa en el registro de control.",
+        "El retroceso de fase no es una nueva interacción física ni una violación de la causalidad — es linealidad ordinaria: cada rama de control evoluciona como dicta la unitariedad, y la fase del valor propio, al ser un escalar, se factoriza hacia donde vive la superposición.",
+        "El retroceso sería invisible si el control estuviera en un estado base definido — una fase sobre una sola rama es una fase global sin efecto físico. El control debe estar en superposición para que la fase devuelta se convierta en una fase relativa medible."
+      ],
+      "keyTakeaways": [
+        "Si U|ψ⟩ = e^{iφ}|ψ⟩, entonces U-controlado lleva (|0⟩ + |1⟩)|ψ⟩/√2 a (|0⟩ + e^{iφ}|1⟩)|ψ⟩/√2: la fase aterriza en el control.",
+        "Con el qubit auxiliar en |−⟩, un oráculo XOR actúa como Uf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩, convirtiendo los valores de la función en signos de amplitud.",
+        "El retroceso de fase convierte la salida de un oráculo en fases que la interferencia puede luego explotar — es la sala de máquinas de Deutsch–Jozsa, la estimación de fase y el marcado de Grover.",
+        "El efecto requiere que el objetivo esté en un estado propio y que el control esté en superposición."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Se aplica un oráculo XOR Uf con el registro de entrada en (|0⟩ + |1⟩)/√2 y el qubit auxiliar preparado en |−⟩. ¿Dónde aparece después la información sobre f?",
+          "questionType": "multipleChoice",
+          "options": [
+            "En el qubit auxiliar, que cambia a |+⟩ cuando f = 1",
+            "Como signos relativos (−1)^{f(x)} en las ramas del registro de entrada, mientras el auxiliar permanece en |−⟩",
+            "En ninguna parte — el estado no cambia",
+            "En un registro clásico dentro del oráculo"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Como |−⟩ es un estado propio de la acción XOR, Uf|x⟩|−⟩ = (−1)^{f(x)}|x⟩|−⟩. El qubit auxiliar no cambia; cada rama x del registro de entrada adquiere el signo (−1)^{f(x)}. Eso es el retroceso de fase: el valor de la función queda impreso como una fase en el registro que preguntó.",
+          "difficultyLevel": 3
+        }
+      ]
+    }
+  },
+  "relatedFormulas": [
+    {
+      "latex": "U_f|x\\rangle|-\\rangle = (-1)^{f(x)}|x\\rangle|-\\rangle",
+      "plainTextDescription": {
+        "en": "Phase kickback with the helper qubit in |−⟩: the function value becomes a sign on the input branch while the helper is unchanged",
+        "ko": "보조 큐비트가 |−⟩일 때의 위상 킥백: 보조 큐비트는 변하지 않고 함수 값이 입력 분기의 부호가 됩니다"
+      },
+      "variables": [
+        {
+          "symbol": "|−⟩",
+          "meaning": {
+            "en": "Helper qubit state (|0⟩ − |1⟩)/√2, an eigenstate of the XOR oracle action",
+            "ko": "보조 큐비트 상태 (|0⟩ − |1⟩)/√2, XOR 오라클 작용의 고유 상태"
+          }
+        },
+        {
+          "symbol": "(−1)^{f(x)}",
+          "meaning": {
+            "en": "Sign kicked back onto the input branch x: −1 when f(x) = 1, +1 when f(x) = 0",
+            "ko": "입력 분기 x로 되차인 부호: f(x) = 1이면 −1, f(x) = 0이면 +1"
+          }
+        }
+      ]
+    },
+    {
+      "latex": "\\mathrm{c\\text{-}}U \\, \\frac{(|0\\rangle + |1\\rangle)}{\\sqrt{2}}|\\psi\\rangle = \\frac{(|0\\rangle + e^{i\\varphi}|1\\rangle)}{\\sqrt{2}}|\\psi\\rangle",
+      "plainTextDescription": {
+        "en": "General phase kickback: controlled-U on an eigenstate |ψ⟩ (with U|ψ⟩ = e^{iφ}|ψ⟩) moves the eigenvalue phase onto the control",
+        "ko": "일반적 위상 킥백: 고유 상태 |ψ⟩(U|ψ⟩ = e^{iφ}|ψ⟩)에 대한 제어-U는 고윳값 위상을 제어 쪽으로 옮깁니다"
+      },
+      "variables": [
+        {
+          "symbol": "e^{iφ}",
+          "meaning": {
+            "en": "Eigenvalue phase of U for eigenstate |ψ⟩",
+            "ko": "고유 상태 |ψ⟩에 대한 U의 고윳값 위상"
+          }
+        },
+        {
+          "symbol": "|ψ⟩",
+          "meaning": {
+            "en": "Target register in an eigenstate of U (unchanged by the operation)",
+            "ko": "U의 고유 상태에 있는 표적 레지스터(연산 후에도 변하지 않음)"
+          }
+        }
+      ]
+    }
+  ],
+  "visualizationType": null,
+  "verifiedBy": {
+    "verifierName": "Eunmin Park",
+    "verifierCredentials": "IEEE Member, Quantum Computing Educator",
+    "verificationDate": "2026-07-10",
+    "reviewedSources": [
+      "Nielsen & Chuang (2010)",
+      "Preskill Ph219 lecture notes",
+      "IBM Qiskit Textbook"
+    ],
+    "confidenceLevel": "emerging"
+  },
+  "lastReviewed": "2026-07-10",
+  "citationReferences": [
+    "Nielsen, M. A., & Chuang, I. L. (2010). Quantum Computation and Quantum Information. Cambridge University Press. doi:10.1017/CBO9780511976667",
+    "Preskill, J. Lecture Notes for Ph219: Quantum Computation. Caltech.",
+    "IBM Qiskit Textbook (chapter on phase kickback)."
+  ]
+}
