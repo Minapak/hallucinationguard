@@ -1,0 +1,516 @@
+Vendored full text (plain-text extraction, pdftotext -layout, nothing cut, summarized or rewritten). XENON Collaboration,
+"Challenging Spontaneous Quantum Collapse with XENONnT." arXiv:2506.05507v2. https://arxiv.org/abs/2506.05507
+Journal version: Phys. Rev. Lett. 136, 120201 (2026), https://doi.org/10.1103/2jm3-4976 (not opened; this file is the arXiv text).
+Licence: CC BY 4.0 (licence link on the arXiv abstract page, checked 2026-12-21). Fetched and read in full 2026-12-21.
+Equations, figures and layout are garbled by text extraction; the PDF is authoritative. The supplemental material is not included.
+What this repo takes from it: nothing in code or in a KB entry. It is the source behind one row of docs/KB-SOURCE-LOG.md (2026-12-21).
+
+                                                          Challenging Spontaneous Quantum Collapse with XENONnT
+
+                                                     E. Aprile ,1 J. Aalbers ,2 K. Abe ,3 S. Ahmed Maouloud ,4 L. Althueser ,5 B. Andrieu ,4
+                                               E. Angelino ,6, 7 D. Antón Martin ,8 S. R. Armbruster ,9 F. Arneodo ,10 L. Baudis ,11 M. Bazyk ,12
+                                            L. Bellagamba ,13 R. Biondi ,9, 14 A. Bismark ,11, ∗ K. Boese ,9 A. Brown ,15 G. Bruno ,12 R. Budnik ,14
+                                              C. Cai,16 C. Capelli ,11 J. M. R. Cardoso ,17 A. P. Cimental Chávez ,11 A. P. Colijn ,18 J. Conrad ,19
+                                                J. J. Cuenca-Garcı́a ,11 V. D’Andrea ,7, † L. C. Daniel Garcia ,4 M. P. Decowski ,18 A. Deisting ,20
+                                          C. Di Donato ,21, 7 P. Di Gangi ,13 S. Diglio ,12 K. Eitel ,22 S. el Morabit ,18 A. Elykov ,22 A. D. Ferella ,21, 7
+                                           C. Ferrari ,7 H. Fischer ,15 T. Flehmke ,19 M. Flierman ,18 W. Fulgione ,6, 7 C. Fuselli ,18 P. Gaemers ,18
+                                           R. Gaior ,4 M. Galloway ,11 F. Gao ,16 S. Ghosh ,23 R. Giacomobono ,24 F. Girard ,4 R. Glade-Beucke ,15
+                                          L. Grandi ,8 J. Grigat ,15 H. Guan ,23 M. Guida ,9 P. Gyorgy ,20 R. Hammann ,9 A. Higuera ,25 C. Hils ,20
+                                               L. Hoetzsch ,9 N. F. Hood ,26 M. Iacovacci ,24 Y. Itow ,27 J. Jakob ,5 F. Joerg ,11 Y. Kaminaga ,3
+                                           M. Kara ,22 P. Kavrigin ,14 S. Kazama ,27 P. Kharbanda ,18 M. Kobayashi ,27 D. Koke ,5 A. Kopec ,26, ‡
+
+
+
+
+arXiv:2506.05507v2 [hep-ex] 24 Mar 2026
+                                            H. Landsman ,14 R. F. Lang ,23 L. Levinson ,14 I. Li ,25 S. Li ,28 S. Liang ,25 Z. Liang ,28 Y.-T. Lin ,9
+                                             S. Lindemann ,15 K. Liu ,16 M. Liu,1, 16 J. Loizeau ,12 F. Lombardi ,20 J. Long ,8 J. A. M. Lopes ,17, §
+                                           G. M. Lucchetti,13 T. Luce ,15 Y. Ma ,26 C. Macolino ,21, 7 J. Mahlstedt ,19 A. Mancuso ,13 L. Manenti ,10
+                                                    F. Marignetti ,24 T. Marrodán Undagoitia ,9 K. Martens ,3 J. Masbou ,12 S. Mastroianni ,24
+                                            A. Melchiorre ,21, 7 J. Merz ,20 M. Messina ,7 A. Michael,5 K. Miuchi ,29 A. Molinario ,6 S. Moriyama ,3
+                                                 K. Morå ,1 Y. Mosbacher,14 M. Murra ,1 J. Müller ,15 K. Ni ,26 U. Oberlack ,20 B. Paetsch ,14
+                                                   Y. Pan ,4 Q. Pellegrini ,4 R. Peres ,11 C. Peters,25 J. Pienaar ,8, 14 M. Pierre ,18 G. Plante ,1
+                                                    T. R. Pollmann ,18 L. Principe ,12 J. Qi ,26 J. Qin ,25 D. Ramı́rez Garcı́a ,11 M. Rajado ,11
+                                              A. Ravindran ,12 A. Razeto ,7 L. Redard-Jacot ,11 R. Singh ,23 L. Sanchez ,25 J. M. F. dos Santos ,17
+                                                  I. Sarnoff ,10 G. Sartorelli ,13 J. Schreiner,9 P. Schulte ,5 H. Schulze Eißing ,5 M. Schumann ,15
+                                            L. Scotto Lavina ,4 M. Selvi ,13 F. Semeria ,13 P. Shagin ,20 S. Shi ,1 J. Shi,16 M. Silva ,17 H. Simgen ,9
+                                              A. Stevens ,15 C. Szyszka,20 A. Takeda ,3 Y. Takeuchi ,29 P.-L. Tan ,19, 1 D. Thers ,12 G. Trinchero ,6
+                                           C. D. Tunnell ,25 F. Tönnies ,15 K. Valerius ,22 S. Vecchi ,30 S. Vetter ,22 F. I. Villazon Solar,20 G. Volta ,9
+                                               C. Weinheimer ,5 M. Weiss ,14 D. Wenz ,5 C. Wittweg ,11, ¶ V. H. S. Wu ,22 Y. Xing ,12 D. Xu ,1
+                                                   Z. Xu ,1 M. Yamashita ,3 L. Yang ,26 J. Ye ,31 L. Yuan ,8 G. Zavattini ,30 and M. Zhong 26
+                                                                                        (XENON Collaboration)∗∗
+
+                                                                                                                              34, 32, ††
+                                                                      C. Curceanu ,32, 33 S. Manti ,32 and K. Piscicchia
+                                                                  1
+                                                                            Physics Department, Columbia University, New York, NY 10027, USA
+                                                     2
+                                                            Nikhef and the University of Groningen, Van Swinderen Institute, 9747AG Groningen, Netherlands
+                                                 3
+                                                   Kamioka Observatory, Institute for Cosmic Ray Research, and Kavli Institute for the Physics and Mathematics
+                                                          of the Universe (WPI), University of Tokyo, Higashi-Mozumi, Kamioka, Hida, Gifu 506-1205, Japan
+                                                                               4
+                                                                                 LPNHE, Sorbonne Université, CNRS/IN2P3, 75005 Paris, France
+                                                                         5
+                                                                           Institut für Kernphysik, University of Münster, 48149 Münster, Germany
+                                                                              6
+                                                                                INAF-Astrophysical Observatory of Torino, Department of Physics,
+                                                                                    University of Torino and INFN-Torino, 10125 Torino, Italy
+                                                          7
+                                                            INFN-Laboratori Nazionali del Gran Sasso and Gran Sasso Science Institute, 67100 L’Aquila, Italy
+                                                                             8
+                                                                               Department of Physics, Enrico Fermi Institute & Kavli Institute for
+                                                                            Cosmological Physics, University of Chicago, Chicago, IL 60637, USA
+                                                                                 9
+                                                                                   Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany
+                                            10
+                                               New York University Abu Dhabi - Center for Astro, Particle and Planetary Physics, Abu Dhabi, United Arab Emirates
+                                                                                 11
+                                                                                    Physik-Institut, University of Zürich, 8057 Zürich, Switzerland
+                                                                 12
+                                                                    SUBATECH, IMT Atlantique, CNRS/IN2P3, Nantes Université, Nantes 44307, France
+                                                       13
+                                                          Department of Physics and Astronomy, University of Bologna and INFN-Bologna, 40126 Bologna, Italy
+                                                     14
+                                                        Department of Particle Physics and Astrophysics, Weizmann Institute of Science, Rehovot 7610001, Israel
+                                                                           15
+                                                                              Physikalisches Institut, Universität Freiburg, 79104 Freiburg, Germany
+                                                   16
+                                                      Department of Physics & Center for High Energy Physics, Tsinghua University, Beijing 100084, P.R. China
+                                                                  17
+                                                                     LIBPhys, Department of Physics, University of Coimbra, 3004-516 Coimbra, Portugal
+                                                                18
+                                                                   Nikhef and the University of Amsterdam, Science Park, 1098XG Amsterdam, Netherlands
+                                                    19
+                                                       Oskar Klein Centre, Department of Physics, Stockholm University, AlbaNova, Stockholm SE-10691, Sweden
+                                               20
+                                                  Institut für Physik & Exzellenzcluster PRISMA+ , Johannes Gutenberg-Universität Mainz, 55099 Mainz, Germany
+                                                                   21
+                                                                      Department of Physics and Chemistry, University of L’Aquila, 67100 L’Aquila, Italy
+                                                           22
+                                                              Institute for Astroparticle Physics, Karlsruhe Institute of Technology, 76021 Karlsruhe, Germany
+                                                                                                                               2
+
+                 23
+                    Department of Physics and Astronomy, Purdue University, West Lafayette, IN 47907, USA
+           24
+              Department of Physics “Ettore Pancini”, University of Napoli and INFN-Napoli, 80126 Napoli, Italy
+                      25
+                         Department of Physics and Astronomy, Rice University, Houston, TX 77005, USA
+                    26
+                       Department of Physics, University of California San Diego, La Jolla, CA 92093, USA
+         27
+            Kobayashi-Maskawa Institute for the Origin of Particles and the Universe, and Institute for Space-Earth
+             Environmental Research, Nagoya University, Furo-cho, Chikusa-ku, Nagoya, Aichi 464-8602, Japan
+                28
+                   Department of Physics, School of Science, Westlake University, Hangzhou 310030, P.R. China
+                            29
+                               Department of Physics, Kobe University, Kobe, Hyogo 657-8501, Japan
+            30
+               INFN-Ferrara and Dip. di Fisica e Scienze della Terra, Università di Ferrara, 44122 Ferrara, Italy
+                                 31
+                                    School of Science and Engineering, The Chinese University of
+                               Hong Kong (Shenzhen), Shenzhen, Guangdong, 518172, P.R. China
+                                      32
+                                         Laboratori Nazionali di Frascati, INFN, Frascati, Italy
+            33
+               IFIN-HH, Institutul National pentru Fizica si Inginerie Nucleara Horia Hulubei, Mǎgurele, Romania
+    34
+       Centro Ricerche Enrico Fermi—Museo Storico della Fisica e Centro Studi e Ricerche “Enrico Fermi”, Rome, Italy
+                                                       (Dated: March 25, 2026)
+                   We report on the search for X-ray radiation as predicted from dynamical quantum collapse with
+                low-energy electronic recoil data in the energy range of 1–140 keV from the first science run of
+                the XENONnT dark matter detector. Spontaneous radiation is an unavoidable effect of dynamical
+                collapse models, which were introduced as a possible solution to the long-standing measurement
+                problem in quantum mechanics. The analysis utilizes a model that for the first time accounts for
+                cancellation effects in the emitted spectrum, which arise in the X-ray range due to the opposing
+                electron-proton charges in xenon atoms. New world-leading limits on the free parameters of the
+                Markovian continuous spontaneous localization and Diósi-Penrose models are set, improving previ-
+                ous best constraints by two orders of magnitude and a factor of five, respectively. For the strength
+                and correlation length of the continuous spontaneous localization model, values in the originally
+                proposed parameter ranges are experimentally excluded for the first time.
+
+
+   One of the greatest mysteries of quantum mechan-                 dark matter detector, as predicted by two benchmark
+ics is how classical behavior emerges from the quan-                DCM models: the continuous spontaneous localization
+tum realm. The superposition principle has been experi-             (CSL) [16, 17] and Diósi-Penrose (DP) [18–20] models.
+mentally verified at the microscopic level with extreme             The two models share a similar structure for the dy-
+precision [1], but superpositions of macroscopic states             namical equation. In the Markovian formulation, which
+are not observed. Moreover, the mechanism that trig-                is investigated in this work, a white stochastic noise is
+gers the quantum-to-classical transition is not encoded             assumed in time. The models are characterized by a
+in quantum mechanics. This measurement problem has                  collapse rate parameter which sets the strength of the
+led to the development of consistent phenomenological               collapse, and a correlation length which measures the
+theories that account for the progressive breakdown of              spatial resolution of the collapse, setting the scale be-
+quantum superpositions as the size and complexity of a              yond which spatial superpositions are suppressed. The
+system increase. Dynamical Collapse Models (DCMs)                   key distinction between the two models lies in their spa-
+consist in non-linear and stochastic modifications of the           tial correlation forms: for CSL, it is Gaussian, with an
+Schrödinger equation, which require the introduction of            amplitude determined by the collapse strength λ and a
+phenomenological parameters, in such a way that the col-            resolution scale set by rC . Ghirardi, Rimini, and Weber
+lapse rate results to be extremely small for microscopic            (GRW) [21] proposed values on the order of magnitude
+objects, but an amplification mechanism ensures local-              λGRW ≃ 10−16 s−1 and rC      GRW
+                                                                                                       ≃ 10−7 m, which ensure
+ization at the macroscopic level. The modified dynamics             the effective collapse of macroscopic systems.
+result in a Brownian-like diffusion of quantum systems                 The collapse in the DP model is linked to gravity, and
+in space during which charged particles emit spontaneous            the spatial correlation is proportional to the Newtonian
+electromagnetic radiation. DCMs have been tested using              potential. The correlation length R0 acts as a spatial
+interferometry [2, 3], by measuring the heating of astro-           cutoff parameter to avoid a divergence in the collapse
+physical objects [4] and by trying to detect indirect effects       rate for point-like particles, while the strength is given by
+of collapse dynamics using systems such as cold atoms [5],          the gravitational constant G. Theoretical upper bounds
+optomechanical devices [6, 7], phonon excitations in crys-          on R0 can be set by requiring the prevention of macro-
+tals [8], and gravitational wave detectors [9–12]. More-            scopic quantum superpositions [22] before they can be
+over, searches for spontaneous radiation in the form of             perceived. This sets the collapse timescale governed by
+X-rays or γ-rays have been carried out with germanium               R0 at ≲ 0.01 s, the approximate time resolution of the
+detectors [13–15].                                                  human eye. For the model systems investigated in [22],
+   In this Letter, we report on the search for spontaneous          the limits depend strongly on their size L: R0 ≲ 103 Å
+radiation emission by xenon atoms with the XENONnT                  for L ∼ 1 µm and R0 ≲ 5 × 106 Å for L ∼ 10 µm.
+                                                                                                                         3
+
+   Spontaneous radiation searches provide the strongest        are considered [27]. In general, the charge-to-light ra-
+experimental bounds on the model parameters R0 of DP,          tio is larger for particle interactions with the electrons
+as well as on the λ and rC of CSL over a broad range           as opposed to the nucleus of the xenon atom. This en-
+of the parameter space [13–15]. At sufficiently high en-       ables discrimination between electronic recoil (ER) and
+ergies of O(100 keV − MeV), the spontaneous radiation          nuclear recoil (NR) interactions [28], with the former be-
+wavelengths λγ are intermediate between the nuclear and        ing expected for the X-ray signatures investigated in this
+atomic length scales. With good approximation, protons         Letter.
+would emit radiation coherently, while electrons would            The XENONnT experiment [29] features a dual-phase
+emit incoherently [15], leading to                             TPC with a sensitive LXe mass of 5.9 t, monitored by
+                                                               a total of 494 Hamamatsu R11410-21 PMTs [30]. It of-
+                  CSL,DP
+              dΓ                                               fers an unprecedentedly low ER background of (15.8 ±
+                           ∝ E −1 Np2 + Ne ,
+                                          
+                                                        (1)    1.3) events/(t×y×keV) below recoil energies of 30 keV in
+              dE t
+                                                               its first science run [25]. To suppress cosmogenic back-
+for the rate of the spontaneous radiation. Here, Np and        grounds, this experiment is located at the INFN Labo-
+Ne are the numbers of protons and electrons in the atom        ratori Nazionali del Gran Sasso (LNGS) in Italy, with a
+while E is the photon energy for the radiation emitted.        rock overburden providing shielding equivalent to about
+The constant of proportionality depends on the respec-         3600 meters of water. Further background reduction is
+tive model parameters. Strong constraints on collapse          achieved through active tagging using a water tank sur-
+models in the X-ray regime (19–100 keV) were previ-            rounding the TPC, which is instrumented as a muon
+ously set in Ref. [13], where the spontaneous emission         veto [31] and supplemented by an inner neutron veto sys-
+from germanium atoms of the target was modeled ac-             tem [32]. Moreover, an extensive radioassay campaign for
+cording to the high-energy approximation as per Eq. (1).       the installed detector materials was performed [33] and
+However, the phenomenology of spontaneous radiation is         the xenon in the detector is continuously purified from
+more complex when X-rays are considered, with λγ of            chemical and radioactive impurities [34–36].
+the order of the atomic orbit dimensions. Here, coherent          With a few exceptions detailed below, the search for
+emission by the electrons and cancellation effects between     the spontaneous radiation signatures in ER data from
+the oppositely charged electrons and protons must be           XENONnT follows the analysis performed in Ref. [25].
+considered. The generalization of the emission rates for       The signal reconstruction, calibration, and event selec-
+energies as low as 1 keV was derived in Ref. [23]. We use      tion are further detailed in Ref. [27]. Data from the
+these results to search for spontaneous radiation emission     first XENONnT science run (SR0), collected from July 6,
+signals in the energy range of 1–140 keV. The implemen-        2021, to November 10, 2021, with an exposure of 1.16 t×y
+tation of the theoretical framework for this analysis is       inside the (4.37 ± 0.14) t fiducial mass, is employed.
+described in the supplemental material [24].                      The expected signal spectra are modeled from the the-
+   Due to their low background, low energy threshold           oretical shapes according to Ref. [23]. Details on the
+of ∼1 keV [25], and target mass of several tonnes, con-        signal models can be found in the supplemental mate-
+temporary dual-phase xenon time projection chambers            rial [24]. The detector response is modeled by a skew-
+(TPCs) promise high sensitivities to spontaneous radia-        Gaussian energy resolution smearing and the application
+tion, by using liquid xenon (LXe) both as emitter and          of the combined efficiency of detection and event selec-
+detection medium. In these detectors, energy deposited         tion [25] to the signal spectra. Compared to [25], there
+from interactions with the xenon target atoms gives rise       are two differences in the efficiency modeling: First, work
+to prompt scintillation light and free ionization electrons.   considers an acceptance loss from a data-selection against
+The former is directly detected as so-called S1 signal by      accidental pairings of isolated light and charge signals
+arrays of photomultiplier tubes (PMTs) at the top and          that was underestimated previously. Second, the event-
+bottom of the TPC. The liberated charge is converted           building efficiency, determined analogously to Ref. [37]
+into a likewise detectable secondary scintillation signal      and projected to energy space, is considered. These effi-
+(S2). For this, an electric field between a cathode and        ciency adjustments influence the CSL [DP] model results
+gate electrode drifts the electrons toward the top of the      in the following by ∼17 % [∼6 %].
+TPC. There, a second, stronger electric field between the         A total of nine components are considered in the back-
+gate and an anode extracts and accelerates them into the       ground model. These encompass the double-beta decay
+gaseous phase, resulting in electroluminescence. Pairing       of 136 Xe, the beta decays of 214 Pb, 133 Xe, and 85 Kr, the
+both signals enables the reconstruction of the deposited       double-electron capture of 124 Xe, and the decay of 83m Kr
+energy and the interaction position. The combined en-          via internal conversion inside the LXe target. Other
+ergy scale E is computed from the corrected scintillation      backgrounds are gamma rays from detector construc-
+signals (cS1, cS2) as E = W (cS1/g1 +cS2/g2 ), where the       tion materials, solar neutrinos scattering off electrons,
+mean energy to produce a quantum W = 13.7 eV/quanta            and random pairings of uncorrelated S1 and S2s, re-
+[26], and the detector-specific gain constants g1 and g2       ferred to as accidental coincidences (ACs). Analogously
+                                                                                                                             4
+
+
+
+
+                                                                 FIG. 2. XENONnT 95 % C.L. upper bound on the CSL
+                                                                 model parameters, compared to exclusion limits from other
+FIG. 1. Best-fit spectrum for the combined CSL signal and
+                                                                 non-interferometric experiments and theoretical propositions,
+background model (H1 ) to the XENONnT SR0 low-energy
+                                                                 with the shaded areas marking the excluded regions of the
+electronic recoil data. The individual background components
+                                                                 parameter space. Results from the LISA Pathfinder gravi-
+are indicated by dashed lines, except for the subdominant AC
+                                                                 tational wave detector [11, 12], microcantilever measurements
+background spectrum which is out of range and, therefore,
+                                                                 [6], cold atoms experiments [5], and estimates from the bulk
+not shown. The best-fit result for the DP model is practi-
+                                                                 heating rate in the CUORE experiment [43] are given. The
+cally identical (see also Figure S-1). The model discontinuity
+                                                                 two previous best limits from X-ray emission searches by
+around 10 keV is due to the blinding of the dark matter search
+                                                                 Donadi et al. [15] and the Majorana Demonstrator [13]
+region for [40] which marginally reduces the ER rate in the
+                                                                 are shown as well. Moreover, astrophysical bounds from lunar
+data from [25] at the lowest energies.
+                                                                 thermal emission as well as from the cooling of white dwarf
+                                                                 J1251+4403 are indicated [4]. A commonly adopted lower
+                                                                 theoretical bound can be introduced by requiring a maximum
+to Ref. [38], the free electron approximation in the solar       collapse time of ∼10 ms, i.e., the perception time of the hu-
+neutrino spectrum used in Ref. [25] is supplemented by a         man eye, for a superposition of a single-layered graphene disk
+stepping approximation [39], accounting for the electron         of a barely visible radius of ∼10 µm [44]. The black markers
+binding energies. Furthermore, the relative 85 Kr rate un-       indicate theoretical suggestions by Adler [45] and Ghirardi,
+certainty, which was previously overestimated due to an          Rimini, and Weber [46].
+erroneous unit in the uncertainty propagation, was re-
+duced from ∼65 % to ∼22 %. The impact of the adjust-
+ments to the background model compared to Ref. [25] on           ure 1, with a signal rate of 50+200
+                                                                                                  −50 events/(t × y) and a
+the results obtained in the following is <1 % for the CSL        p-value of ∼ 0.3. As a local discovery significance of 0.3 σ
+and DP models.                                                   is obtained, no significant excess is found and an upper
+   The fit of the combined signal and background model           limit of λ/rC2
+                                                                                < 3.0×10−3 s−1 m−2 [3.7×10−3 s−1 m−2 ] at
+(H1 ) to the measured data is performed in the parameter         90 % confidence level (C.L.) [95 % C.L.] is derived. This
+space of reconstructed energy in the range of 1–140 keV          constitutes an improvement over the previous best limit
+employing an unbinned maximum likelihood analogous               from the Majorana Demonstrator [13] by a factor
+to Refs. [25, 41]. The best-fit result for the Markovian         of ∼135 and sets the new most stringent experimental
+CSL model is shown in Figure 1. The low-energy part              constraint for rC ≲ 10−5 m. A comparison of these lim-
+of the signal region contains the highest rates and dis-         its with constraints from other experiments and theoret-
+tinguishing features of the spontaneous emission spectra         ical considerations is given in Figure 2. According to
+(see supplemental material [24]). This allows us to place        the log-likelihood ratio test statistic, the parameter set
+stringent limits on the respective model parameters using        (rCGRW
+                                                                         = 1×10−7 m, λGRW =1×10−16 s−1 ) deviates from
+a log-likelihood ratio test statistic and assuming asymp-        the best-fit result by 9.1 σ. For the first time, this allows
+toticity of the likelihood [42].                                 to experimentally exclude CSL model parameter values
+   For the Markovian CSL model, λ/rC     2
+                                           does not change       in the range originally proposed by GRW.
+the spectral shape, so it can be deduced directly from the          Due to the more complex rate dependencies on the
+obtained fit rate multiplier when assuming a fixed initial       free parameter R0 in the DP model, which can result in
+              2
+value for λ/rC  . The CSL best-fit result is shown in Fig-       changes of the spectral shape beyond a global scaling,
+                                                                                                                           5
+
+the fitting method employing a single linear rate multi-     zer Franklin Fund, a donor advised fund of Silicon Valley
+plier requires an iterative approach for the DP model:       Community Foundation (Grants No. FQXi-RFP-CPW-
+A fixed starting value for R0 and, thus, a static spec-      2008 and FQXi-MGB-2011), and from the INFN (VIP).
+tral shape are assumed. The values assumed in the next       C. C. benefited from the EU COST Actions CA23115
+iterations are then obtained from the best-fit rate mul-     and CA23130. K. P. acknowledge support from the Cen-
+tiplier of the previous iteration by considering only a      tro Ricerche Enrico Fermi - Museo Storico della Fisica e
+scaling by the leading term proportional to R0−3 (see        Centro Studi e Ricerche “Enrico Fermi” (Open Problems
+Ref. [23]). Any starting values that are not excluded        in Quantum Mechanics project).
+by former experiments lead to the convergence to a best-        We gratefully acknowledge support for providing com-
+fit value of R0 ≈ 9.1 × 10−10 m. Around this value, the      puting and data-processing resources of the Open Science
+spectral shape of the signal does not change significantly   Pool and the European Grid Initiative, at the following
+(see Figure S-1 in supplemental material [24]), such that    computing centers: the CNRS/IN2P3 (Lyon - France),
+best-fit values, significances, and limits are in good ap-   the Dutch national e-infrastructure with the support of
+proximation independent of the assumed R0 . With a           SURF Cooperative, the Nikhef Data-Processing Facility
+local DP discovery significance of 0.2 σ, a lower limit of   (Amsterdam - Netherlands), tfhe INFN-CNAF (Bologna
+R0 > 4.9 × 10−10 m [4.5 × 10−10 m] at 90 % C.L. [95 %        - Italy), the San Diego Supercomputer Center (San Diego
+C.L.] is set. This constitutes an improvement by approx-     - USA) and the Enrico Fermi Institute (Chicago - USA).
+imately a factor of five compared to the previous world-     We acknowledge the support of the Research Computing
+leading limit by the Majorana Demonstrator [13].             Center (RCC) at The University of Chicago for providing
+   In summary, new best constraints on the CSL and DP        computing resources for data analysis.
+model, respectively, of λ/rC 2
+                               < 3.0 × 10−3 s−1 m−2 [3.7 ×
+10 s m ] and R0 > 4.9 × 10−10 m [4.5 × 10−10 m]
+   −3 −1 −2                                                    We thank the INFN Laboratori Nazionali del Gran
+at 90 % C.L. [95 % C.L.] are set. The former allows for      Sasso for hosting and supporting the XENON project.
+the first-time exclusion of the commonly assumed val-
+       GRW
+ues (rC     , λGRW ) for a white noise field. The limit
+enhancements demonstrate the broad physics reach of
+the XENONnT experiment and dual-phase xenon TPCs               ∗
+                                                                  alexander.bismark@physik.uzh.ch
+in general. They further drive the ongoing exploration         †
+                                                                  Also at INFN-Roma Tre, 00146 Roma, Italy
+                                                                ‡
+of the still feasible parameter space for the most well-          Now at Department of Physics & Astronomy, Bucknell
+studied dynamical collapse models. A wider parameter              University, Lewisburg, PA, USA
+                                                                §
+range remains to be probed for colored or dissipative             Also at Coimbra Polytechnic - ISEC, 3030-199 Coimbra,
+                                                                  Portugal
+model extensions [44, 47]. With more XENONnT data               ¶
+                                                                  Now at Imperial College London, Department of Physics,
+already available, further sensitivity enhancements are           Blackett Laboratory, London SW7 2AZ, UK
+expected.                                                      ∗∗
+                                                                  xenon@lngs.infn.it
+                                                               ††
+   We gratefully acknowledge support from the National            kristian.piscicchia@cref.it
+Science Foundation, Swiss National Science Foundation,        [1] Y. Y. Fein, P. Geyer, P. Zwick, F. Kialka, S. Pedalino,
+German Ministry for Education and Research, Max                   M. Mayor, S. Gerlich, and M. Arndt, Quantum super-
+Planck Gesellschaft, Deutsche Forschungsgemeinschaft,             position of molecules beyond 25 kDa, Nature Phys. 15,
+                                                                  1242 (2019).
+Helmholtz Association, Dutch Research Council (NWO),          [2] A. Bassi, K. Lochan, S. Satin, T. P. Singh, and H. Ul-
+Fundacao para a Ciencia e Tecnologia, Weizmann Insti-             bricht, Models of Wave-function Collapse, Underlying
+tute of Science, Binational Science Foundation, Région           Theories, and Experimental Tests, Rev. Mod. Phys. 85,
+des Pays de la Loire, Knut and Alice Wallenberg Foun-             471 (2013).
+dation, Kavli Foundation, JSPS Kakenhi, JST FOREST            [3] M. Carlesso, S. Donadi, L. Ferialdi, M. Paternostro,
+Program, and ERAN in Japan, Tsinghua University Ini-              H. Ulbricht, and A. Bassi, Present status and future chal-
+                                                                  lenges of non-interferometric tests of collapse models, Na-
+tiative Scientific Research Program, UZH Postdoc Grant
+                                                                  ture Phys. 18, 243 (2022).
+(Grant No. FK-24-101), DIM-ACAV+ Région Ile-de-              [4] M. M. Ocampo, M. M. Miller Bertolami, and
+France, and Istituto Nazionale di Fisica Nucleare. This           G. León, Revisiting astrophysical bounds on continu-
+project has received funding/support from the European            ous spontaneous localization models, JCAP 10, 018,
+Union’s Horizon 2020 research and innovation program              arXiv:2406.04463 [quant-ph].
+under the Marie Sklodowska-Curie grant agreement No           [5] M. Bilardello, S. Donadi, A. Vinante, and A. Bassi,
+860881-HIDDeN. C. C., K. P. and S. M. acknowledge                 Bounds on collapse models from cold-atom experiments,
+                                                                  Physica A: Statistical Mechanics and its Applications
+of the John Templeton Foundation, Grant 62099. The
+                                                                  462, 764–782 (2016).
+opinions expressed in this publication are those of the       [6] A. Vinante et al., Narrowing the parameter space of col-
+authors and do not necessarily reflect the views of the           lapse models with ultracold layered force sensors, Phys.
+John Templeton Foundation. C. C. acknowledge sup-                 Rev. Lett. 125, 100404 (2020).
+port from the Foundational Questions Institute and Fet-       [7] A. Pontin, N. P. Bullier, M. Toroš, and P. F. Barker,
+                                                                                                                                6
+
+     Ultranarrow-linewidth levitated nano-oscillator for test-         hunt for WIMP dark matter, Ph.D. thesis, Princeton U.
+     ing dissipative wave-function collapse, Phys. Rev. Res. 2,        (2009).
+     023349 (2020).                                               [27] E. Aprile et al. (XENON), XENONnT analysis: Sig-
+ [8] S. L. Adler and A. Vinante, Bulk heating effects as tests         nal reconstruction, calibration, and event selection, Phys.
+     for collapse models, Phys. Rev. A 97, 052119 (2018).              Rev. D 111, 062006 (2025).
+ [9] M. Carlesso, A. Bassi, P. Falferi, and A. Vinante, Ex-       [28] E. Aprile, C. E. Dahl, L. DeViveiros, R. Gaitskell, K. L.
+     perimental bounds on collapse models from gravitational           Giboni, J. Kwong, P. Majewski, K. Ni, T. Shutt, and
+     wave detectors, Phys. Rev. D 94, 124036 (2016).                   M. Yamashita, Simultaneous measurement of ionization
+[10] B. Helou, B. Slagmolen, D. E. McClelland, and Y. Chen,            and scintillation from nuclear recoils in liquid xenon as
+     LISA pathfinder appreciably constrains collapse models,           target for a dark matter experiment, Phys. Rev. Lett. 97,
+     Phys. Rev. D 95, 084054 (2017).                                   081302 (2006).
+[11] M. Carlesso, M. Paternostro, H. Ulbricht, A. Vinante,        [29] E. Aprile et al. (XENON), The XENONnT dark matter
+     and A. Bassi, Non-interferometric test of the continuous          experiment, Eur. Phys. J. C 84, 784 (2024).
+     spontaneous localization model based on rotational op-       [30] V. C. Antochi et al., Improved quality tests of R11410-
+     tomechanics, New J. Phys. 20, 083022 (2018).                      21 photomultiplier tubes for the XENONnT experiment,
+[12] M. Armano et al., Beyond the Required LISA Free-Fall              JINST 16 (08), P08033.
+     Performance: New LISA Pathfinder Results down to 20          [31] E. Aprile et al. (XENON), Conceptual design and simula-
+     µHz, Phys. Rev. Lett. 120, 061101 (2018).                         tion of a water Cherenkov muon veto for the XENON1T
+[13] I. J. Arnquist et al. (Majorana), Search for Spontaneous          experiment, JINST 9 (11), P11006.
+     Radiation from Wave Function Collapse in the Majorana        [32] E. Aprile et al. (XENON), The neutron veto of the
+     Demonstrator, Phys. Rev. Lett. 129, 080401 (2022), [Er-           XENONnT experiment: results with demineralized wa-
+     ratum: Phys.Rev.Lett. 130, 239902 (2023)].                        ter, Eur. Phys. J. C 85, 695 (2025), arXiv:2412.05264
+[14] S. Donadi, K. Piscicchia, C. Curceanu, L. Diósi,                 [physics.ins-det].
+     M. Laubenstein, and A. Bassi, Underground test of            [33] E. Aprile et al. (XENON), Material radiopurity control
+     gravity-related wave function collapse, Nature Phys. 17,          in the XENONnT experiment, Eur. Phys. J. C 82, 599
+     74 (2021).                                                        (2022).
+[15] S. Donadi, K. Piscicchia, R. Del Grande, C. Curceanu,        [34] G. Plante, E. Aprile, J. Howlett, and Y. Zhang, Liquid-
+     M. Laubenstein, and A. Bassi, Novel CSL bounds from               phase purification for multi-tonne xenon detectors, Eur.
+     the noise-induced radiation emission from atoms, Eur.             Phys. J. C 82, 860 (2022).
+     Phys. J. C 81, 773 (2021).                                   [35] E. Aprile et al. (XENON), Removing krypton from xenon
+[16] P. M. Pearle, Combining Stochastic Dynamical State                by cryogenic distillation to the ppq level, Eur. Phys. J.
+     Vector Reduction With Spontaneous Localization, Phys.             C 77, 275 (2017).
+     Rev. A 39, 2277 (1989).                                      [36] M. Murra, D. Schulte, C. Huhmann, and C. Weinheimer,
+[17] G. C. Ghirardi, P. M. Pearle, and A. Rimini, Markov               Design, construction and commissioning of a high-flow
+     Processes in Hilbert Space and Continuous Spontaneous             radon removal system for XENONnT, Eur. Phys. J. C
+     Localization of Systems of Identical Particles, Phys. Rev.        82, 1104 (2022).
+     A 42, 78 (1990).                                             [37] E. Aprile et al. (XENON), WIMP Dark Matter Search
+[18] L. Diosi, A Universal Master Equation for the Gravita-            using a 3.1 tonne × year Exposure of the XENONnT
+     tional Violation of Quantum Mechanics, Phys. Lett. A              Experiment (2025), arXiv:2502.18005 [hep-ex].
+     120, 377 (1987).                                             [38] E. Aprile et al. (XENON), Detector signal characteriza-
+[19] L. Diósi, Models for universal reduction of macroscopic          tion with a Bayesian network in XENONnT, Phys. Rev.
+     quantum fluctuations, Phys. Rev. A 40, 1165 (1989).               D 108, 012016 (2023).
+[20] R. Penrose, On gravity’s role in quantum state reduction,    [39] J.-W. Chen, H.-C. Chi, C. P. Liu, and C.-P. Wu, Low-
+     Gen. Rel. Grav. 28, 581 (1996).                                   energy electronic recoil in xenon detectors by solar neu-
+[21] G. C. Ghirardi, A. Rimini, and T. Weber, A Unified Dy-            trinos, Phys. Lett. B 774, 656 (2017).
+     namics for Micro and MACRO Systems, Phys. Rev. D             [40] E. Aprile et al. (XENON), First Dark Matter Search with
+     34, 470 (1986).                                                   Nuclear Recoils from the XENONnT Experiment, Phys.
+[22] L. Figurato, M. Dirindin, J. L. Gaona-Reyes, M. Car-              Rev. Lett. 131, 041003 (2023), arXiv:2303.14729 [hep-
+     lesso, A. Bassi, and S. Donadi, On the effectiveness of           ex].
+     the collapse in the Diósi–Penrose model, New J. Phys.       [41] E. Aprile et al. (XENON), Excess electronic recoil events
+     26, 113004 (2024), arXiv:2406.18494 [quant-ph].                   in XENON1T, Phys. Rev. D 102, 072004 (2020).
+[23] K. Piscicchia, S. Donadi, S. Manti, A. Bassi, M. Der-        [42] S. Baker and R. D. Cousins, Clarification of the Use
+     akhshani, L. Diósi, and C. Curceanu, X-Ray Emission              of Chi Square and Likelihood Functions in Fits to His-
+     from Atomic Systems Can Distinguish between Prevail-              tograms, Nucl. Instrum. Meth. 221, 437 (1984).
+     ing Dynamical Wave-Function Collapse Models, Phys.           [43] C. Alduino et al. (CUORE), The projected background
+     Rev. Lett. 132, 250203 (2024).                                    for the CUORE experiment, Eur. Phys. J. C 77, 543
+[24] See Supplemental Material at https://example.com/                 (2017).
+     supplement.pdf for a detailed description of the signal      [44] M. Toroš, G. Gasbarri, and A. Bassi, Colored and dis-
+     models, which includes Refs. [48–51].                             sipative continuous spontaneous localization model and
+[25] E. Aprile et al. (XENON), Search for New Physics in               bounds from matter-wave interferometry, Physics Letters
+     Electronic Recoil Data from XENONnT, Phys. Rev.                   A 381, 3921–3927 (2017).
+     Lett. 129, 161805 (2022).                                    [45] S. L. Adler, Lower and Upper Bounds on CSL Parameters
+[26] C. E. Dahl, The physics of background discrimination              from Latent Image Formation and IGM Heating, J. Phys.
+     in liquid xenon, and first results from XENON10 in the            A 40, 2935 (2007), [Erratum: J.Phys.A 40, 13501 (2007)].
+                                                                 7
+
+[46] G. C. Ghirardi, A. Rimini, and T. Weber, Unified dy-
+     namics for microscopic and macroscopic systems, Phys.
+     Rev. D 34, 470 (1986).
+[47] S. L. Adler and A. Bassi, Collapse models with non-white
+     noises, Journal of Physics A: Mathematical and Theoret-
+     ical 40, 15083–15098 (2007).
+[48] C. Coulson and A. Neilson, Electron correlation in the
+     ground state of helium, Proceedings of the Physical So-
+     ciety (1958-1967) 78, 831 (1961).
+[49] P. M. Gill, D. P. O’Neill, and N. A. Besley, Two-electron
+     distribution functions and intracules, Theoretical Chem-
+     istry Accounts 109, 241 (2003).
+[50] W. Kohn and L. J. Sham, Self-Consistent Equations In-
+     cluding Exchange and Correlation Effects, Phys. Rev.
+     140, A1133 (1965).
+[51] J. J. Mortensen et al., GPAW: An open Python pack-
+     age for electronic structure calculations, The Journal of
+     Chemical Physics 160, 10.1063/5.0182685 (2024).
+                                                                                                                                1
+
+                 Supplemental Material                                the expected DP emission rate can be found in Ref. [23].
+                                                                      It follows the Diósi [18, 19] as opposed to the Penrose
+   The low-energy generalization of the spontaneous ra-               [20] convention, which differ by a scaling factor of 8π.
+diation emission rates for the CSL and DP models used                    The expression for the Markovian CSL emission rate
+in this work was derived in Ref. [23]. The expression for             was simplified to
+
+
+
+                        CSL
+                                       ℏe2 λ
+                                                                                                          
+                     dΓ                                                     X           β|ρo − ρo′ |E
+                              =                 2E ·       Np2 + Ne + 2 ·       No No′ · sinc
+                     dE t         4π ε0 c3 m20 rC
+                                    2                                                         ℏc
+                                                                   o o′ pairs
+                                                                                                                        (S1)
+                                          X             ρo E     X                     αρo E
+                                  − 2Np ·   No · sinc          +   No (No − 1) · sinc            ,
+                                          o
+                                                         ℏc      o
+                                                                                        ℏc
+
+
+
+
+     TABLE S1. Orbital properties of the xenon atom.
+    State Occupation Mean Radius ρo [10−10 m]
+      1s         2                     0.015
+      2s         2                     0.064
+      2p         6                     0.055
+      3s         2                     0.170
+      3p         6                     0.165
+      3d        10                     0.149
+      4s         2                     0.395
+      4p         6                     0.412
+      4d        10                     0.461
+      5s         2                     1.024
+      5p         6                     1.231
+
+
+with sinc(x) = sin(x)/x for x > 0. The simplification
+follows from the scale parameter rC ≳ 1.15 × 10−8 m                   FIG. S-1. Spontaneous radiation rate spectrum (black) from
+significantly exceeding the mutual distances between all              xenon atoms for a Markovian CSL model according to Equa-
+charges in the atomic system [15, 44]. In Equation S1                 tion S1, assuming the model parameter values proposed by
+the distances between electron pairs are parameterized                Ghirardi, Rimini, and Weber [46]. The CSL best-fit spec-
+in terms of atomic orbit mean radii (ρo ) using the con-              trum is indicated as dark blue dashed line. The Markovian
+stants α and β. The values α ∈ [1, 1.5] and β = 1.04                  DP model spectra from Ref. [23] with the best-fit value and
+                                                                      95 % C.L. upper limit of R0 are shown in light blue and red,
+are estimated from available calculations of the average
+                                                                      respectively.
+electron distances, based on position intracule functions
+[48, 49]. No represents the number of electrons in the o-th
+orbit of the atom. The mean radii of the xenon atomic or-
+bits were calculated based on a density functional theory
+(DFT) [50] all-electron calculation with the DFT code
+GPAW [51]. The results are shown in Table S1.
+                                      GRW
+   The CSL spectrum expected for (rC       , λGRW ), as well
+as the best-fit spectrum, are shown in Figure S-1. The
+latter is practically identical to the indicated DP best-
+fit spectrum. Within the constraint of α ∈ [1, 1.5], the
+expected integrated signal rate varies by at most ∼1 %
+compared to the rate at α = 1.25 assumed in the analysis.
+The limits change by ∼7 % for the CSL model and ∼2 %
+in the DP case.
+

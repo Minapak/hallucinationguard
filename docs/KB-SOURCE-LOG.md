@@ -88,6 +88,9 @@ translation-parity floors (for example `shor_algorithm`, `bell_states`, `qft`, `
 Nothing below is in an entry. Status is as seen on 2026-12-21. The two papers were read in full in
 their arXiv versions (abstract to conclusion and appendix; reference lists and the XENONnT
 supplemental material were not read). The journal versions were not opened.
+The XENONnT text is CC BY 4.0 and is stored unabridged in
+[literature/xenonnt-2026-spontaneous-quantum-collapse.txt](literature/xenonnt-2026-spontaneous-quantum-collapse.txt).
+The Zhu et al. text is under arXiv's non-exclusive licence, which does not allow redistribution, so only its citation is kept.
 
 | Item | Status | What the paper states |
 |---|---|---|
