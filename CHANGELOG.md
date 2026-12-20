@@ -4,8 +4,8 @@ All notable changes to this repository. Format follows [Keep a Changelog](https:
 
 ## [Unreleased]
 
-### Added (2026-12-21, KB source pass)
-- KB 20 → 22: `amplitude` and `collapse` (both established), copied from the production KB with text, grade and `verifiedBy` unchanged, after the gates and a source cross-check. `basis_state` is held: it passes the wiki gate, but its concatenated text trips the forbidden-claim gate and would change the list pinned in `tests/test_kb_wiki.py`; the pin was not changed. Details: [`docs/KB-SOURCE-LOG.md`](docs/KB-SOURCE-LOG.md).
+### KB source pass (2026-12-21)
+- KB stays at 20. `amplitude` and `collapse` (both established) passed the gates and a passage-level source cross-check and were added, then taken out again the same day by the owner's decision: from 2026-12-21 an entry is added only after its sources were read in full, and the teaching sources had been read by passage only. They wait under "Pending full read". `basis_state` is held: it passes the wiki gate, but its concatenated text trips the forbidden-claim gate and would change the list pinned in `tests/test_kb_wiki.py`; the pin was not changed. Details: [`docs/KB-SOURCE-LOG.md`](docs/KB-SOURCE-LOG.md).
 - `docs/literature/xenonnt-2026-spontaneous-quantum-collapse.txt`: full text (CC BY 4.0, arXiv:2506.05507v2, unabridged) of the collapse-model paper read in full for the 2026-12-21 pass; licence table updated.
 
 ### Production status (2026-12-20, no code change in this repository)

@@ -60,11 +60,18 @@ bot check; its API record and full-text file were used.
 
 ## 2026-12-21
 
-KB entries: 20 → 22. Every one of the 22 passes the wiki gate in all 7 locales (unverified queue 0).
-The pinned scorer matrices and the pinned concatenation list did not change. Three candidates were
-picked (foundations first); two were added and one was held.
+KB entries: 20 → 20. Two entries were added in the morning (20 → 22) and taken out again the same
+day (22 → 20) by the owner's decision: from 2026-12-21 an entry is added only after its sources
+were read in full, from the first page to the last, and today's teaching sources were read by
+passage only (see "How the teaching sources were read today" below). Every one of the 20 passes
+the wiki gate in all 7 locales (unverified queue 0). The pinned scorer matrices and the pinned
+concatenation list did not change.
 
-### Added (2)
+### Pending full read (2): passed the gates and a passage-level cross-check, not in the KB
+
+These two return to the KB when Preskill Ph219 ch. 2, the Watrous lessons cited and the Stanford SEP
+entries cited have been read in full and the verdicts below still hold. Nielsen & Chuang has no open
+full text, so no verdict may rest on it.
 
 | Entry | Grade | Cross-check result | Sources opened |
 |---|---|---|---|
