@@ -57,7 +57,7 @@ quantum_error_correction). Checked field by field, 0 of 12 do. This result is pi
 text. So score_v0 adds the misconception gate here, not a truth check: the concepts are verified
 upstream (verifier records, DOIs).
 
-Result on 2026-12-20: all 20 concepts pass in all 7 locales (`unverified queue 0`). The 3-of-12 measurement above was taken on the original 12 concepts. One production entry, `logical_qubit`, false-blocks the same way and was left out ([KB-SOURCE-LOG.md](KB-SOURCE-LOG.md)).
+Result on 2026-12-21: all 22 concepts pass in all 7 locales (`unverified queue 0`). The 3-of-12 measurement above was taken on the original 12 concepts. One production entry, `logical_qubit`, false-blocks the same way and was left out, and `basis_state` false-blocks on the concatenation (it would change the pinned list above) and was left out too ([KB-SOURCE-LOG.md](KB-SOURCE-LOG.md)).
 
 ### Proposed text (`KBWiki.propose(candidate_text, concept_id=None)`)
 
@@ -109,6 +109,6 @@ SQLAlchemy may pass `KBWiki(store=SQLStore(engine))`.
 
 ## Scope
 
-This is a reference build over 20 sample concepts, not a production service. The queue lives in
+This is a reference build over 22 sample concepts, not a production service. The queue lives in
 memory for the life of the `KBWiki` object. The wiki does not decide truth: it only admits text
 that the repo's documented gates fail to object to.

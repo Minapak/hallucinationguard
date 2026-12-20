@@ -4,6 +4,9 @@ All notable changes to this repository. Format follows [Keep a Changelog](https:
 
 ## [Unreleased]
 
+### Added (2026-12-21, KB source pass)
+- KB 20 → 22: `amplitude` and `collapse` (both established), copied from the production KB with text, grade and `verifiedBy` unchanged, after the gates and a source cross-check. `basis_state` is held: it passes the wiki gate, but its concatenated text trips the forbidden-claim gate and would change the list pinned in `tests/test_kb_wiki.py`; the pin was not changed. Details: [`docs/KB-SOURCE-LOG.md`](docs/KB-SOURCE-LOG.md).
+
 ### Production status (2026-12-20, no code change in this repository)
 - **The product runs the 0.9.0 baseline.** The product backend's port of `reference/score_v0.py` and the forbidden-claim gate were compared with this repository at 0.9.0: 4,060 (KB text, answer) pairs and 203 answers across the 7 locales, 0 mismatches in tier, overlap or flagged claim. The 8 KB entries added in 0.9.0 have the same text in the product KB (they were copied from it).
 - **Logic X-ray is deployed in shadow mode**, server-side, since 2026-12-20. The server copy reproduces the 203 published cells exactly. It returns hint cards and does not change the four-tier verdict. Results only remain published here: [`docs/LOGIC-XRAY-RESULTS-2026-12-10.md`](docs/LOGIC-XRAY-RESULTS-2026-12-10.md), section "Production status".

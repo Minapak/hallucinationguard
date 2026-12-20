@@ -57,3 +57,49 @@ Harvard: no harvard.edu course page was found or opened. MIT 8.370/8.371 and the
 entry on Bell's theorem were not fetched. The original papers (Wootters–Zurek, Dieks, Bennett et
 al., Born) were checked as Crossref records only. federalregister.gov's HTML page sat behind a
 bot check; its API record and full-text file were used.
+
+## 2026-12-21
+
+KB entries: 20 → 22. Every one of the 22 passes the wiki gate in all 7 locales (unverified queue 0).
+The pinned scorer matrices and the pinned concatenation list did not change. Three candidates were
+picked (foundations first); two were added and one was held.
+
+### Added (2)
+
+| Entry | Grade | Cross-check result | Sources opened |
+|---|---|---|---|
+| `amplitude` | established | Supported: complex amplitudes, Born rule P(i) = \|cᵢ\|², normalization, global phase has no physical effect, relative phase matters for interference. MIT 8.04 states the rule for a wavefunction (probability density \|Ψ\|²), not for a discrete basis. The state-tomography sentence and the phrase "computing with amplitudes" were not found in an opened text. Nielsen & Chuang confirmed as a bibliographic record only; §1.2/§2.2 were not opened. | Crossref 10.1017/CBO9780511976667; Watrous arXiv:2507.11536 lesson 1; Preskill Ph219 ch. 2 (Caltech); IBM Quantum Learning *Quantum information*; MIT OCW 8.04 lecture 6 |
+| `collapse` | established | Projection then renormalization supported (Preskill axiom 3 has the same formula; Watrous uses the word "collapses" and the same normalization). No faster-than-light signalling supported (Watrous lesson 2). Operational reading versus physical reading supported (SEP *Philosophical Issues in Quantum Theory* §2.3.2). Collapse is not decoherence: SEP says decoherence by itself does not solve the measurement problem. Partly: "all interpretations agree on the predicted statistics". SEP says hidden-variable theories reproduce the quantum probabilities, and classes dynamical-collapse theories (GRW, CSL) as rival theories that make different predictions. The sentence holds if those are not counted as interpretations; the owner may want to say so. "Irreversible in practice" was not found in those words. IBM's lesson 1 page does not state the post-measurement state. | Crossref 10.1017/CBO9780511976667; Preskill Ph219 ch. 2; Watrous arXiv:2507.11536 lessons 1 and 2; Stanford SEP *Philosophical Issues in Quantum Theory*, *Collapse Theories* (revised 2025-09-30), *The Role of Decoherence in Quantum Mechanics*; IBM Quantum Learning |
+
+### Held (1), for the owner
+
+| Entry | Why |
+|---|---|
+| `basis_state` | The sources support the text (orthonormal basis and expansion: SEP *Quantum Mechanics*, Preskill Ph219 ch. 2; plus and minus states: Watrous lesson 1, IBM Quantum Learning, which does not call them a basis). It passes the wiki gate in all 7 locales. With it in the KB, `tests/test_kb_wiki.py` fails: its concatenated en text trips the forbidden-claim gate, so the pinned list of concatenation false blocks (`grover_algorithm`, `measurement`, `quantum_error_correction`) would gain a fourth name. The pin was not changed, so the entry was removed again. Not checked: the 2ⁿ count as an explicit sentence, and the sentence on hardware encoding \|0⟩ as the ground state. |
+
+Still held from 2026-12-20, production files unchanged since: `post_quantum_migration`, `logical_qubit`.
+Passed the gates today but not cross-checked (over the 3-per-day limit): `quantum_stack_layers`,
+`spectroscopy`. Not candidates: `density_matrix`, `crosstalk`, `trotterization` (established, no DOI),
+`copenhagen_interpretation`, `many_worlds_interpretation` (graded open), and 24 entries below the
+translation-parity floors (for example `shor_algorithm`, `bell_states`, `qft`, `pauli_x`).
+
+### Newer literature found, citation only
+
+Nothing below is in an entry. Status is as seen on 2026-12-21. All three rows are search summaries;
+the papers and pages were not opened.
+
+| Item | Status | What the search summary states |
+|---|---|---|
+| XENONnT Collaboration, Phys. Rev. Lett. 136, 120201 (2026) | peer reviewed | limits on the Markovian CSL collapse model about two orders of magnitude stronger than before; the originally proposed parameter range excluded; Diósi–Penrose limits improved about five times. Relevant to the "partly" sentence in `collapse` |
+| Bragg atom interferometer bound on CSL, arXiv:2605.26860 (2026) | preprint | upper limit λ = 1.27e-5 per second at r_C = 1e-5 m |
+| IBM Kookaburra (dated sentence in `qldpc_codes`) | no announcement found | search results dated up to September 2026 report no delivery announcement; the entry's roadmap sentence is not contradicted, and not confirmed |
+
+No magic-state experiment newer than Nature 645, 620–625 (2025) was found for `magic_states`.
+
+### Not opened
+
+Harvard: scholar.harvard.edu and physics.harvard.edu returned HTTP 403; no harvard.edu page was
+opened. MIT OCW 8.05 chapter pages returned 404 or had no PDF link; only 8.04 lecture 6 was read.
+Nielsen & Chuang was checked as a Crossref record only (Crossref gives the online date 2012-06-05).
+The old Preskill address (theory.caltech.edu/~preskill) returned 404; the notes were read at
+preskill.caltech.edu. ibm.com/roadmaps/quantum was not re-opened today.

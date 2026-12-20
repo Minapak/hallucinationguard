@@ -1,0 +1,309 @@
+{
+  "id": "collapse",
+  "certainty": "established",
+  "certaintyNote": "Graded 2026-07-10 (human sign-off): established for the operational state-update (projection) rule per Nielsen & Chuang (2010) §2.2.3/§2.2.5 and Preskill Ph219. The ontological status of collapse (interpretations of quantum mechanics) remains an open question; this entry confines itself to the operational rule. Pending human grading. Extracted 2026-12-21 from the production KB, text unchanged; verifiedBy is the owner's earlier record and is not updated by this pass. Source cross-check 2026-12-21 (automated, sources opened that day; details in docs/KB-SOURCE-LOG.md): projection-and-renormalization rule and no faster-than-light signalling supported (Crossref record of Nielsen & Chuang; Preskill Ph219 ch. 2 axiom 3; Watrous arXiv:2507.11536 lessons 1 and 2; Stanford SEP qt-issues and qm-decoherence). Partly: 'all interpretations agree on the predicted statistics' holds for interpretations of the unmodified theory; Stanford SEP qm-collapse classes dynamical-collapse theories (GRW, CSL) as rival theories with different predictions.",
+  "sourceRef": "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), doi:10.1017/CBO9780511976667",
+  "category": "foundations",
+  "difficultyLevel": 1,
+  "prerequisites": [
+    "superposition",
+    "measurement"
+  ],
+  "translations": {
+    "en": {
+      "title": "Collapse",
+      "shortDefinition": "Collapse is the abrupt update of a quantum state upon measurement: the superposition is replaced by the single basis state corresponding to the observed outcome.",
+      "detailedExplanation": "Before measurement, a qubit can be in a superposition |ψ⟩ = α|0⟩ + β|1⟩. The moment it is measured in the computational basis, the state 'collapses': if the outcome is 0, the post-measurement state is |0⟩; if 1, it is |1⟩. Formally, the state is projected onto the observed outcome and renormalized: |ψ'⟩ = Pᵢ|ψ⟩ / √⟨ψ|Pᵢ|ψ⟩. Collapse is irreversible in practice — the original amplitudes α and β cannot be recovered from a single outcome. Importantly, collapse as taught here is an operational update rule: it tells you what state to use for all subsequent predictions. Whether something physically 'happens' during collapse is a question of interpretation (Copenhagen, many-worlds, and others disagree), but all interpretations agree on the predicted statistics. In quantum computing, collapse is why you cannot simply read out a superposition — algorithms must use interference to concentrate amplitude on the right answer before the final measurement collapses the state.",
+      "analogies": [
+        "Collapse is like sending light polarized at 45° through a horizontal/vertical polarizing beam splitter: each photon exits through exactly one port, and afterwards it is polarized along that port — the original 45° direction is gone and cannot be recovered from the photon.",
+        "It is like a photo finish in a race: while the runners are mid-race many outcomes are open, but the camera click (measurement) records exactly one final ordering, and the race cannot be re-run from that photo."
+      ],
+      "commonMisconceptions": [
+        "Collapse is NOT a physical force or a wave that travels through space — it is an update of the quantum state description, not a mechanical shock, and it does NOT transmit information faster than light. Measuring one qubit of an entangled pair instantly updates the description of the other, but no usable signal is sent; extracting any information still requires classical communication.",
+        "Collapse is not the same as decoherence: decoherence is the gradual, environment-induced loss of coherence that makes a system look classical, while collapse is the state update associated with obtaining a definite measurement outcome.",
+        "Collapse does not mean the qubit 'secretly was' in that state all along — interference experiments rule out the picture of a pre-existing hidden value in a single fixed basis.",
+        "Collapse is NOT like slapping a hand on a spinning coin to reveal the side it already had. The coin picture assumes a hidden, pre-existing value; measuring a qubit in a different basis gives results that no such hidden value can explain."
+      ],
+      "keyTakeaways": [
+        "Measurement replaces a superposition with the single basis state matching the observed outcome (projection + renormalization).",
+        "Collapse is irreversible: the pre-measurement amplitudes cannot be recovered from one outcome.",
+        "Collapse does not transmit information faster than light, even for entangled states.",
+        "Algorithms must finish their interference work before the final measurement, because collapse ends the quantum computation."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "A qubit in state (|0⟩ + |1⟩)/√2 is measured and yields outcome 1. What is the state of the qubit immediately after the measurement?",
+          "questionType": "multipleChoice",
+          "options": [
+            "(|0⟩ + |1⟩)/√2, unchanged",
+            "|1⟩",
+            "|0⟩",
+            "A random new superposition"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "The measurement collapses the superposition onto the basis state matching the observed outcome. Since the outcome was 1, the post-measurement state is |1⟩, and the original superposition is gone.",
+          "difficultyLevel": 1
+        }
+      ]
+    },
+    "ko": {
+      "title": "붕괴",
+      "shortDefinition": "붕괴는 측정 시 양자 상태가 급격히 갱신되는 것을 말합니다: 중첩이 사라지고 관측된 결과에 해당하는 하나의 기저 상태로 대체됩니다.",
+      "detailedExplanation": "측정 전 큐비트는 중첩 상태 |ψ⟩ = α|0⟩ + β|1⟩에 있을 수 있습니다. 계산 기저로 측정하는 순간 상태는 '붕괴'합니다: 결과가 0이면 측정 후 상태는 |0⟩이고, 1이면 |1⟩입니다. 형식적으로는 관측된 결과로 사영한 뒤 정규화합니다: |ψ'⟩ = Pᵢ|ψ⟩ / √⟨ψ|Pᵢ|ψ⟩. 붕괴는 실질적으로 비가역적입니다 — 하나의 측정 결과로부터 원래의 진폭 α와 β를 복구할 수 없습니다. 중요한 점은, 여기서 가르치는 붕괴는 조작적(operational) 갱신 규칙이라는 것입니다: 이후의 모든 예측에 어떤 상태를 사용해야 하는지 알려줍니다. 붕괴 중에 물리적으로 무언가가 '일어나는가'는 해석의 문제이며(코펜하겐 해석, 다세계 해석 등은 서로 다른 입장을 취합니다), 모든 해석은 예측되는 통계에 대해서는 일치합니다. 양자 컴퓨팅에서 붕괴는 중첩을 그냥 읽어낼 수 없는 이유입니다 — 알고리즘은 최종 측정이 상태를 붕괴시키기 전에 간섭을 이용해 정답에 진폭을 집중시켜야 합니다.",
+      "analogies": [
+        "붕괴는 45°로 편광된 빛을 수평/수직 편광 빔 분할기에 통과시키는 것과 같습니다: 광자 하나하나는 정확히 한 출구로만 나오고, 그 뒤에는 그 출구 방향으로 편광되어 있습니다 — 원래의 45° 방향은 사라지고 그 광자에서 되찾을 수 없습니다.",
+        "달리기 경주의 포토 피니시와 같습니다: 선수들이 달리는 동안에는 여러 결과가 열려 있지만, 카메라 셔터(측정)는 정확히 하나의 최종 순위만 기록하며, 그 사진으로부터 경주를 다시 되돌릴 수는 없습니다."
+      ],
+      "commonMisconceptions": [
+        "붕괴는 공간을 가로질러 전파되는 물리적 힘이나 파동이 아닙니다 — 양자 상태 기술(記述)의 갱신이지 역학적 충격이 아니며, 빛보다 빠르게 정보를 전달하지 않습니다. 얽힌 쌍의 한 큐비트를 측정하면 다른 큐비트에 대한 기술이 즉시 갱신되지만, 사용 가능한 신호가 전송되는 것은 아닙니다. 어떤 정보든 추출하려면 여전히 고전적 통신이 필요합니다.",
+        "붕괴는 결어긋남과 같지 않습니다: 결어긋남은 환경에 의해 결맞음이 점진적으로 소실되어 시스템이 고전적으로 보이게 되는 과정이고, 붕괴는 확정적 측정 결과를 얻는 것과 연관된 상태 갱신입니다.",
+        "붕괴는 큐비트가 처음부터 '몰래 그 상태였다'는 뜻이 아닙니다 — 간섭 실험은 고정된 하나의 기저에서 미리 존재하는 숨은 값이라는 그림을 배제합니다.",
+        "붕괴는 돌아가는 동전을 손으로 덮어 이미 정해져 있던 면을 확인하는 것과 다릅니다. 동전 그림은 미리 존재하는 숨은 값을 가정하지만, 큐비트를 다른 기저로 측정한 결과는 그런 숨은 값으로 설명할 수 없습니다."
+      ],
+      "keyTakeaways": [
+        "측정은 중첩을 관측된 결과에 해당하는 하나의 기저 상태로 대체합니다(사영 + 정규화).",
+        "붕괴는 비가역적입니다: 하나의 결과로부터 측정 전 진폭을 복구할 수 없습니다.",
+        "붕괴는 얽힌 상태에서도 빛보다 빠르게 정보를 전달하지 않습니다.",
+        "알고리즘은 최종 측정 전에 간섭 작업을 끝내야 합니다. 붕괴가 양자 계산을 종료시키기 때문입니다."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "상태 (|0⟩ + |1⟩)/√2에 있는 큐비트를 측정하여 결과 1을 얻었습니다. 측정 직후 큐비트의 상태는 무엇입니까?",
+          "questionType": "multipleChoice",
+          "options": [
+            "(|0⟩ + |1⟩)/√2, 변화 없음",
+            "|1⟩",
+            "|0⟩",
+            "무작위의 새로운 중첩"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "측정은 중첩을 관측된 결과에 해당하는 기저 상태로 붕괴시킵니다. 결과가 1이었으므로 측정 후 상태는 |1⟩이며, 원래의 중첩은 사라졌습니다.",
+          "difficultyLevel": 1
+        }
+      ]
+    },
+    "ja": {
+      "title": "収縮（波束の収縮）",
+      "shortDefinition": "収縮（コラプス）とは、測定時に量子状態が急激に更新されることです：重ね合わせが消え、観測された結果に対応する一つの基底状態に置き換わります。",
+      "detailedExplanation": "測定前、量子ビットは重ね合わせ状態|ψ⟩ = α|0⟩ + β|1⟩にあり得ます。計算基底で測定した瞬間、状態は「収縮」します：結果が0なら測定後の状態は|0⟩、1なら|1⟩です。形式的には、観測された結果に射影して規格化します：|ψ'⟩ = Pᵢ|ψ⟩ / √⟨ψ|Pᵢ|ψ⟩。収縮は実質的に不可逆です — 一つの測定結果から元の振幅αとβを復元することはできません。重要なのは、ここで教える収縮は操作的な更新規則だということです：その後のすべての予測にどの状態を使うべきかを教えてくれます。収縮の際に物理的に何かが「起こる」のかどうかは解釈の問題であり（コペンハーゲン解釈、多世界解釈などは立場が異なります）、すべての解釈は予測される統計については一致しています。量子コンピューティングにおいて、収縮は重ね合わせをそのまま読み出せない理由です — アルゴリズムは、最終測定が状態を収縮させる前に、干渉を使って正答に振幅を集中させなければなりません。",
+      "analogies": [
+        "収縮は、45°に偏光した光を水平/垂直の偏光ビームスプリッターに通すようなものです：光子は1個ずつちょうど1つの出口から出て、その後はその出口の向きに偏光しています — 元の45°の向きは失われ、その光子から取り戻すことはできません。",
+        "かけっこの写真判定のようなものです：選手が走っている間は多くの結果があり得ますが、カメラのシャッター（測定）はただ一つの最終順位だけを記録し、その写真からレースをやり直すことはできません。"
+      ],
+      "commonMisconceptions": [
+        "収縮は空間を伝わる物理的な力や波ではありません — 量子状態の記述の更新であって力学的な衝撃ではなく、光より速く情報を伝えることもありません。もつれたペアの一方の量子ビットを測定すると他方の記述は即座に更新されますが、利用可能な信号が送られるわけではありません。情報を取り出すには依然として古典的な通信が必要です。",
+        "収縮はデコヒーレンスと同じではありません：デコヒーレンスは環境によってコヒーレンスが徐々に失われ、システムが古典的に見えるようになる過程であり、収縮は確定的な測定結果を得ることに伴う状態の更新です。",
+        "収縮は量子ビットが最初から「こっそりその状態だった」という意味ではありません — 干渉実験は、固定された一つの基底にあらかじめ隠れた値が存在するという描像を排除します。",
+        "収縮は、回っているコインを手で押さえて、すでに決まっていた面を確かめることとは違います。コインの描像は前もって存在する隠れた値を仮定しますが、量子ビットを別の基底で測定した結果は、そのような隠れた値では説明できません。"
+      ],
+      "keyTakeaways": [
+        "測定は重ね合わせを、観測された結果に対応する一つの基底状態に置き換えます（射影＋規格化）。",
+        "収縮は不可逆です：一つの結果から測定前の振幅を復元することはできません。",
+        "収縮は、もつれた状態であっても光より速く情報を伝えません。",
+        "アルゴリズムは最終測定の前に干渉の仕事を終えなければなりません。収縮が量子計算を終わらせるからです。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "状態(|0⟩ + |1⟩)/√2にある量子ビットを測定し、結果1を得ました。測定直後の量子ビットの状態は何ですか？",
+          "questionType": "multipleChoice",
+          "options": [
+            "(|0⟩ + |1⟩)/√2のまま変化なし",
+            "|1⟩",
+            "|0⟩",
+            "ランダムな新しい重ね合わせ"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "測定は重ね合わせを、観測された結果に対応する基底状態に収縮させます。結果が1だったので、測定後の状態は|1⟩であり、元の重ね合わせは消えています。",
+          "difficultyLevel": 1
+        }
+      ]
+    },
+    "zh-Hans": {
+      "title": "坍缩",
+      "shortDefinition": "坍缩是量子态在测量时的突然更新：叠加态被替换为与观测结果相对应的单一基态。",
+      "detailedExplanation": "测量之前，量子比特可以处于叠加态|ψ⟩ = α|0⟩ + β|1⟩。在计算基上被测量的那一刻，状态就'坍缩'了：如果结果是0，测量后的状态是|0⟩；如果是1，则是|1⟩。形式上，状态被投影到观测结果上并重新归一化：|ψ'⟩ = Pᵢ|ψ⟩ / √⟨ψ|Pᵢ|ψ⟩。坍缩在实践中是不可逆的——无法从单次结果中恢复原始振幅α和β。重要的是，这里讲授的坍缩是一条操作性的更新规则：它告诉你后续所有预测应使用哪个状态。坍缩过程中是否有什么在物理上'发生'，是诠释问题（哥本哈根诠释、多世界诠释等立场不同），但所有诠释在预测的统计结果上是一致的。在量子计算中，坍缩正是不能直接读出叠加态的原因——算法必须在最终测量使状态坍缩之前，利用干涉把振幅集中到正确答案上。",
+      "analogies": [
+        "坍缩就像把45°偏振的光送入水平/垂直偏振分束器：每个光子恰好从一个出口出来，之后就沿该出口方向偏振——原来的45°方向消失了，无法从这个光子上恢复。",
+        "它就像赛跑的终点摄影判定：选手们还在跑时，许多结果都有可能，但相机快门（测量）只记录下唯一的最终名次，而且无法从那张照片让比赛重来。"
+      ],
+      "commonMisconceptions": [
+        "坍缩不是一种物理的力，也不是在空间中传播的波——它是对量子态描述的更新，不是机械冲击，而且它不会以超光速传递信息。测量纠缠对中的一个量子比特会立即更新对另一个的描述，但没有可用的信号被发送；要提取任何信息仍然需要经典通信。",
+        "坍缩不等于退相干：退相干是环境导致相干性逐渐丧失、使系统看起来经典化的过程，而坍缩是与获得确定测量结果相关联的状态更新。",
+        "坍缩并不意味着量子比特'其实一直偷偷处于'那个状态——干涉实验排除了在单一固定基上预先存在隐藏值的图像。",
+        "坍缩不同于用手按住旋转的硬币，去看它原本就已确定的那一面。硬币图景假设存在预先确定的隐藏值；而在不同基底下测量量子比特得到的结果，无法用这样的隐藏值来解释。"
+      ],
+      "keyTakeaways": [
+        "测量把叠加态替换为与观测结果匹配的单一基态（投影+归一化）。",
+        "坍缩是不可逆的：无法从一次结果中恢复测量前的振幅。",
+        "即使对于纠缠态，坍缩也不会以超光速传递信息。",
+        "算法必须在最终测量之前完成干涉工作，因为坍缩会终结量子计算。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "处于状态(|0⟩ + |1⟩)/√2的量子比特被测量，得到结果1。测量后量子比特处于什么状态？",
+          "questionType": "multipleChoice",
+          "options": [
+            "(|0⟩ + |1⟩)/√2，保持不变",
+            "|1⟩",
+            "|0⟩",
+            "一个随机的新叠加态"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "测量使叠加态坍缩到与观测结果匹配的基态。既然结果是1，测量后的状态就是|1⟩，原来的叠加态已经消失。",
+          "difficultyLevel": 1
+        }
+      ]
+    },
+    "de": {
+      "title": "Kollaps",
+      "shortDefinition": "Der Kollaps ist die abrupte Aktualisierung eines Quantenzustands bei der Messung: Die Superposition wird durch den einzelnen Basiszustand ersetzt, der dem beobachteten Ergebnis entspricht.",
+      "detailedExplanation": "Vor der Messung kann sich ein Qubit in einer Superposition |ψ⟩ = α|0⟩ + β|1⟩ befinden. In dem Moment, in dem es in der Rechenbasis gemessen wird, 'kollabiert' der Zustand: Ist das Ergebnis 0, ist der Zustand nach der Messung |0⟩; ist es 1, dann |1⟩. Formal wird der Zustand auf das beobachtete Ergebnis projiziert und renormiert: |ψ'⟩ = Pᵢ|ψ⟩ / √⟨ψ|Pᵢ|ψ⟩. Der Kollaps ist praktisch irreversibel — die ursprünglichen Amplituden α und β lassen sich aus einem einzelnen Ergebnis nicht rekonstruieren. Wichtig: Der hier gelehrte Kollaps ist eine operationale Aktualisierungsregel — sie sagt, welchen Zustand man für alle nachfolgenden Vorhersagen verwenden muss. Ob beim Kollaps physisch etwas 'geschieht', ist eine Frage der Interpretation (Kopenhagener Deutung, Viele-Welten und andere sind sich uneinig), aber alle Interpretationen stimmen in den vorhergesagten Statistiken überein. Im Quantencomputing ist der Kollaps der Grund, warum man eine Superposition nicht einfach auslesen kann — Algorithmen müssen mittels Interferenz die Amplitude auf die richtige Antwort konzentrieren, bevor die finale Messung den Zustand kollabiert.",
+      "analogies": [
+        "Der Kollaps ist wie das Senden von unter 45° polarisiertem Licht durch einen horizontal/vertikal polarisierenden Strahlteiler: Jedes Photon verlässt genau einen Ausgang und ist danach entlang dieses Ausgangs polarisiert — die ursprüngliche 45°-Richtung ist verloren und lässt sich aus dem Photon nicht zurückgewinnen.",
+        "Es ist wie ein Zielfoto beim Wettrennen: Während die Läufer unterwegs sind, sind viele Ausgänge offen, aber der Kameraklick (Messung) hält genau eine endgültige Reihenfolge fest, und aus diesem Foto lässt sich das Rennen nicht wiederholen."
+      ],
+      "commonMisconceptions": [
+        "Der Kollaps ist KEINE physikalische Kraft und keine Welle, die durch den Raum läuft — er ist eine Aktualisierung der Zustandsbeschreibung, kein mechanischer Stoß, und er überträgt KEINE Information schneller als das Licht. Die Messung eines Qubits eines verschränkten Paares aktualisiert sofort die Beschreibung des anderen, aber es wird kein nutzbares Signal gesendet; um Information zu gewinnen, ist weiterhin klassische Kommunikation nötig.",
+        "Kollaps ist nicht dasselbe wie Dekohärenz: Dekohärenz ist der allmähliche, umgebungsbedingte Verlust der Kohärenz, der ein System klassisch aussehen lässt, während der Kollaps die Zustandsaktualisierung beim Erhalt eines definitiven Messergebnisses ist.",
+        "Der Kollaps bedeutet nicht, dass das Qubit 'insgeheim schon immer' in diesem Zustand war — Interferenzexperimente schließen das Bild eines vorab existierenden verborgenen Wertes in einer einzelnen festen Basis aus.",
+        "Der Kollaps ist NICHT wie das Zuschlagen auf eine rotierende Münze, um die Seite zu sehen, die sie schon hatte. Das Münzbild setzt einen verborgenen, vorher feststehenden Wert voraus; Messungen eines Qubits in einer anderen Basis liefern Ergebnisse, die kein solcher verborgener Wert erklären kann."
+      ],
+      "keyTakeaways": [
+        "Die Messung ersetzt eine Superposition durch den einzelnen Basiszustand, der zum beobachteten Ergebnis passt (Projektion + Renormierung).",
+        "Der Kollaps ist irreversibel: Die Amplituden vor der Messung lassen sich aus einem Ergebnis nicht rekonstruieren.",
+        "Der Kollaps überträgt keine Information schneller als das Licht, auch nicht bei verschränkten Zuständen.",
+        "Algorithmen müssen ihre Interferenzarbeit vor der finalen Messung abschließen, denn der Kollaps beendet die Quantenberechnung."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Ein Qubit im Zustand (|0⟩ + |1⟩)/√2 wird gemessen und liefert das Ergebnis 1. In welchem Zustand befindet sich das Qubit unmittelbar nach der Messung?",
+          "questionType": "multipleChoice",
+          "options": [
+            "(|0⟩ + |1⟩)/√2, unverändert",
+            "|1⟩",
+            "|0⟩",
+            "Eine zufällige neue Superposition"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Die Messung kollabiert die Superposition auf den Basiszustand, der zum beobachteten Ergebnis passt. Da das Ergebnis 1 war, ist der Zustand nach der Messung |1⟩, und die ursprüngliche Superposition ist verloren.",
+          "difficultyLevel": 1
+        }
+      ]
+    },
+    "fr": {
+      "title": "Effondrement",
+      "shortDefinition": "L'effondrement est la mise à jour abrupte d'un état quantique lors de la mesure : la superposition est remplacée par l'unique état de base correspondant au résultat observé.",
+      "detailedExplanation": "Avant la mesure, un qubit peut être dans une superposition |ψ⟩ = α|0⟩ + β|1⟩. À l'instant où il est mesuré dans la base computationnelle, l'état « s'effondre » : si le résultat est 0, l'état après mesure est |0⟩ ; si c'est 1, c'est |1⟩. Formellement, l'état est projeté sur le résultat observé puis renormalisé : |ψ'⟩ = Pᵢ|ψ⟩ / √⟨ψ|Pᵢ|ψ⟩. L'effondrement est irréversible en pratique — les amplitudes originales α et β ne peuvent pas être reconstruites à partir d'un seul résultat. Point important : l'effondrement tel qu'enseigné ici est une règle de mise à jour opérationnelle — elle indique quel état utiliser pour toutes les prédictions ultérieures. Savoir si quelque chose « se produit » physiquement pendant l'effondrement est une question d'interprétation (Copenhague, mondes multiples et d'autres divergent), mais toutes les interprétations s'accordent sur les statistiques prédites. En informatique quantique, l'effondrement est la raison pour laquelle on ne peut pas simplement lire une superposition — les algorithmes doivent utiliser l'interférence pour concentrer l'amplitude sur la bonne réponse avant que la mesure finale n'effondre l'état.",
+      "analogies": [
+        "L'effondrement, c'est comme envoyer une lumière polarisée à 45° dans un séparateur de faisceau polarisant horizontal/vertical : chaque photon sort par une seule sortie et est ensuite polarisé selon celle-ci — la direction initiale à 45° est perdue et ne peut pas être retrouvée à partir du photon.",
+        "C'est comme la photo-finish d'une course : tant que les coureurs sont en pleine course, de nombreux résultats restent ouverts, mais le déclic de l'appareil (la mesure) enregistre exactement un classement final, et la course ne peut pas être rejouée à partir de cette photo."
+      ],
+      "commonMisconceptions": [
+        "L'effondrement n'est PAS une force physique ni une onde qui voyage dans l'espace — c'est une mise à jour de la description de l'état quantique, pas un choc mécanique, et il ne transmet PAS d'information plus vite que la lumière. Mesurer un qubit d'une paire intriquée met instantanément à jour la description de l'autre, mais aucun signal utilisable n'est envoyé ; extraire une information quelconque nécessite toujours une communication classique.",
+        "L'effondrement n'est pas la même chose que la décohérence : la décohérence est la perte graduelle de cohérence induite par l'environnement, qui donne au système une apparence classique, tandis que l'effondrement est la mise à jour de l'état associée à l'obtention d'un résultat de mesure défini.",
+        "L'effondrement ne signifie pas que le qubit « était secrètement » dans cet état depuis le début — les expériences d'interférence excluent l'image d'une valeur cachée préexistante dans une base fixe unique.",
+        "L'effondrement n'est PAS comme plaquer la main sur une pièce qui tourne pour révéler la face qu'elle avait déjà. L'image de la pièce suppose une valeur cachée préexistante ; mesurer un qubit dans une autre base donne des résultats qu'aucune valeur cachée de ce type ne peut expliquer."
+      ],
+      "keyTakeaways": [
+        "La mesure remplace une superposition par l'unique état de base correspondant au résultat observé (projection + renormalisation).",
+        "L'effondrement est irréversible : les amplitudes d'avant la mesure ne peuvent pas être reconstruites à partir d'un seul résultat.",
+        "L'effondrement ne transmet pas d'information plus vite que la lumière, même pour des états intriqués.",
+        "Les algorithmes doivent terminer leur travail d'interférence avant la mesure finale, car l'effondrement met fin au calcul quantique."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Un qubit dans l'état (|0⟩ + |1⟩)/√2 est mesuré et donne le résultat 1. Quel est l'état du qubit immédiatement après la mesure ?",
+          "questionType": "multipleChoice",
+          "options": [
+            "(|0⟩ + |1⟩)/√2, inchangé",
+            "|1⟩",
+            "|0⟩",
+            "Une nouvelle superposition aléatoire"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "La mesure effondre la superposition sur l'état de base correspondant au résultat observé. Le résultat étant 1, l'état après mesure est |1⟩, et la superposition originale a disparu.",
+          "difficultyLevel": 1
+        }
+      ]
+    },
+    "es": {
+      "title": "Colapso",
+      "shortDefinition": "El colapso es la actualización abrupta de un estado cuántico al medirlo: la superposición es reemplazada por el único estado base correspondiente al resultado observado.",
+      "detailedExplanation": "Antes de la medición, un qubit puede estar en una superposición |ψ⟩ = α|0⟩ + β|1⟩. En el momento en que se mide en la base computacional, el estado 'colapsa': si el resultado es 0, el estado tras la medición es |0⟩; si es 1, es |1⟩. Formalmente, el estado se proyecta sobre el resultado observado y se renormaliza: |ψ'⟩ = Pᵢ|ψ⟩ / √⟨ψ|Pᵢ|ψ⟩. El colapso es irreversible en la práctica — las amplitudes originales α y β no pueden recuperarse a partir de un solo resultado. Es importante señalar que el colapso tal como se enseña aquí es una regla operacional de actualización: indica qué estado usar para todas las predicciones posteriores. Si algo 'sucede' físicamente durante el colapso es una cuestión de interpretación (Copenhague, muchos mundos y otras discrepan), pero todas las interpretaciones coinciden en las estadísticas predichas. En computación cuántica, el colapso es la razón por la que no se puede simplemente leer una superposición — los algoritmos deben usar la interferencia para concentrar la amplitud en la respuesta correcta antes de que la medición final colapse el estado.",
+      "analogies": [
+        "El colapso es como enviar luz polarizada a 45° a un divisor de haz polarizante horizontal/vertical: cada fotón sale por una sola salida y después queda polarizado según ella; la dirección original de 45° se pierde y no puede recuperarse a partir del fotón.",
+        "Es como el photo finish de una carrera: mientras los corredores están en plena carrera muchos resultados siguen abiertos, pero el clic de la cámara (la medición) registra exactamente un orden final, y la carrera no puede repetirse a partir de esa foto."
+      ],
+      "commonMisconceptions": [
+        "El colapso NO es una fuerza física ni una onda que viaja por el espacio — es una actualización de la descripción del estado cuántico, no un choque mecánico, y NO transmite información más rápido que la luz. Medir un qubit de un par entrelazado actualiza instantáneamente la descripción del otro, pero no se envía ninguna señal utilizable; extraer cualquier información sigue requiriendo comunicación clásica.",
+        "El colapso no es lo mismo que la decoherencia: la decoherencia es la pérdida gradual de coherencia inducida por el entorno, que hace que un sistema parezca clásico, mientras que el colapso es la actualización del estado asociada a obtener un resultado de medición definido.",
+        "El colapso no significa que el qubit 'estaba en secreto' en ese estado desde el principio — los experimentos de interferencia descartan la imagen de un valor oculto preexistente en una única base fija.",
+        "El colapso NO es como tapar con la mano una moneda que gira para ver la cara que ya tenía. La imagen de la moneda supone un valor oculto preexistente; medir un qubit en otra base da resultados que ningún valor oculto de ese tipo puede explicar."
+      ],
+      "keyTakeaways": [
+        "La medición reemplaza una superposición por el único estado base que coincide con el resultado observado (proyección + renormalización).",
+        "El colapso es irreversible: las amplitudes previas a la medición no pueden recuperarse de un solo resultado.",
+        "El colapso no transmite información más rápido que la luz, ni siquiera para estados entrelazados.",
+        "Los algoritmos deben terminar su trabajo de interferencia antes de la medición final, porque el colapso pone fin al cómputo cuántico."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Un qubit en el estado (|0⟩ + |1⟩)/√2 se mide y da el resultado 1. ¿Cuál es el estado del qubit inmediatamente después de la medición?",
+          "questionType": "multipleChoice",
+          "options": [
+            "(|0⟩ + |1⟩)/√2, sin cambios",
+            "|1⟩",
+            "|0⟩",
+            "Una nueva superposición aleatoria"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "La medición colapsa la superposición al estado base que coincide con el resultado observado. Como el resultado fue 1, el estado tras la medición es |1⟩, y la superposición original ha desaparecido.",
+          "difficultyLevel": 1
+        }
+      ]
+    }
+  },
+  "relatedFormulas": [
+    {
+      "latex": "|\\psi'\\rangle = \\frac{P_i|\\psi\\rangle}{\\sqrt{\\langle\\psi|P_i|\\psi\\rangle}}",
+      "plainTextDescription": {
+        "en": "Post-measurement state: projection onto the observed outcome, then renormalization",
+        "ko": "측정 후 상태: 관측된 결과로 사영한 뒤 정규화"
+      },
+      "variables": [
+        {
+          "symbol": "Pᵢ",
+          "meaning": {
+            "en": "Projection operator onto the subspace of outcome i",
+            "ko": "결과 i의 부분공간으로의 사영 연산자"
+          }
+        },
+        {
+          "symbol": "⟨ψ|Pᵢ|ψ⟩",
+          "meaning": {
+            "en": "Probability of outcome i (the normalization factor)",
+            "ko": "결과 i의 확률(정규화 인자)"
+          }
+        }
+      ]
+    }
+  ],
+  "visualizationType": null,
+  "verifiedBy": {
+    "verifierName": "Eunmin Park",
+    "verifierCredentials": "IEEE Member, Quantum Computing Educator",
+    "verificationDate": "2026-07-10",
+    "reviewedSources": [
+      "Nielsen & Chuang (2010)",
+      "Preskill Ph219 lecture notes",
+      "IBM Qiskit Textbook"
+    ],
+    "confidenceLevel": "emerging"
+  },
+  "lastReviewed": "2026-09-29",
+  "citationReferences": [
+    "Nielsen, M. A., & Chuang, I. L. (2010). Quantum Computation and Quantum Information. Cambridge University Press. doi:10.1017/CBO9780511976667",
+    "Preskill, J. Lecture Notes for Ph219: Quantum Computation. Caltech.",
+    "IBM Qiskit Textbook."
+  ]
+}
