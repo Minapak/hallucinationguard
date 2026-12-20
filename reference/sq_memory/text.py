@@ -3,13 +3,15 @@
 Multilingual by construction: Latin-script words are lower-cased and lightly
 stemmed; runs of CJK / Hangul characters become overlapping bigrams, which is
 the usual trick for languages without spaces.
+
+Trimmed copy (2026-12-21, see __init__): only what ``Wiki`` and the stores use
+remains in this file; the text above describes the full module.
 """
 
 from __future__ import annotations
 
 import re
 import unicodedata
-from datetime import datetime, timedelta, timezone
 from typing import Iterable, Optional
 
 _WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9\-_.+#]*|[぀-ヿ㐀-鿿가-힯]+|[^\W\d_]+", re.UNICODE)
@@ -101,62 +103,6 @@ def extract_entities(text: str, vocabulary: Optional[Iterable[str]] = None, max_
     return found[:max_entities]
 
 
-_ISO = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})\b")
-_YM = re.compile(r"\b(\d{4})-(\d{2})\b")
-_LAST_N = re.compile(r"\b(?:last|past)\s+(\d+)\s+(day|week|month)s?\b", re.I)
-
-
-def _day(d: datetime) -> datetime:
-    return d.replace(hour=0, minute=0, second=0, microsecond=0)
-
-
-def parse_time_range(query: str, now: Optional[datetime] = None) -> Optional[tuple[datetime, datetime]]:
-    """Find a time window mentioned in a query (en/ko/ja/zh basics)."""
-    now = now or datetime.now(timezone.utc)
-    q = query or ""
-    ql = q.lower()
-    m = _ISO.search(q)
-    if m:
-        d = datetime(int(m[1]), int(m[2]), int(m[3]), tzinfo=timezone.utc)
-        return d, d + timedelta(days=1)
-    m = _LAST_N.search(q)
-    if m:
-        n = int(m[1]); unit = m[2].lower()
-        days = n * {"day": 1, "week": 7, "month": 30}[unit]
-        return now - timedelta(days=days), now
-    table = [
-        (("yesterday", "어제", "昨日", "昨天"), 1, 1),
-        (("today", "오늘", "今日", "今天"), 0, 0),
-        (("last week", "지난주", "지난 주", "先週", "上周"), 14, 7),
-        (("this week", "이번 주", "이번주", "今週", "本周"), 7, 0),
-        (("last month", "지난달", "지난 달", "先月", "上个月"), 60, 30),
-        (("this month", "이번 달", "이번달", "今月", "本月"), 30, 0),
-    ]
-    for words, back_start, back_end in table:
-        if any(w in ql for w in words):
-            start = _day(now) - timedelta(days=back_start)
-            end = now if back_end == 0 else _day(now) - timedelta(days=back_end) + timedelta(days=1)
-            return start, end
-    m = _YM.search(q)
-    if m:
-        y, mo = int(m[1]), int(m[2])
-        if 1 <= mo <= 12:
-            start = datetime(y, mo, 1, tzinfo=timezone.utc)
-            end = datetime(y + (mo == 12), mo % 12 + 1, 1, tzinfo=timezone.utc)
-            return start, end
-    return None
-
-
-def find_date(text: str) -> Optional[datetime]:
-    m = _ISO.search(text or "")
-    if not m:
-        return None
-    try:
-        return datetime(int(m[1]), int(m[2]), int(m[3]), tzinfo=timezone.utc)
-    except ValueError:
-        return None
-
-
 _SENT = re.compile(r"(?<=[.!?。！？])\s+|\n+")
 
 
@@ -165,7 +111,3 @@ def split_sentences(text: str, min_len: int = 8) -> list[str]:
     return [p for p in parts if len(p) >= min_len] or ([text.strip()] if text and text.strip() else [])
 
 
-def approx_tokens(text: str) -> int:
-    """Rough token count: 4 chars/token for Latin, 1 char/token for CJK."""
-    cjk = len(_CJK.findall(text or ""))
-    return cjk + max(0, len(text or "") - cjk) // 4 + 1

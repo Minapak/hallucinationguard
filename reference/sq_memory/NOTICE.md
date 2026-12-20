@@ -1,5 +1,8 @@
 # swiftquantum_common.memory — attribution
 
+This copy is trimmed (2026-12-21): the memory bank and its recall, extraction and profile code are
+not in this directory. The credits below describe the full module and are kept whole.
+
 Independent Python implementation. Ideas and data shapes come from:
 
 - **Hindsight** — Copyright (c) 2025 Vectorize AI, Inc., MIT License.

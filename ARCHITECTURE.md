@@ -26,8 +26,8 @@ hallucinationguard/
 ├── reference/provenance_v1.py         # Provenance Ink: sentence-level ink states + receipt beside the
 │                                      #   unchanged tier (stdlib only; NLI judge injected; v0.7.0)
 ├── reference/kb_wiki.py              # KB concept wiki + verification gate (stdlib only; docs/KB-WIKI.md)
-├── reference/sq_memory/               # shared SwiftQuantum memory module, vendored verbatim (Wiki,
-│                                      #   InMemoryStore; soft SQLAlchemy import), own NOTICE.md
+├── reference/sq_memory/               # shared SwiftQuantum memory module, trimmed copy: Wiki, the stores
+│                                      #   (InMemoryStore; SQLStore with a soft SQLAlchemy import), own NOTICE.md
 ├── harness/                           # M2 dependency-bearing layer (torch+transformers, OPTIONAL):
 │   ├── semantic_entropy_v1.py         #   discrete semantic entropy over bidirectional-entailment clusters
 │   │                                  #   (Farquhar et al. 2024 Methods; judge injected; stdlib file)
@@ -101,7 +101,7 @@ propose(text) ─────► gate_candidate   score_v0 tier ≥ aiValidatedA
                                       [optional] harness/nli_v1 contradiction, en/es/fr only
 ```
 
-The wiki engine is the vendored shared module (`reference/sq_memory/`, rules mode, in-memory
+The wiki engine is the vendored shared module (`reference/sq_memory/`, trimmed to the wiki and its stores, rules mode, in-memory
 store). Neither the module nor kb_wiki imports a third-party package unless the optional NLI
 layer is present. Details and thresholds: [docs/KB-WIKI.md](docs/KB-WIKI.md).
 

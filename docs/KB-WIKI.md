@@ -18,8 +18,10 @@ Every command builds a fresh in-memory wiki and ends with the page count and the
 ## Structure
 
 - Wiki engine: the shared `Wiki` class in `reference/sq_memory/` (bank id `hg:wiki:kb`,
-  `InMemoryStore`). It is a verbatim copy of the SwiftQuantum memory module, installed with
-  the owner's sync tool and never hand-edited here. It implements Karpathy's LLM-Wiki pattern
+  `InMemoryStore`). It is a trimmed copy of the SwiftQuantum memory module: since 2026-12-21
+  only the wiki, the stores and their helpers are kept (859 of 1,447 lines); the memory bank,
+  which this repository never ran, was removed. Running the owner's sync tool restores the full
+  module. It implements Karpathy's LLM-Wiki pattern
   (sources → interlinked pages; ingest / query / lint; index and log) independently. Attribution:
   `reference/sq_memory/NOTICE.md` and the repo `NOTICE`.
 - One **source per concept** (`source_id` = concept id, page `source-<id>`).

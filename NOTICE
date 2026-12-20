@@ -6,9 +6,14 @@ This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 -------------------------------------------------------------------------------
 reference/sq_memory/
 
-This directory is a verbatim copy of the shared SwiftQuantum memory module
-(swiftquantum_common.memory 1.0.0), installed with the owner's sync tool and
-not edited here. It is original code by the same owner, Eunmin Park
+This directory is a trimmed copy of the shared SwiftQuantum memory module
+(swiftquantum_common.memory 1.0.0). Until 2026-12-21 it was a verbatim copy
+installed with the owner's sync tool. On that date the parts this repository
+never runs were removed here (the MemoryBank and what only it used: recall
+scoring, fact extraction, model clients, time-range parsing, profile types;
+588 of 1,447 lines). The Wiki, the stores and their helpers are unchanged.
+Running the sync tool again restores the full module. It is original code by
+the same owner, Eunmin Park
 (SwiftQuantum), contributed to this repository under the Apache License 2.0;
 its terms are compatible with the MIT-licensed projects it credits.
 

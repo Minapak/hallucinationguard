@@ -16,6 +16,9 @@ All notable changes to this repository. Format follows [Keep a Changelog](https:
 - The three fixture CLIs printed a traceback for a fixture that is valid JSON but the wrong shape (10 shapes found: a list at top level, `items` as text, `ai_explanations: null`, a number as a claim, …) and for a file that is not UTF-8. They now print one `error:` line and exit 1. `provenance_v1`'s CLI had no error handling at all and now shares the handler.
 - `KBWiki.build()` called twice doubled the `accepted` count (20 → 40) and would have doubled the review queue. A rebuild now replaces the concept results; proposals are kept.
 
+### Removed (2026-12-21, owner's decision)
+- `reference/sq_memory/`: 588 of 1,447 lines that no test, CLI or documented feature runs. `bank.py` (the `MemoryBank`, 321 lines) and 31 top-level definitions only it used in `llm.py`, `scoring.py`, `text.py` and `types.py`. `wiki.py` and `store.py` (including `SQLStore`) are untouched. Found by a reference search over the whole repository, repeated until nothing unreferenced was left; then all 7 test files on CPython 3.9 and 3.15 and the byte comparison of every CLI output. The directory is no longer a verbatim copy: `NOTICE` says so, and the owner's sync tool restores the full module. Python in the repository: 5,371 → 4,783 lines (10.9 % less). Half was not removed: the rest is tested or documented behaviour.
+
 ### Known, not changed
 - Ten expected invariants are false (Unicode NFC/NFD, the `々` iteration mark, blank KB text, attribution flag disagreement between two modules, and others). They are pinned as counterexamples in `tests/test_properties.py` and listed in `docs/INVARIANTS.md`. Fixing them changes what the V0 baseline returns, which is the owner's decision.
 

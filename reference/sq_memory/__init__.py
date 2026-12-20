@@ -1,19 +1,19 @@
-"""Shared memory layer for SwiftQuantum services.
+"""Shared memory layer for SwiftQuantum services — the wiki part only.
 
-``MemoryBank`` (retain / recall / reflect / profile / forget) and ``Wiki``
-(ingest / query / lint). Pure Python on top of SQLAlchemy Core; an LLM and
-an embedder are optional. Attribution: NOTICE.md.
+This copy is trimmed for HallucinationGuard (2026-12-21): it keeps ``Wiki``
+(ingest / query / lint) and the stores it runs on. ``MemoryBank`` and
+everything only it used (recall scoring, fact extraction, model clients,
+time-range parsing, profile types) were removed here; they live on in the
+original module. Pure Python; SQLAlchemy is optional. Attribution: NOTICE.md.
 """
 
-from .bank import BankConfig, MemoryBank
 from .store import InMemoryStore, MemoryStore, SQLStore, WikiPage, create_tables
-from .types import MemoryUnit, Profile, RecallHit, RecallResult, Reflection, RetainResult
+from .types import MemoryUnit
 from .wiki import IngestReport, LintIssue, Wiki, WikiHit, slugify
 
 __version__ = "1.0.0"
 
 __all__ = [
-    "BankConfig", "MemoryBank", "InMemoryStore", "MemoryStore", "SQLStore", "WikiPage", "create_tables",
-    "MemoryUnit", "Profile", "RecallHit", "RecallResult", "Reflection", "RetainResult",
+    "InMemoryStore", "MemoryStore", "SQLStore", "WikiPage", "create_tables", "MemoryUnit",
     "IngestReport", "LintIssue", "Wiki", "WikiHit", "slugify",
 ]

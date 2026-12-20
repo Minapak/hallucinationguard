@@ -9,6 +9,9 @@ The record shape follows two published designs, re-implemented here:
   static vs dynamic profile facts and time-based forgetting.
 
 See NOTICE.md for attribution.
+
+Trimmed copy (2026-12-21, see __init__): only what ``Wiki`` and the stores use
+remains in this file; the text above describes the full module.
 """
 
 from __future__ import annotations
@@ -16,12 +19,7 @@ from __future__ import annotations
 import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from typing import Any, Literal, Optional
-
-MemoryKind = Literal["world", "experience", "observation", "opinion"]
-Relation = Literal["updates", "extends", "derives"]
-
-KINDS: tuple[str, ...] = ("world", "experience", "observation", "opinion")
+from typing import Any, Optional
 
 
 def utcnow() -> datetime:
@@ -65,56 +63,3 @@ def _aware(d: datetime) -> datetime:
     return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
 
 
-@dataclass
-class RecallHit:
-    unit: MemoryUnit
-    score: float
-    arms: dict[str, int] = field(default_factory=dict)   # arm name -> 1-based rank
-
-
-@dataclass
-class RecallResult:
-    query: str
-    hits: list[RecallHit]
-    arms_used: list[str]
-
-    def texts(self) -> list[str]:
-        return [h.unit.text for h in self.hits]
-
-    def as_context(self, numbered: bool = True) -> str:
-        """Prompt-ready block. Numbers let an answer cite ``[n]``."""
-        lines = []
-        for i, h in enumerate(self.hits, 1):
-            when = h.unit.occurred_at.date().isoformat() if h.unit.occurred_at else ""
-            tag = f"{h.unit.kind}{', ' + when if when else ''}"
-            lines.append(f"[{i}] ({tag}) {h.unit.text}" if numbered else f"- {h.unit.text}")
-        return "\n".join(lines)
-
-
-@dataclass
-class RetainResult:
-    created: list[MemoryUnit]
-    reinforced: list[MemoryUnit]     # duplicates that raised proof_count
-    superseded: list[MemoryUnit]     # old versions replaced by an update
-
-
-@dataclass
-class Reflection:
-    query: str
-    answer: str
-    citations: list[MemoryUnit]
-    generated_by: str                # "llm:<model>" or "rules"
-    stored: Optional[MemoryUnit] = None
-
-
-@dataclass
-class Profile:
-    static: list[MemoryUnit]
-    dynamic: list[MemoryUnit]
-    buckets: dict[str, list[MemoryUnit]]
-
-    def to_dict(self) -> dict[str, Any]:
-        def t(us: list[MemoryUnit]) -> list[str]:
-            return [u.text for u in us]
-        return {"static": t(self.static), "dynamic": t(self.dynamic),
-                "buckets": {k: t(v) for k, v in self.buckets.items()}}
