@@ -323,7 +323,11 @@ class KBWiki:
     # ── operations ───────────────────────────────────────────────────────────
 
     def build(self) -> "KBWiki":
-        """Gate and ingest every KB concept (sorted by id)."""
+        """Gate and ingest every KB concept (sorted by id). Safe to call again:
+        the concept results of an earlier build are replaced, not appended
+        (proposals stay), so counts() does not grow on a rebuild."""
+        self.accepted = [r for r in self.accepted if r.kind != "concept"]
+        self.unverified = [r for r in self.unverified if r.kind != "concept"]
         for cid in sorted(self.entries):
             entry = self.entries[cid]
             result = self._record(self.gate_concept(entry))

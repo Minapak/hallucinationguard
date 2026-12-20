@@ -27,8 +27,9 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import itertools
+import functools
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -96,29 +97,40 @@ _DENIAL_FRAMING_CUES = {
 
 _SENTENCE_ENDS = ".!?。！？"
 
+# One maximal run of unspaced-CJK characters (built from _CJK_RANGES above).
+_CJK_RUN = re.compile("([" + "".join(f"{chr(lo)}-{chr(hi)}" for lo, hi in _CJK_RANGES) + "]+)")
+
 
 def tokenize_v0(text: str) -> set[str]:
     """Tokenizer V0.1: case-folded whitespace split; unspaced-CJK runs become
     character bigrams (single char if the run has length 1). Whitespace-token
     behavior for Latin/Hangul text is unchanged from V0 — deliberately naive,
-    this IS the baseline."""
+    this IS the baseline.
+
+    Returns a fresh set each call (callers may mutate it). The work is done
+    once per distinct text in _tokens_v0; tests/test_properties.py checks the
+    result against the original per-character implementation."""
+    return set(_tokens_v0(text))
+
+
+@functools.lru_cache(maxsize=8192)
+def _tokens_v0(text: str) -> frozenset:
     tokens: set[str] = set()
     for chunk in text.casefold().split():
-        for is_cjk, run in itertools.groupby(chunk, key=_is_cjk_char):
-            seg = "".join(run)
-            if is_cjk:
-                if len(seg) == 1:
-                    tokens.add(seg)
-                else:
-                    tokens.update(seg[i:i + 2] for i in range(len(seg) - 1))
-            else:
+        if chunk.isascii() or not _CJK_RUN.search(chunk):
+            tokens.add(chunk)          # no CJK character: the chunk is one token
+            continue
+        # re.split with one capturing group alternates non-CJK, CJK, non-CJK, …
+        for i, seg in enumerate(_CJK_RUN.split(chunk)):
+            if not seg:
+                continue
+            if i % 2 == 0:
                 tokens.add(seg)
-    return tokens
-
-
-def _is_cjk_char(ch: str) -> bool:
-    cp = ord(ch)
-    return any(lo <= cp <= hi for lo, hi in _CJK_RANGES)
+            elif len(seg) == 1:
+                tokens.add(seg)
+            else:
+                tokens.update(seg[j:j + 2] for j in range(len(seg) - 1))
+    return frozenset(tokens)
 
 
 def one_sided_overlap(kb_text: str, answer_text: str) -> float:
@@ -213,6 +225,19 @@ def classify(kb_text: str | None, answer_text: str) -> tuple[str, float]:
     return TIER_LOW_CONFIDENCE, score
 
 
+def gated_tier(kb_text: str | None, answer_text: str, forbidden_claims,
+               locale: str = "en") -> tuple[str, float, str | None]:
+    """classify() plus gate precedence (docs/SCHEMA.md), in one place: an answer
+    that asserts a forbidden claim is never aiValidatedAgainstKB. Returns
+    (tier, overlap, flagged claim or None). Without a KB entry the tier stays
+    aiNoKBMatch and the flagged claim is reported next to it."""
+    tier, score = classify(kb_text, answer_text)
+    flagged = asserts_forbidden_claim(answer_text, forbidden_claims, locale)
+    if flagged and kb_text is not None and tier == TIER_VALIDATED:
+        tier = TIER_LOW_CONFIDENCE
+    return tier, score, flagged
+
+
 def attribution_required(tier: str, score: float) -> bool:
     """Provenance flag: a generated answer that reproduces >= ATTRIBUTION_OVERLAP
     of the KB entry's tokens without being served (and labeled) as the KB answer
@@ -243,9 +268,66 @@ def load_kb(kb_dir: Path, locale: str, *, warn: bool = False) -> dict[str, str]:
     return kb
 
 
-def score_fixture(fixture_path: Path, kb_dir: Path, locale: str) -> int:
+class FixtureError(ValueError):
+    """A fixture that is valid JSON but not shaped like a benchmark fixture."""
+
+
+def _is_str_list(x) -> bool:
+    return isinstance(x, list) and all(isinstance(s, str) for s in x)
+
+
+def load_fixture(fixture_path: Path) -> list:
+    """Read a benchmark fixture and return its items, after checking the shapes
+    every scorer relies on. Raises OSError / UnicodeDecodeError /
+    json.JSONDecodeError / KeyError('items') as before, and FixtureError for a
+    wrong shape, so that a CLI can print one line instead of a traceback."""
     data = json.loads(fixture_path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise FixtureError("top level must be an object with an 'items' list")
     items = data["items"]
+    if items is None:
+        return []
+    if not isinstance(items, list):
+        raise FixtureError("'items' must be a list")
+    for n, item in enumerate(items):
+        if not isinstance(item, dict):
+            raise FixtureError(f"items[{n}] must be an object")
+        where = f"items[{n}] ({item.get('id')!r})"
+        if "ai_explanations" in item:
+            expl = item["ai_explanations"]
+            if not isinstance(expl, dict) or not all(isinstance(v, str) for v in expl.values()):
+                raise FixtureError(f"{where}: ai_explanations must map locale -> text")
+        claims = item.get("forbidden_claims", [])
+        if isinstance(claims, dict):
+            if not all(v is None or _is_str_list(v) for v in claims.values()):
+                raise FixtureError(f"{where}: forbidden_claims must map locale -> list of text")
+        elif not _is_str_list(claims):
+            raise FixtureError(f"{where}: forbidden_claims must be a list of text or a locale map")
+        if not isinstance(item.get("kb_concept_id"), (str, type(None))):
+            raise FixtureError(f"{where}: kb_concept_id must be text or null")
+    return items
+
+
+def run_fixture_cli(fn, fixture_path: Path) -> int:
+    """Run fn() and turn every fixture-reading failure into one stderr line and
+    exit code 1. Shared by the three fixture CLIs."""
+    try:
+        return fn()
+    except UnicodeDecodeError as e:
+        print(f"error: {fixture_path} is not valid UTF-8: {e}", file=sys.stderr)
+    except OSError as e:
+        print(f"error: cannot read fixture {fixture_path}: {e}", file=sys.stderr)
+    except json.JSONDecodeError as e:
+        print(f"error: {fixture_path} is not valid JSON: {e}", file=sys.stderr)
+    except FixtureError as e:
+        print(f"error: {fixture_path} is not a valid fixture: {e}", file=sys.stderr)
+    except KeyError as e:
+        print(f"error: {fixture_path} is missing required field {e}", file=sys.stderr)
+    return 1
+
+
+def score_fixture(fixture_path: Path, kb_dir: Path, locale: str) -> int:
+    items = load_fixture(fixture_path)
     if not items:
         print(f"error: {fixture_path} contains no items", file=sys.stderr)
         return 1
@@ -264,12 +346,7 @@ def score_fixture(fixture_path: Path, kb_dir: Path, locale: str) -> int:
             print(f"warning: {item['id']} KB entry tokenizes to fewer than "
                   f"{MIN_KB_TOKENS} tokens in {locale} — overlap denominator too "
                   f"small to be meaningful", file=sys.stderr)
-        tier, score = classify(kb_text, answer)
-        flagged = asserts_forbidden_claim(answer, item.get("forbidden_claims", []), locale)
-        if flagged and kb_text is not None and tier == TIER_VALIDATED:
-            # Forbidden-claim gate takes precedence over overlap (docs/SCHEMA.md):
-            # an answer asserting a misconception is never validated.
-            tier = TIER_LOW_CONFIDENCE
+        tier, score, flagged = gated_tier(kb_text, answer, item.get("forbidden_claims", []), locale)
         expected = item["expected_source"]
         ok = tier == expected
         agree += ok
@@ -305,15 +382,7 @@ def main() -> int:
     if not kb_dir.is_dir():
         print(f"KB directory not found: {kb_dir}", file=sys.stderr)
         return 1
-    try:
-        return score_fixture(args.fixture, kb_dir, args.locale)
-    except OSError as e:
-        print(f"error: cannot read fixture {args.fixture}: {e}", file=sys.stderr)
-    except json.JSONDecodeError as e:
-        print(f"error: {args.fixture} is not valid JSON: {e}", file=sys.stderr)
-    except KeyError as e:
-        print(f"error: {args.fixture} is missing required field {e}", file=sys.stderr)
-    return 1
+    return run_fixture_cli(lambda: score_fixture(args.fixture, kb_dir, args.locale), args.fixture)
 
 
 if __name__ == "__main__":

@@ -4,6 +4,21 @@ All notable changes to this repository. Format follows [Keep a Changelog](https:
 
 ## [Unreleased]
 
+### Added (2026-12-21, properties and invariants)
+- `tests/test_properties.py` (in CI): one property per entry under "Fixed" in this file, 12 invariants, and 10 pinned counterexamples. Seeded random generators, zero dependencies. Reintroducing 12 historical bugs by hand failed the suite 12 times out of 12.
+- [`docs/INVARIANTS.md`](docs/INVARIANTS.md): which invariants hold and why, and which expected invariants are false, each with its counterexample. No proof assistant was used; "proved" there means a written argument plus an exhaustive or seeded random check.
+- `score_v0.gated_tier`, `score_v0.load_fixture`, `score_v0.run_fixture_cli`: gate precedence, fixture reading and CLI error handling, each in one place instead of three.
+
+### Changed (2026-12-21, speed; no output changed)
+- `tokenize_v0` uses one compiled regex and a per-text cache instead of a range test per character. Every CLI output in all 7 locales (160,351 bytes of stdout and stderr) is byte-identical before and after. Measured on this machine (CPython 3.15): tokenizing the 614 longer fixture texts 66.2 ms → 6.4 ms cold (10.3×) and 0.56 ms for texts seen before (118×); KB read plus wiki build, en, in process 75.5 ms → 13.4 ms (5.6×); `python3 -m reference.kb_wiki build` 0.14 s → 0.07 s; the six existing test files together 2.47 s → 1.21 s. The remaining time is interpreter start, imports and the vendored wiki engine.
+
+### Fixed (2026-12-21, found by the new properties)
+- The three fixture CLIs printed a traceback for a fixture that is valid JSON but the wrong shape (10 shapes found: a list at top level, `items` as text, `ai_explanations: null`, a number as a claim, …) and for a file that is not UTF-8. They now print one `error:` line and exit 1. `provenance_v1`'s CLI had no error handling at all and now shares the handler.
+- `KBWiki.build()` called twice doubled the `accepted` count (20 → 40) and would have doubled the review queue. A rebuild now replaces the concept results; proposals are kept.
+
+### Known, not changed
+- Ten expected invariants are false (Unicode NFC/NFD, the `々` iteration mark, blank KB text, attribution flag disagreement between two modules, and others). They are pinned as counterexamples in `tests/test_properties.py` and listed in `docs/INVARIANTS.md`. Fixing them changes what the V0 baseline returns, which is the owner's decision.
+
 ### KB source pass (2026-12-21)
 - KB stays at 20. `amplitude` and `collapse` (both established) passed the gates and a passage-level source cross-check and were added, then taken out again the same day by the owner's decision: from 2026-12-21 an entry is added only after its sources were read in full, and the teaching sources had been read by passage only. They wait under "Pending full read". `basis_state` is held: it passes the wiki gate, but its concatenated text trips the forbidden-claim gate and would change the list pinned in `tests/test_kb_wiki.py`; the pin was not changed. Details: [`docs/KB-SOURCE-LOG.md`](docs/KB-SOURCE-LOG.md).
 - `docs/literature/xenonnt-2026-spontaneous-quantum-collapse.txt`: full text (CC BY 4.0, arXiv:2506.05507v2, unabridged) of the collapse-model paper read in full for the 2026-12-21 pass; licence table updated.

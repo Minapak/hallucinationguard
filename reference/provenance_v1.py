@@ -63,8 +63,8 @@ from typing import Any, Callable, Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from score_v0 import (  # noqa: E402
-    LOCALES, THRESHOLD, TIER_LOW_CONFIDENCE, TIER_VALIDATED, _sentences,
-    asserts_forbidden_claim, classify, load_kb, one_sided_overlap, tokenize_v0,
+    LOCALES, THRESHOLD, _sentences, asserts_forbidden_claim, gated_tier,
+    load_fixture, load_kb, one_sided_overlap, run_fixture_cli, tokenize_v0,
 )
 
 PROVENANCE_VERSION = "provenance-v1"
@@ -199,10 +199,7 @@ def sentence_state(sentence: str, kb_sentences: list[str], locale: str,
 def provenance(kb_text: Optional[str], answer_text: str, locale: str = "en",
                forbidden_claims=None, nli: Optional[ScoresBatch] = None) -> dict[str, Any]:
     """The receipt. `tier` is score_v0's unchanged whole-answer verdict."""
-    tier, overlap = classify(kb_text, answer_text)
-    flagged_answer = asserts_forbidden_claim(answer_text, forbidden_claims or [], locale)
-    if flagged_answer and kb_text is not None and tier == TIER_VALIDATED:
-        tier = TIER_LOW_CONFIDENCE
+    tier, overlap, flagged_answer = gated_tier(kb_text, answer_text, forbidden_claims or [], locale)
     kb_sentences = [s for s in _sentences(kb_text or "") if len(s) >= MIN_SENTENCE_CHARS]
     sentences = []
     for s in _sentences(answer_text):
@@ -252,10 +249,10 @@ def print_receipt(r: dict[str, Any]) -> None:
 
 
 def score_fixture(fixture_path: Path, kb_dir: Path, locale: str) -> int:
-    data = json.loads(fixture_path.read_text(encoding="utf-8"))
+    items = load_fixture(fixture_path)
     kb = load_kb(kb_dir, locale)
     totals = {st: 0 for st in STATES}
-    for item in data["items"]:
+    for item in items:
         answer = item["ai_explanations"].get(locale) or item["ai_explanations"]["en"]
         kb_text = kb.get(item.get("kb_concept_id") or "")
         r = provenance(kb_text, answer, locale, item.get("forbidden_claims", []))
@@ -287,7 +284,7 @@ def main() -> int:
     if not kb_dir.is_dir():
         print(f"KB directory not found: {kb_dir}", file=sys.stderr)
         return 1
-    return score_fixture(a.fixture, kb_dir, a.locale)
+    return run_fixture_cli(lambda: score_fixture(a.fixture, kb_dir, a.locale), a.fixture)
 
 
 if __name__ == "__main__":

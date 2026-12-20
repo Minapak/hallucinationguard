@@ -47,8 +47,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from score_v0 import (  # noqa: E402
-    LOCALES, asserts_forbidden_claim, attribution_required, classify,
-    _sentences, TIER_LOW_CONFIDENCE, TIER_VALIDATED,
+    LOCALES, attribution_required, classify, gated_tier, load_fixture,
+    run_fixture_cli, _sentences,
 )
 
 FLAG_ATTRIBUTION = "attributionRequired"
@@ -159,8 +159,7 @@ def computed_flags(item: dict, answer: str, entry: dict | None, locale: str) -> 
 
 
 def report(fixture_path: Path, kb_dir: Path, locale: str, check_flags: bool) -> int:
-    data = json.loads(fixture_path.read_text(encoding="utf-8"))
-    items = data["items"]
+    items = load_fixture(fixture_path)
     if not items:
         print(f"error: {fixture_path} contains no items", file=sys.stderr)
         return 1
@@ -176,10 +175,7 @@ def report(fixture_path: Path, kb_dir: Path, locale: str, check_flags: bool) -> 
         answer = item["ai_explanations"].get(locale) or item["ai_explanations"]["en"]
         entry = entries.get(item.get("kb_concept_id") or "")
         kb_text = kb_text_for(entry, locale)
-        tier, score = classify(kb_text, answer)
-        flagged = asserts_forbidden_claim(answer, item.get("forbidden_claims", []), locale)
-        if flagged and kb_text is not None and tier == TIER_VALIDATED:
-            tier = TIER_LOW_CONFIDENCE
+        tier, score, _ = gated_tier(kb_text, answer, item.get("forbidden_claims", []), locale)
         flags = computed_flags(item, answer, entry, locale)
 
         unknown, known = unverified_citations(answer, entry)
@@ -228,15 +224,8 @@ def main() -> int:
     if not kb_dir.is_dir():
         print(f"KB directory not found: {kb_dir}", file=sys.stderr)
         return 1
-    try:
-        return report(args.fixture, kb_dir, args.locale, args.check_flags)
-    except OSError as e:
-        print(f"error: cannot read fixture {args.fixture}: {e}", file=sys.stderr)
-    except json.JSONDecodeError as e:
-        print(f"error: {args.fixture} is not valid JSON: {e}", file=sys.stderr)
-    except KeyError as e:
-        print(f"error: {args.fixture} is missing required field {e}", file=sys.stderr)
-    return 1
+    return run_fixture_cli(lambda: report(args.fixture, kb_dir, args.locale, args.check_flags),
+                           args.fixture)
 
 
 if __name__ == "__main__":

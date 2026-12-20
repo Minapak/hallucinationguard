@@ -43,8 +43,9 @@ hallucinationguard/
 │   ├── test_kb_wiki.py                # KB wiki build/links/gate/lint/query/CLI + zero-dep import
 │   ├── test_provenance.py             # ink states, precedence, receipt, injected-judge `disagree`, CLI,
 │   │   (+ provenance_matrix_pins.json)#   pinned per-locale state matrix over the 20-item sample
-│   └── test_semantic_entropy.py       # clustering + discrete entropy with a fake judge
-├── docs/                              # SCHEMA.md · TEST_GUIDE.md · AUDIT-2026-07-19.md · KB-WIKI.md
+│   ├── test_semantic_entropy.py       # clustering + discrete entropy with a fake judge
+│   └── test_properties.py             # property tests (one per fixed bug), invariants, pinned counterexamples
+├── docs/                              # SCHEMA.md · TEST_GUIDE.md · INVARIANTS.md · AUDIT-2026-07-19.md · KB-WIKI.md
 │                                      #   · KB-SOURCE-LOG.md (dated source cross-check passes)
 │                                      #   · LOGIC-XRAY-RESULTS-2026-12-10.md (+ .json; results only)
 │   └── literature/                    #   vendored CC BY 4.0 full texts + licence table of every source

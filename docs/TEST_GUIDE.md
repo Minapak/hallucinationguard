@@ -21,6 +21,9 @@ python3 tests/test_kb_wiki.py
 #     pinned per-locale state matrix (tests/provenance_matrix_pins.json; delete to re-pin deliberately)
 python3 tests/test_provenance.py
 
+# 3e. Property tests, invariants and pinned counterexamples (seeded, about 2 s; docs/INVARIANTS.md)
+python3 tests/test_properties.py
+
 # 3d. Discrete semantic entropy with a fake judge
 python3 tests/test_semantic_entropy.py
 
@@ -56,6 +59,7 @@ failure and exit 1 (CPython exit-status convention; argparse usage errors exit 2
 | `test_scorer.py` attribution | flag threshold edges, verbatim-service exemption, KB-plus-padding case; HG120 sample pinned attribution-clean in all 7 locales (max overlap 0.53 < 0.85) |
 | `test_dimensions.py` | citation extraction/verification (real Grover DOI verifies; fabricated `PhysRevX` DOI and `FIPS 209` flag; no-KB items are unverifiable-not-flagged), depth profile (inverted vs balanced), and per-locale pins: computed flags == `expected_flags` and tiers match `EXPECTED_TIERS` for all 6 HGX items × 7 locales |
 | `test_kb_wiki.py` | KB wiki: one source per bundled concept (count read from the directory, floor 12), at least 12 DOI pages, shared-DOI (Nielsen & Chuang → qubit + superposition) and shared-term links, idempotent rebuild, ko build. Gate: verbatim/faithful text accepted; FTL assertion, fabricated DOI, below-0.30 overlap, unknown concept and empty text queued, never ingested; the correct denial passes; the concept grade rules. Pins the per-field-vs-concatenation finding (3 concatenation false blocks). NLI via an injected checker (en gates, de shadow). Lint (only the documented `[[144,12,12]]` finding), query, CLI (`-m` and script), zero-dependency import |
+| `test_properties.py` | Four kinds, kept apart. Equivalence: the cached regex tokenizer equals the original per-character tokenizer on 20,000 random texts, every fixture text and every range boundary. Bug → property: one property per entry under "Fixed" in the changelog (B1–B9), including 800 fuzzed fixture shapes through the three fixture CLIs. Invariants I1–I12 (argument in [INVARIANTS.md](INVARIANTS.md), checked exhaustively or by seeded random search). Pinned counterexamples X1–X10: expected invariants that are false; a check fails when one stops reproducing |
 | `test_nli.py` (optional, M2) | headline-pair separation (identity entails > 0.85, negation contradicts > 0.90), the HG002 pattern-free catch, the layered-union property (V0 gate ∪ NLI = 7/7 en), and the **V2 gate pins**: `GATE_LOCALES == {en, es, fr}` (changing the scope requires a measurement pass), zero false blocks + ≥3 catches per active locale, hard-off outside the scope — drift-tolerant; exact numbers live in docs/NLI-GAP-2026-07-27.md with version pins |
 
 ## Updating the pins
