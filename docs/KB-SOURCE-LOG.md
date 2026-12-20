@@ -85,16 +85,22 @@ translation-parity floors (for example `shor_algorithm`, `bell_states`, `qft`, `
 
 ### Newer literature found, citation only
 
-Nothing below is in an entry. Status is as seen on 2026-12-21. All three rows are search summaries;
-the papers and pages were not opened.
+Nothing below is in an entry. Status is as seen on 2026-12-21. The two papers were read in full in
+their arXiv versions (abstract to conclusion and appendix; reference lists and the XENONnT
+supplemental material were not read). The journal versions were not opened.
 
-| Item | Status | What the search summary states |
+| Item | Status | What the paper states |
 |---|---|---|
-| XENONnT Collaboration, Phys. Rev. Lett. 136, 120201 (2026) | peer reviewed | limits on the Markovian CSL collapse model about two orders of magnitude stronger than before; the originally proposed parameter range excluded; Diósi–Penrose limits improved about five times. Relevant to the "partly" sentence in `collapse` |
-| Bragg atom interferometer bound on CSL, arXiv:2605.26860 (2026) | preprint | upper limit λ = 1.27e-5 per second at r_C = 1e-5 m |
-| IBM Kookaburra (dated sentence in `qldpc_codes`) | no announcement found | search results dated up to September 2026 report no delivery announcement; the entry's roadmap sentence is not contradicted, and not confirmed |
+| XENONnT Collaboration, "Challenging Spontaneous Quantum Collapse with XENONnT", Phys. Rev. Lett. 136, 120201 (2026), doi:10.1103/2jm3-4976; read as arXiv:2506.05507v2 (8 pages) | peer reviewed | Search for spontaneous X-ray emission at 1–140 keV in the first science run (exposure 1.16 t·y). No significant excess (0.3 σ). Markovian CSL: λ/r_C² < 3.0e-3 s⁻¹m⁻² at 90 % C.L., about 135 times stronger than the previous best limit; the values proposed by Ghirardi, Rimini and Weber (r_C = 1e-7 m, λ = 1e-16 s⁻¹) deviate from the best fit by 9.1 σ. Diósi–Penrose: R₀ > 4.9e-10 m at 90 % C.L., about 5 times stronger. Coloured or dissipative extensions remain open. The paper describes collapse models as non-linear, stochastic modifications of the Schrödinger equation, which matches the "partly" verdict in `collapse` |
+| Zhu et al., "High-contrast Bragg atom interferometer for testing continuous spontaneous localization", Phys. Rev. A 113, 063317 (2026), doi:10.1103/1yz4-4gtb (journal record on Crossref); read as arXiv:2605.26860v1 (7 pages) | peer reviewed | Fringe contrast 99 % up to T = 60 ms and 49.7 % at T = 250 ms. After subtracting the simulated non-CSL contrast loss: λ_CSL ≤ 1.27e-5 s⁻¹ for r_C between 1e-6 m and 3e-4 m, about 4 times stronger than earlier atom-interferometer limits. The authors state it is an upper bound, not a proof of CSL |
+| IBM Kookaburra (dated sentence in `qldpc_codes`) | search summary only | search results dated up to September 2026 report no delivery announcement; the entry's roadmap sentence is not contradicted, and not confirmed |
 
-No magic-state experiment newer than Nature 645, 620–625 (2025) was found for `magic_states`.
+No magic-state experiment newer than Nature 645, 620–625 (2025) was found for `magic_states` (search summary only).
+
+How the teaching sources were read today: Preskill Ph219 ch. 2 (about 50 pages), Watrous
+arXiv:2507.11536 (498 pages) and the four Stanford SEP entries were downloaded whole, and the
+passages on each statement were located by search and read. They were not read from the first page
+to the last. MIT OCW 8.04 lecture 6 was read in its section 2 only.
 
 ### Not opened
 
