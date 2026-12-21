@@ -119,3 +119,49 @@ opened. MIT OCW 8.05 chapter pages returned 404 or had no PDF link; only 8.04 le
 Nielsen & Chuang was checked as a Crossref record only (Crossref gives the online date 2012-06-05).
 The old Preskill address (theory.caltech.edu/~preskill) returned 404; the notes were read at
 preskill.caltech.edu. ibm.com/roadmaps/quantum was not re-opened today.
+
+## 2026-12-22
+
+KB entries: 20 → 22. The two entries listed under "Pending full read" on 2026-12-21 were added after
+their sources were read from the first page to the last. Every one of the 22 passes the wiki gate in
+all 7 locales (unverified queue 0). The pinned scorer matrices and the pinned concatenation list did
+not change.
+
+### Added (2)
+
+| Entry | Grade | Cross-check result | Sources opened and read in full |
+|---|---|---|---|
+| `amplitude` | established | Supported: complex amplitudes, P(i) = \|cᵢ\|², normalization, global phase without physical effect, relative phase and interference (Preskill pp. 4, 8, 14). New today: estimating a state needs many identical copies measured along several axes (Preskill pp. 13, 22), so the state-tomography sentence is supported. Steering amplitude toward right answers is supported for Grover's algorithm (Watrous lesson 8), not as a statement about every algorithm. MIT 8.04 states the rule for a wavefunction, not for a discrete basis. The phrase "computing with amplitudes" was not found. | Preskill Ph219 ch. 2 (53 pages); Watrous arXiv:2507.11536 lessons 1, 2, 8 (82 of 498 pages); IBM Quantum Learning *Quantum information*; MIT OCW 8.04 lecture 6 (9 PDF pages) |
+| `collapse` | established | Supported: projection and renormalization (Preskill eq. 2.8; Watrous p. 50), amplitudes not recoverable from one outcome ("irrevocably disturbs the state", Preskill p. 8), no faster-than-light signalling (Preskill §2.5.3; Watrous p. 50), no pre-existing value in one fixed basis (Preskill pp. 14, 16), collapse is not decoherence (SEP *Decoherence* §2.1). Partly (1): "all interpretations agree on the predicted statistics". SEP says collapse theories depart from the quantum probabilities in some conceivable experiments and calls them theories distinct from quantum mechanics, so the sentence holds only if they are not counted as interpretations. Partly (2): "an update of the quantum state description". SEP gives this as one of two readings; the other is a physical change of the system. The entry's main text does leave that question open. | Preskill Ph219 ch. 2; Watrous lessons 1, 2, 8; Stanford SEP *Philosophical Issues in Quantum Theory*, *Collapse Theories*, *The Role of Decoherence in Quantum Mechanics* (the last with its notes page; the notes pages of the first two were not read) |
+
+Nielsen & Chuang, the `sourceRef` of both entries, could not be read in full (no open text). It was
+confirmed as a Crossref record only, and no verdict rests on it.
+
+### Held / needs owner
+
+| Entry | Why |
+|---|---|
+| `magic_states` (already in the KB, timebound, asOfDate 2026-07-10) | A dated statement is out of date. The entry says that both cultivation results are preprints and "neither is peer-reviewed yet". The experiment (Rosenfeld et al., arXiv:2512.13908) has a Crossref record in Science 394, 1007–1012, published 2026-11-26, doi:10.1126/science.aee7961. The 2026-12-20 pass checked arXiv only, which still shows v1 without a journal reference, and missed it. The factor of 40 is unchanged. The proposal (arXiv:2409.17595) is still v1 without a journal reference on arXiv. The entry was not edited. The product KB carries the same text. |
+
+Still held, production files unchanged since: `post_quantum_migration`, `logical_qubit`, `basis_state`.
+Not picked today, because the day's reading went into the two pending entries: the other production
+entries that meet the schema gates (for example `quantum_stack_layers`, `spectroscopy`, `transmon`,
+`rabi_oscillation`, `t1_t2_coherence`).
+
+### Newer literature found, citation only
+
+Nothing below is in an entry. Status is as seen on 2026-12-22.
+
+| Item | Status | What it states | How it was read |
+|---|---|---|---|
+| Rosenfeld et al., "Magic state cultivation on a superconducting quantum processor", Science 394, 1007–1012 (2026) | peer reviewed (Crossref record; science.org returned 403) | Error lower by about a factor of 40 against injection only; error bound 1(1)e-4, 8 % of attempts kept; grafted into a distance-5 code, where the error per cycle was 5.3 % against 0.8 % in simulation | arXiv:2512.13908v1 in full (28 pages with supplement), stored in [literature/rosenfeld-2025-magic-state-cultivation.txt](literature/rosenfeld-2025-magic-state-cultivation.txt) |
+| Matsumoto, "Milligram-Scale Pendulum Competes with LIGO as a Probe of Collapse Noise at Audio Frequencies", arXiv:2611.37853v1 (2026-11-27) | preprint | 7.71 mg mirror, 10 s record: CSL strength below 1.66e-7 s⁻¹ (95 %) at r_C = 10 µm for a spectrum flat across 659–718 Hz. For white noise the XENONnT limit is far lower (3.7e-13 s⁻¹) | in full (8 pages) |
+| "Sampling hard circuits with verifiably high fidelity", arXiv:2607.25941v3 (2026) | preprint | 64-qubit, depth-73 circuit with 314 T gates on 76 physical qubits, fidelity lower bound 0.349 (95 %). IBM's release of 2026-07-30 speaks of 70 logical qubits | abstract only, and the IBM press release |
+| FIPS 206 (FN-DSA) | not published | NIST's FIPS 206 team announced a new plan on 2026-09-28: one signing procedure in fixed-point arithmetic. CSRC (page updated 2026-12-14) says standardization of Falcon and HQC is under way | pqc-forum message; passage of the CSRC project page |
+| IBM Kookaburra (dated sentence in `qldpc_codes`) | roadmap page opened | still listed under 2026, Starling under 2029; no delivery announcement found. The entry is not contradicted | passages of ibm.com/roadmaps/quantum; search summary |
+
+### Not opened
+
+Nielsen & Chuang (no open text). The Science article (HTTP 403). Harvard: not tried today. The rest
+of Watrous arXiv:2507.11536 (416 of 498 pages) was not read. csrc.nist.gov has no page at the address
+tried for a FIPS 206 draft (404).

@@ -1,0 +1,301 @@
+{
+  "id": "amplitude",
+  "certainty": "established",
+  "certaintyNote": "Graded 2026-07-10 (human sign-off): established — probability amplitudes and the Born rule per Nielsen & Chuang (2010) §1.2/§2.2 and Preskill Ph219. Pending human grading. Extracted 2026-12-22 from the production KB, text unchanged; verifiedBy is the owner's earlier record and is not updated by this pass. Source cross-check 2026-12-22 (automated, sources opened that day; details in docs/KB-SOURCE-LOG.md): Preskill Ph219 ch. 2 (all 53 pages), Watrous arXiv:2507.11536 lessons 1, 2 and 8, the IBM Quantum Learning lesson page and MIT OCW 8.04 lecture 6 were read in full: complex amplitudes, the Born rule, normalization, no physical effect of a global phase, interference through relative phase, and estimating a state from many identically prepared copies are supported. Steering amplitude toward right answers is supported for Grover's algorithm (Watrous lesson 8), not as a statement about every algorithm. Nielsen & Chuang could not be read in full (no open text; Crossref record only), so no verdict rests on it.",
+  "sourceRef": "Nielsen & Chuang, Quantum Computation and Quantum Information (2010), doi:10.1017/CBO9780511976667",
+  "category": "foundations",
+  "difficultyLevel": 2,
+  "prerequisites": [
+    "superposition"
+  ],
+  "translations": {
+    "en": {
+      "title": "Probability Amplitude",
+      "shortDefinition": "A probability amplitude is the complex number attached to each basis state in a quantum superposition; its squared magnitude gives the probability of measuring that outcome, and its phase enables interference.",
+      "detailedExplanation": "A quantum state |ψ⟩ = Σᵢ cᵢ|i⟩ assigns a complex number cᵢ — the probability amplitude — to each basis state |i⟩. The Born rule says the probability of measuring outcome i is P(i) = |cᵢ|², and normalization requires Σᵢ|cᵢ|² = 1. Amplitudes carry strictly more information than probabilities: being complex, they have both a magnitude and a phase. The magnitude sets how likely an outcome is; the relative phase between amplitudes determines how they interfere when combined — in phase they reinforce, out of phase they cancel. This is why quantum computation is often described as computing with amplitudes rather than probabilities: classical probabilities are non-negative and can only add, whereas amplitudes can be negative or complex and can therefore cancel each other. A quantum algorithm's job is to steer amplitude — moving it away from wrong answers and piling it onto right ones — before measurement converts amplitudes into probabilities.",
+      "analogies": [
+        "Think of each possible answer as having a secret arrow. The longer the arrow, the more likely that answer is when you look. But arrows also point in directions — and two arrows pointing opposite ways cancel out to nothing, while two arrows pointing the same way make one big arrow. Quantum computers win by turning the wrong answers' arrows against each other and lining up the right answer's arrows.",
+        "An amplitude is like the height and timing of a wave at the beach: the height (magnitude) tells you how big the splash can be, but whether two waves make a giant splash or flat water depends on their timing (phase) relative to each other."
+      ],
+      "commonMisconceptions": [
+        "An amplitude is NOT a probability — it is a complex number that can be negative or imaginary. Only its squared magnitude |c|² is a probability. Probabilities can never cancel each other; amplitudes can, and that cancellation (interference) is the whole point.",
+        "Amplitudes are not directly observable in a single measurement — a measurement yields one outcome. Estimating amplitudes requires statistics over many identically prepared copies (e.g., state tomography).",
+        "A global phase (multiplying the whole state by e^{iθ}) has no physical effect — only relative phases between amplitudes are physically meaningful."
+      ],
+      "keyTakeaways": [
+        "Each basis state in a superposition carries a complex amplitude; the Born rule P(i) = |cᵢ|² converts amplitudes into measurement probabilities.",
+        "Amplitudes must satisfy the normalization condition Σᵢ|cᵢ|² = 1.",
+        "The phase of an amplitude does not change that outcome's probability by itself, but relative phases control interference when amplitudes combine.",
+        "Quantum algorithms manipulate amplitudes — including their signs and phases — which is something classical probability distributions cannot do."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "A qubit is in the state |ψ⟩ = (1/√2)|0⟩ − (1/√2)|1⟩. What is the probability of measuring |1⟩?",
+          "questionType": "multipleChoice",
+          "options": [
+            "−1/2",
+            "1/2",
+            "1/√2",
+            "0"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "The amplitude of |1⟩ is −1/√2. Probability is the squared magnitude: |−1/√2|² = 1/2. Note that the minus sign does not make the probability negative — probabilities come from |c|², while the sign (phase) matters for interference.",
+          "difficultyLevel": 2
+        }
+      ]
+    },
+    "ko": {
+      "title": "확률 진폭",
+      "shortDefinition": "확률 진폭은 양자 중첩에서 각 기저 상태에 부여되는 복소수입니다. 그 크기의 제곱은 해당 결과를 측정할 확률이 되고, 그 위상은 간섭을 가능하게 합니다.",
+      "detailedExplanation": "양자 상태 |ψ⟩ = Σᵢ cᵢ|i⟩는 각 기저 상태 |i⟩에 복소수 cᵢ — 확률 진폭 — 를 부여합니다. 보른 규칙에 따르면 결과 i를 측정할 확률은 P(i) = |cᵢ|²이고, 정규화 조건 Σᵢ|cᵢ|² = 1을 만족해야 합니다. 진폭은 확률보다 엄밀히 더 많은 정보를 담고 있습니다: 복소수이므로 크기와 위상을 모두 가집니다. 크기는 결과가 얼마나 일어나기 쉬운지를 정하고, 진폭들 사이의 상대 위상은 그것들이 결합할 때 어떻게 간섭하는지를 결정합니다 — 위상이 같으면 보강되고, 반대면 상쇄됩니다. 그래서 양자 계산은 확률이 아니라 진폭으로 계산한다고 표현되곤 합니다: 고전 확률은 음수가 될 수 없어 더해지기만 하지만, 진폭은 음수나 복소수가 될 수 있어 서로 상쇄할 수 있습니다. 양자 알고리즘의 임무는 측정이 진폭을 확률로 바꾸기 전에 진폭을 조종하는 것입니다 — 오답에서 진폭을 빼내어 정답에 쌓아 올리는 것입니다.",
+      "analogies": [
+        "가능한 답마다 비밀 화살표가 하나씩 붙어 있다고 생각해보세요. 화살표가 길수록 들여다봤을 때 그 답이 나올 가능성이 높습니다. 그런데 화살표에는 방향도 있습니다 — 반대 방향을 가리키는 두 화살표는 서로 지워져 없어지고, 같은 방향을 가리키는 두 화살표는 하나의 큰 화살표가 됩니다. 양자 컴퓨터는 오답의 화살표들이 서로 반대를 향하게 하고 정답의 화살표들은 나란히 정렬시켜서 이깁니다.",
+        "진폭은 바닷가 파도의 높이와 박자와 같습니다: 높이(크기)는 물보라가 얼마나 커질 수 있는지 알려주지만, 두 파도가 거대한 물보라를 만들지 잔잔한 수면을 만들지는 서로의 박자(위상)에 달려 있습니다."
+      ],
+      "commonMisconceptions": [
+        "진폭은 확률이 아닙니다 — 진폭은 음수나 허수가 될 수 있는 복소수입니다. 확률이 되는 것은 크기의 제곱 |c|²뿐입니다. 확률은 서로를 상쇄할 수 없지만 진폭은 상쇄할 수 있으며, 그 상쇄(간섭)가 핵심입니다.",
+        "진폭은 단 한 번의 측정으로 직접 관측할 수 없습니다 — 측정은 하나의 결과만 산출합니다. 진폭을 추정하려면 동일하게 준비된 많은 사본에 대한 통계(예: 상태 토모그래피)가 필요합니다.",
+        "전역 위상(상태 전체에 e^{iθ}를 곱하는 것)은 물리적 효과가 없습니다 — 진폭들 사이의 상대 위상만이 물리적으로 의미가 있습니다."
+      ],
+      "keyTakeaways": [
+        "중첩의 각 기저 상태는 복소 진폭을 가지며, 보른 규칙 P(i) = |cᵢ|²가 진폭을 측정 확률로 변환합니다.",
+        "진폭은 정규화 조건 Σᵢ|cᵢ|² = 1을 만족해야 합니다.",
+        "진폭의 위상 자체는 해당 결과의 확률을 바꾸지 않지만, 상대 위상은 진폭이 결합할 때의 간섭을 제어합니다.",
+        "양자 알고리즘은 진폭 — 부호와 위상을 포함하여 — 을 조작하며, 이는 고전 확률 분포로는 불가능한 일입니다."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "큐비트가 상태 |ψ⟩ = (1/√2)|0⟩ − (1/√2)|1⟩에 있습니다. |1⟩을 측정할 확률은 얼마입니까?",
+          "questionType": "multipleChoice",
+          "options": [
+            "−1/2",
+            "1/2",
+            "1/√2",
+            "0"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "|1⟩의 진폭은 −1/√2입니다. 확률은 크기의 제곱입니다: |−1/√2|² = 1/2. 음의 부호가 확률을 음수로 만들지 않는다는 점에 주목하세요 — 확률은 |c|²에서 나오고, 부호(위상)는 간섭에서 중요합니다.",
+          "difficultyLevel": 2
+        }
+      ]
+    },
+    "ja": {
+      "title": "確率振幅",
+      "shortDefinition": "確率振幅とは、量子重ね合わせにおいて各基底状態に付与される複素数です。その大きさの二乗がその結果を測定する確率となり、その位相が干渉を可能にします。",
+      "detailedExplanation": "量子状態|ψ⟩ = Σᵢ cᵢ|i⟩は、各基底状態|i⟩に複素数cᵢ — 確率振幅 — を割り当てます。ボルンの規則によれば、結果iを測定する確率はP(i) = |cᵢ|²であり、規格化条件Σᵢ|cᵢ|² = 1を満たす必要があります。振幅は確率よりも厳密に多くの情報を持っています：複素数なので、大きさと位相の両方を持つのです。大きさは結果の起こりやすさを定め、振幅間の相対位相はそれらが結合するときの干渉の仕方を決めます — 同位相なら強め合い、逆位相なら打ち消し合います。だからこそ量子計算は、確率ではなく振幅で計算すると表現されることが多いのです：古典的な確率は非負で足し合わさるだけですが、振幅は負や複素数になり得るため互いに打ち消し合えます。量子アルゴリズムの仕事は、測定が振幅を確率に変換する前に振幅を操ることです — 誤答から振幅を引き離し、正答に積み上げるのです。",
+      "analogies": [
+        "可能な答えの一つひとつに秘密の矢印が付いていると考えてみてください。矢印が長いほど、見たときにその答えが出やすくなります。でも矢印には向きもあります — 逆向きの二本の矢印は打ち消し合って消え、同じ向きの二本の矢印は一本の大きな矢印になります。量子コンピュータは、間違った答えの矢印同士を逆向きにし、正しい答えの矢印を揃えることで勝つのです。",
+        "振幅は浜辺の波の高さとタイミングのようなものです：高さ（大きさ）はしぶきがどれだけ大きくなり得るかを教えてくれますが、二つの波が巨大なしぶきを作るか平らな水面を作るかは、互いのタイミング（位相）次第です。"
+      ],
+      "commonMisconceptions": [
+        "振幅は確率ではありません — 振幅は負や虚数になり得る複素数です。確率になるのは大きさの二乗|c|²だけです。確率は互いに打ち消し合えませんが、振幅は打ち消し合えます。その打ち消し（干渉）こそが要点です。",
+        "振幅は一回の測定で直接観測できません — 測定は一つの結果を返すだけです。振幅を推定するには、同一に準備された多数のコピーに対する統計（例：状態トモグラフィー）が必要です。",
+        "グローバル位相（状態全体にe^{iθ}を掛けること）には物理的な効果がありません — 振幅間の相対位相だけが物理的に意味を持ちます。"
+      ],
+      "keyTakeaways": [
+        "重ね合わせの各基底状態は複素振幅を持ち、ボルンの規則P(i) = |cᵢ|²が振幅を測定確率に変換します。",
+        "振幅は規格化条件Σᵢ|cᵢ|² = 1を満たさなければなりません。",
+        "振幅の位相それ自体はその結果の確率を変えませんが、相対位相は振幅が結合するときの干渉を制御します。",
+        "量子アルゴリズムは振幅を — その符号や位相を含めて — 操作します。これは古典的な確率分布にはできないことです。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "量子ビットが状態|ψ⟩ = (1/√2)|0⟩ − (1/√2)|1⟩にあります。|1⟩を測定する確率はいくつですか？",
+          "questionType": "multipleChoice",
+          "options": [
+            "−1/2",
+            "1/2",
+            "1/√2",
+            "0"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "|1⟩の振幅は−1/√2です。確率は大きさの二乗：|−1/√2|² = 1/2です。マイナス符号が確率を負にしないことに注目してください — 確率は|c|²から得られ、符号（位相）は干渉において重要になります。",
+          "difficultyLevel": 2
+        }
+      ]
+    },
+    "zh-Hans": {
+      "title": "概率振幅",
+      "shortDefinition": "概率振幅是量子叠加中赋予每个基态的复数；它的模平方给出测得该结果的概率，它的相位则使干涉成为可能。",
+      "detailedExplanation": "量子态|ψ⟩ = Σᵢ cᵢ|i⟩为每个基态|i⟩指定一个复数cᵢ——即概率振幅。玻恩规则表明，测得结果i的概率为P(i) = |cᵢ|²，且归一化要求Σᵢ|cᵢ|² = 1。振幅携带的信息严格多于概率：作为复数，它同时具有模和相位。模决定一个结果有多大可能出现；振幅之间的相对相位决定它们组合时如何干涉——同相时相互增强，反相时相互抵消。这就是为什么量子计算常被描述为用振幅而非概率来计算：经典概率是非负的，只能相加；而振幅可以为负或为复数，因此可以相互抵消。量子算法的任务就是在测量把振幅转换为概率之前操控振幅——把振幅从错误答案上移走，堆积到正确答案上。",
+      "analogies": [
+        "想象每个可能的答案都带着一支秘密箭头。箭头越长，你去看时那个答案出现的可能性就越大。但箭头还有方向——两支方向相反的箭头会相互抵消变成零，而两支方向相同的箭头会合成一支大箭头。量子计算机获胜的方法，就是让错误答案的箭头互相顶牛，让正确答案的箭头整齐排列。",
+        "振幅就像海边波浪的高度和节拍：高度（模）告诉你浪花能有多大，但两个波是掀起巨浪还是变成平静水面，取决于它们彼此的节拍（相位）。"
+      ],
+      "commonMisconceptions": [
+        "振幅不是概率——它是可以为负数或虚数的复数。只有它的模平方|c|²才是概率。概率之间永远不能相互抵消；振幅可以，而这种抵消（干涉）正是关键所在。",
+        "振幅无法通过单次测量直接观测——一次测量只产生一个结果。估计振幅需要对大量相同制备的副本做统计（例如量子态层析）。",
+        "全局相位（给整个态乘上e^{iθ}）没有物理效应——只有振幅之间的相对相位才具有物理意义。"
+      ],
+      "keyTakeaways": [
+        "叠加态中的每个基态都携带一个复数振幅；玻恩规则P(i) = |cᵢ|²把振幅转换为测量概率。",
+        "振幅必须满足归一化条件Σᵢ|cᵢ|² = 1。",
+        "振幅的相位本身不改变该结果的概率，但相对相位控制振幅组合时的干涉。",
+        "量子算法操控振幅——包括其符号和相位——这是经典概率分布做不到的。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "一个量子比特处于状态|ψ⟩ = (1/√2)|0⟩ − (1/√2)|1⟩。测得|1⟩的概率是多少？",
+          "questionType": "multipleChoice",
+          "options": [
+            "−1/2",
+            "1/2",
+            "1/√2",
+            "0"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "|1⟩的振幅是−1/√2。概率是模平方：|−1/√2|² = 1/2。注意负号不会让概率变成负数——概率来自|c|²，而符号（相位）在干涉中才起作用。",
+          "difficultyLevel": 2
+        }
+      ]
+    },
+    "de": {
+      "title": "Wahrscheinlichkeitsamplitude",
+      "shortDefinition": "Eine Wahrscheinlichkeitsamplitude ist die komplexe Zahl, die jedem Basiszustand in einer Quantensuperposition zugeordnet ist; ihr Betragsquadrat ergibt die Wahrscheinlichkeit, dieses Ergebnis zu messen, und ihre Phase ermöglicht Interferenz.",
+      "detailedExplanation": "Ein Quantenzustand |ψ⟩ = Σᵢ cᵢ|i⟩ ordnet jedem Basiszustand |i⟩ eine komplexe Zahl cᵢ — die Wahrscheinlichkeitsamplitude — zu. Die Bornsche Regel besagt, dass die Wahrscheinlichkeit, das Ergebnis i zu messen, P(i) = |cᵢ|² beträgt, und die Normierung verlangt Σᵢ|cᵢ|² = 1. Amplituden tragen strikt mehr Information als Wahrscheinlichkeiten: Da sie komplex sind, haben sie sowohl einen Betrag als auch eine Phase. Der Betrag legt fest, wie wahrscheinlich ein Ergebnis ist; die relative Phase zwischen Amplituden bestimmt, wie sie beim Kombinieren interferieren — in Phase verstärken sie sich, gegenphasig löschen sie sich aus. Deshalb wird Quantenberechnung oft als Rechnen mit Amplituden statt mit Wahrscheinlichkeiten beschrieben: Klassische Wahrscheinlichkeiten sind nichtnegativ und können sich nur addieren, während Amplituden negativ oder komplex sein können und sich daher gegenseitig auslöschen können. Die Aufgabe eines Quantenalgorithmus ist es, Amplitude zu lenken — sie von falschen Antworten wegzuziehen und auf richtigen anzuhäufen —, bevor die Messung Amplituden in Wahrscheinlichkeiten verwandelt.",
+      "analogies": [
+        "Stellen Sie sich vor, jede mögliche Antwort hat einen geheimen Pfeil. Je länger der Pfeil, desto wahrscheinlicher ist diese Antwort, wenn man nachschaut. Aber Pfeile zeigen auch in Richtungen — und zwei Pfeile, die in entgegengesetzte Richtungen zeigen, löschen sich zu nichts aus, während zwei Pfeile in dieselbe Richtung einen großen Pfeil ergeben. Quantencomputer gewinnen, indem sie die Pfeile der falschen Antworten gegeneinander richten und die Pfeile der richtigen Antwort ausrichten.",
+        "Eine Amplitude ist wie Höhe und Takt einer Welle am Strand: Die Höhe (der Betrag) sagt, wie groß die Gischt werden kann, aber ob zwei Wellen eine riesige Gischt oder glattes Wasser erzeugen, hängt von ihrem Takt (der Phase) zueinander ab."
+      ],
+      "commonMisconceptions": [
+        "Eine Amplitude ist KEINE Wahrscheinlichkeit — sie ist eine komplexe Zahl, die negativ oder imaginär sein kann. Nur ihr Betragsquadrat |c|² ist eine Wahrscheinlichkeit. Wahrscheinlichkeiten können sich niemals gegenseitig auslöschen; Amplituden können es, und genau diese Auslöschung (Interferenz) ist der springende Punkt.",
+        "Amplituden sind in einer einzelnen Messung nicht direkt beobachtbar — eine Messung liefert ein Ergebnis. Um Amplituden zu schätzen, braucht man Statistik über viele identisch präparierte Kopien (z. B. Zustandstomographie).",
+        "Eine globale Phase (Multiplikation des gesamten Zustands mit e^{iθ}) hat keinen physikalischen Effekt — nur relative Phasen zwischen Amplituden sind physikalisch bedeutsam."
+      ],
+      "keyTakeaways": [
+        "Jeder Basiszustand in einer Superposition trägt eine komplexe Amplitude; die Bornsche Regel P(i) = |cᵢ|² wandelt Amplituden in Messwahrscheinlichkeiten um.",
+        "Amplituden müssen die Normierungsbedingung Σᵢ|cᵢ|² = 1 erfüllen.",
+        "Die Phase einer Amplitude ändert für sich genommen nicht die Wahrscheinlichkeit dieses Ergebnisses, aber relative Phasen steuern die Interferenz, wenn Amplituden kombiniert werden.",
+        "Quantenalgorithmen manipulieren Amplituden — einschließlich ihrer Vorzeichen und Phasen —, was klassische Wahrscheinlichkeitsverteilungen nicht können."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Ein Qubit befindet sich im Zustand |ψ⟩ = (1/√2)|0⟩ − (1/√2)|1⟩. Wie groß ist die Wahrscheinlichkeit, |1⟩ zu messen?",
+          "questionType": "multipleChoice",
+          "options": [
+            "−1/2",
+            "1/2",
+            "1/√2",
+            "0"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Die Amplitude von |1⟩ ist −1/√2. Die Wahrscheinlichkeit ist das Betragsquadrat: |−1/√2|² = 1/2. Beachten Sie, dass das Minuszeichen die Wahrscheinlichkeit nicht negativ macht — Wahrscheinlichkeiten kommen aus |c|², während das Vorzeichen (die Phase) für die Interferenz zählt.",
+          "difficultyLevel": 2
+        }
+      ]
+    },
+    "fr": {
+      "title": "Amplitude de probabilité",
+      "shortDefinition": "Une amplitude de probabilité est le nombre complexe attaché à chaque état de base dans une superposition quantique ; le carré de son module donne la probabilité de mesurer ce résultat, et sa phase rend l'interférence possible.",
+      "detailedExplanation": "Un état quantique |ψ⟩ = Σᵢ cᵢ|i⟩ attribue un nombre complexe cᵢ — l'amplitude de probabilité — à chaque état de base |i⟩. La règle de Born dit que la probabilité de mesurer le résultat i est P(i) = |cᵢ|², et la normalisation exige Σᵢ|cᵢ|² = 1. Les amplitudes portent strictement plus d'information que les probabilités : étant complexes, elles ont à la fois un module et une phase. Le module fixe la vraisemblance d'un résultat ; la phase relative entre amplitudes détermine comment elles interfèrent lorsqu'elles se combinent — en phase elles se renforcent, en opposition de phase elles s'annulent. C'est pourquoi le calcul quantique est souvent décrit comme un calcul avec des amplitudes plutôt qu'avec des probabilités : les probabilités classiques sont positives ou nulles et ne peuvent que s'additionner, tandis que les amplitudes peuvent être négatives ou complexes et peuvent donc s'annuler mutuellement. Le travail d'un algorithme quantique consiste à piloter l'amplitude — l'éloigner des mauvaises réponses et l'accumuler sur les bonnes — avant que la mesure ne convertisse les amplitudes en probabilités.",
+      "analogies": [
+        "Imaginez que chaque réponse possible possède une flèche secrète. Plus la flèche est longue, plus cette réponse a de chances de sortir quand on regarde. Mais les flèches ont aussi une direction — et deux flèches pointant en sens opposés s'annulent pour ne rien donner, tandis que deux flèches pointant dans le même sens font une grande flèche. Les ordinateurs quantiques gagnent en retournant les flèches des mauvaises réponses les unes contre les autres et en alignant les flèches de la bonne réponse.",
+        "Une amplitude est comme la hauteur et le rythme d'une vague à la plage : la hauteur (le module) dit quelle taille l'éclaboussure peut atteindre, mais que deux vagues fassent une éclaboussure géante ou une eau plate dépend de leur rythme (leur phase) l'une par rapport à l'autre."
+      ],
+      "commonMisconceptions": [
+        "Une amplitude n'est PAS une probabilité — c'est un nombre complexe qui peut être négatif ou imaginaire. Seul le carré de son module |c|² est une probabilité. Les probabilités ne peuvent jamais s'annuler entre elles ; les amplitudes le peuvent, et cette annulation (l'interférence) est tout l'enjeu.",
+        "Les amplitudes ne sont pas directement observables en une seule mesure — une mesure donne un seul résultat. Estimer des amplitudes exige des statistiques sur de nombreuses copies préparées identiquement (par exemple, la tomographie d'état).",
+        "Une phase globale (multiplier tout l'état par e^{iθ}) n'a aucun effet physique — seules les phases relatives entre amplitudes ont un sens physique."
+      ],
+      "keyTakeaways": [
+        "Chaque état de base d'une superposition porte une amplitude complexe ; la règle de Born P(i) = |cᵢ|² convertit les amplitudes en probabilités de mesure.",
+        "Les amplitudes doivent satisfaire la condition de normalisation Σᵢ|cᵢ|² = 1.",
+        "La phase d'une amplitude ne change pas à elle seule la probabilité de ce résultat, mais les phases relatives contrôlent l'interférence lorsque les amplitudes se combinent.",
+        "Les algorithmes quantiques manipulent les amplitudes — y compris leurs signes et leurs phases — ce que les distributions de probabilité classiques ne peuvent pas faire."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Un qubit est dans l'état |ψ⟩ = (1/√2)|0⟩ − (1/√2)|1⟩. Quelle est la probabilité de mesurer |1⟩ ?",
+          "questionType": "multipleChoice",
+          "options": [
+            "−1/2",
+            "1/2",
+            "1/√2",
+            "0"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "L'amplitude de |1⟩ est −1/√2. La probabilité est le carré du module : |−1/√2|² = 1/2. Notez que le signe moins ne rend pas la probabilité négative — les probabilités viennent de |c|², tandis que le signe (la phase) compte pour l'interférence.",
+          "difficultyLevel": 2
+        }
+      ]
+    },
+    "es": {
+      "title": "Amplitud de probabilidad",
+      "shortDefinition": "Una amplitud de probabilidad es el número complejo asociado a cada estado base en una superposición cuántica; el cuadrado de su módulo da la probabilidad de medir ese resultado, y su fase hace posible la interferencia.",
+      "detailedExplanation": "Un estado cuántico |ψ⟩ = Σᵢ cᵢ|i⟩ asigna un número complejo cᵢ — la amplitud de probabilidad — a cada estado base |i⟩. La regla de Born dice que la probabilidad de medir el resultado i es P(i) = |cᵢ|², y la normalización exige Σᵢ|cᵢ|² = 1. Las amplitudes llevan estrictamente más información que las probabilidades: al ser complejas, tienen tanto módulo como fase. El módulo establece cuán probable es un resultado; la fase relativa entre amplitudes determina cómo interfieren al combinarse — en fase se refuerzan, en contrafase se cancelan. Por eso la computación cuántica suele describirse como computar con amplitudes en lugar de con probabilidades: las probabilidades clásicas son no negativas y solo pueden sumarse, mientras que las amplitudes pueden ser negativas o complejas y por tanto pueden cancelarse entre sí. El trabajo de un algoritmo cuántico es dirigir la amplitud — alejarla de las respuestas incorrectas y acumularla sobre las correctas — antes de que la medición convierta las amplitudes en probabilidades.",
+      "analogies": [
+        "Piensa que cada respuesta posible tiene una flecha secreta. Cuanto más larga es la flecha, más probable es esa respuesta cuando miras. Pero las flechas también apuntan en direcciones — y dos flechas que apuntan en sentidos opuestos se cancelan hasta quedar en nada, mientras que dos flechas que apuntan igual forman una flecha grande. Las computadoras cuánticas ganan poniendo las flechas de las respuestas incorrectas unas contra otras y alineando las flechas de la respuesta correcta.",
+        "Una amplitud es como la altura y el ritmo de una ola en la playa: la altura (el módulo) dice cuán grande puede ser la salpicadura, pero que dos olas hagan una salpicadura gigante o agua plana depende de su ritmo (su fase) una respecto a la otra."
+      ],
+      "commonMisconceptions": [
+        "Una amplitud NO es una probabilidad — es un número complejo que puede ser negativo o imaginario. Solo el cuadrado de su módulo |c|² es una probabilidad. Las probabilidades nunca pueden cancelarse entre sí; las amplitudes sí, y esa cancelación (interferencia) es el punto central.",
+        "Las amplitudes no son directamente observables en una sola medición — una medición da un solo resultado. Estimar amplitudes requiere estadística sobre muchas copias preparadas idénticamente (por ejemplo, tomografía de estados).",
+        "Una fase global (multiplicar todo el estado por e^{iθ}) no tiene efecto físico — solo las fases relativas entre amplitudes tienen significado físico."
+      ],
+      "keyTakeaways": [
+        "Cada estado base de una superposición lleva una amplitud compleja; la regla de Born P(i) = |cᵢ|² convierte las amplitudes en probabilidades de medición.",
+        "Las amplitudes deben satisfacer la condición de normalización Σᵢ|cᵢ|² = 1.",
+        "La fase de una amplitud no cambia por sí sola la probabilidad de ese resultado, pero las fases relativas controlan la interferencia cuando las amplitudes se combinan.",
+        "Los algoritmos cuánticos manipulan amplitudes — incluidos sus signos y fases — algo que las distribuciones de probabilidad clásicas no pueden hacer."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Un qubit está en el estado |ψ⟩ = (1/√2)|0⟩ − (1/√2)|1⟩. ¿Cuál es la probabilidad de medir |1⟩?",
+          "questionType": "multipleChoice",
+          "options": [
+            "−1/2",
+            "1/2",
+            "1/√2",
+            "0"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "La amplitud de |1⟩ es −1/√2. La probabilidad es el cuadrado del módulo: |−1/√2|² = 1/2. Nota que el signo menos no hace negativa la probabilidad — las probabilidades vienen de |c|², mientras que el signo (la fase) importa para la interferencia.",
+          "difficultyLevel": 2
+        }
+      ]
+    }
+  },
+  "relatedFormulas": [
+    {
+      "latex": "P(i) = |c_i|^2, \\quad \\sum_i |c_i|^2 = 1",
+      "plainTextDescription": {
+        "en": "Born rule: probability equals the squared magnitude of the amplitude; amplitudes are normalized",
+        "ko": "보른 규칙: 확률은 진폭 크기의 제곱과 같으며, 진폭은 정규화되어 있습니다"
+      },
+      "variables": [
+        {
+          "symbol": "cᵢ",
+          "meaning": {
+            "en": "Complex probability amplitude of basis state i",
+            "ko": "기저 상태 i의 복소 확률 진폭"
+          }
+        },
+        {
+          "symbol": "P(i)",
+          "meaning": {
+            "en": "Probability of measuring outcome i",
+            "ko": "결과 i를 측정할 확률"
+          }
+        }
+      ]
+    }
+  ],
+  "visualizationType": null,
+  "verifiedBy": {
+    "verifierName": "Eunmin Park",
+    "verifierCredentials": "IEEE Member, Quantum Computing Educator",
+    "verificationDate": "2026-07-10",
+    "reviewedSources": [
+      "Nielsen & Chuang (2010)",
+      "Preskill Ph219 lecture notes",
+      "IBM Qiskit Textbook"
+    ],
+    "confidenceLevel": "emerging"
+  },
+  "lastReviewed": "2026-07-10",
+  "citationReferences": [
+    "Nielsen, M. A., & Chuang, I. L. (2010). Quantum Computation and Quantum Information. Cambridge University Press. doi:10.1017/CBO9780511976667",
+    "Preskill, J. Lecture Notes for Ph219: Quantum Computation. Caltech.",
+    "IBM Qiskit Textbook."
+  ]
+}

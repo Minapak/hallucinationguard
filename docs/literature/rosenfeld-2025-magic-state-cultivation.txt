@@ -1,0 +1,1862 @@
+Vendored full text (plain-text extraction, pdftotext -layout, nothing cut, summarized or rewritten). Rosenfeld et al. (Google Quantum AI),
+"Magic state cultivation on a superconducting quantum processor." arXiv:2512.13908v1. https://arxiv.org/abs/2512.13908
+Journal version: Science 394, 1007-1012 (2026), https://doi.org/10.1126/science.aee7961 (Crossref record only, not opened; this file is the arXiv text).
+Licence: CC BY 4.0 (licence link on the arXiv abstract page, checked 2026-12-22). Fetched and read in full 2026-12-22 (28 pages, supplemental material included).
+Equations, figures and layout are garbled by text extraction; the PDF is authoritative.
+What this repo takes from it: nothing in code or in a KB entry. It is the source behind one row of docs/KB-SOURCE-LOG.md (2026-12-22).
+
+                                                            Magic state cultivation on a superconducting quantum processor
+                                                                                                (Dated: December 17, 2025)
+                                                             Fault-tolerant quantum computing requires a universal gate set, but the necessary non-Clifford
+                                                          gates represent a significant resource cost for most quantum error correction architectures. Magic
+                                                          state cultivation offers an efficient alternative to resource-intensive distillation protocols; however,
+                                                          testing the proposal’s assumptions represents a challenging departure from quantum memory exper-
+                                                          iments. We present an experimental study of magic state cultivation on a superconducting quantum
+                                                          processor. We implement cultivation, including code-switching into a surface code, and develop a
+                                                          fault-tolerant measurement protocol to bound the magic state fidelity. Cultivation reduces the error
+                                                          by a factor of 40, with a state fidelity of 0.9999(1) (retaining 8% of attempts). Our results experi-
+                                                          mentally establish magic state cultivation as a viable solution to one of quantum computing’s most
+                                                          significant challenges.
+
+
+
+
+arXiv:2512.13908v1 [quant-ph] 15 Dec 2025
+                                            E. Rosenfeld1, * , C. Gidney1 , G. Roberts1 , A. Morvan1 , N. Lacroix1 , D. Kafri1 , J. Marshall2 , M. Li1 , V. Sivak1 , D. Abanin1 ,
+                                            A. Abbas1 , R. Acharya1 , L. Aghababaie Beni1 , G. Aigeldinger1 , R. Alcaraz1 , S. Alcaraz1 , T. I. Andersen1 , M. Ansmann1 , F.
+                                            Arute1 , K. Arya1 , W. Askew1 , N. Astrakhantsev1 , J. Atalaya1 , R. Babbush1 , B. Ballard1 , J. C. Bardin1, 3 , H. Bates1 , A.
+                                            Bengtsson1 , M. Bigdeli Karimi1 , A. Bilmes1 , S. Bilodeau1 , F. Borjans1 , J. Bovaird1 , D. Bowers1 , L. Brill1 , P. Brooks1 , M.
+                                            Broughton1 , D. A. Browne1 , B. Buchea1 , B. B. Buckley1 , T. Burger1 , B. Burkett1 , N. Bushnell1 , J. Busnaina1 , A. Cabrera1 ,
+                                            J. Campero1 , H.-S. Chang1 , S. Chen1 , Z. Chen1 , B. Chiaro1 , L.-Y. Chih1 , A. Y. Cleland1 , B. Cochrane1 , M. Cockrell1 , J.
+                                            Cogan1 , P. Conner1 , H. Cook1 , R. G. Cortiñas1 , W. Courtney1 , A. L. Crook1 , B. Curtin1 , M. Damyanov1 , S. Das1 , D.
+                                            M. Debroy1 , S. Demura1 , P. Donohoe1 , I. Drozdov1, 4 , A. Dunsworth1 , V. Ehimhen1 , A. Eickbusch1 , A. Moshe Elbag1 , L.
+                                            Ella1 , M. Elzouka1 , D. Enriquez1 , C. Erickson1 , L. Faoro1 , V. S. Ferreira1 , M. Flores1 , L. Flores Burgos1 , S. Fontes1 , E.
+                                            Forati1 , J. Ford1 , B. Foxen1 , M. Fukami1 , A. Wing Lun Fung1 , L. Fuste1 , S. Ganjam1 , G. Garcia1 , C. Garrick1 , R. Gasca1 ,
+                                            H. Gehring1 , R. Geiger1 , É. Genois1 , W. Giang1 , D. Gilboa1 , J. E. Goeders1 , E. C. Gonzales1 , R. Gosula1 , S. J. de Graaf1 ,
+                                            A. Grajales Dau1 , D. Graumann1 , J. Grebel1 , A. Greene1 , J. A. Gross1 , J. Guerrero1 , L. Le Guevel1 , T. Ha1 , S. Habegger1 ,
+                                            T. Hadick1 , A. Hadjikhani1 , M. C. Hamilton1, 5 , M. Hansen1 , M. P. Harrigan1 , S. D. Harrington1 , J. Hartshorn1 , S. Heslin1 ,
+                                            P. Heu1 , O. Higgott1 , R. Hiltermann1 , J. Hilton1 , H.-Y. Huang1 , M. Hucka1 , C. Hudspeth1 , A. Huff1 , W. J. Huggins1 , L.
+                                            B. Ioffe1 , E. Jeffrey1 , S. Jevons1 , Z. Jiang1 , X. Jin1 , C. Joshi1 , P. Juhas1 , A. Kabel1 , H. Kang1 , K. Kang1 , A. H. Karamlou1 ,
+                                            R. Kaufman1 , K. Kechedzhi1 , T. Khattar1 , M. Khezri1 , S. Kim1 , P. V. Klimov1 , C. M. Knaut1 , B. Kobrin1 , A.
+                                            N. Korotkov1 , F. Kostritsa1 , J. M. Kreikebaum1 , R. Kudo1 , B. Kueffler1 , A. Kumar1 , V. D. Kurilovich1 , V. Kutsko1 , T.
+                                            Lange-Dei1 , B. W. Langley1 , P. Laptev1 , K.-M. Lau1 , E. Leavell1 , J. Ledford1 , J. Lee1 , K. Lee1 , B. J. Lester1 , W. Leung1 , L.
+                                            Li1 , W. Yan Li1 , A. T. Lill1 , W. P. Livingston1 , M. T. Lloyd1 , A. Locharla1 , L. De Lorenzo1 , E. Lucero1 , D. Lundahl1 , A.
+                                            Lunt1 , S. Madhuk1 , A. Maiti1 , A. Maloney1 , S. Mandrà1 , L. S. Martin1 , O. Martin1 , E. Mascot1 , P. Masih Das1 , D. Maslov1 ,
+                                            M. Mathews1 , C. Maxfield1 , J. R. McClean1 , M. McEwen1 , S. Meeks1 , A. Megrant1 , K. C. Miao1 , Z. K. Minev1 , R. Molavi1 ,
+                                            S. Molina1 , S. Montazeri1 , C. Neill1 , M. Newman1 , A. Nguyen1 , M. Nguyen1 , C.-H. Ni1 , M. Yuezhen Niu1 , N. Noll1 , L.
+                                            Oas1 , W. D. Oliver1 , R. Orosco1 , K. Ottosson1 , A. Pagano1 , A. Di Paolo1 , S. Peek1 , D. Peterson1 , A. Pizzuto1 , E. Portoles1 ,
+                                            R. Potter1 , O. Pritchard1 , M. Qian1 , C. Quintana1 , G. Ramachandran1 , A. Ranadive1 , M. J. Reagor1 , R. Resnick1 , D.
+                                            M. Rhodes1 , D. Riley1 , R. Rodriguez1 , E. Ropes1 , L. B. De Rose1 , E. Rosenberg1 , D. Rosenstock1 , E. Rossi1 , P. Roushan1 ,
+                                            D. A. Rower1 , R. Salazar1 , K. Sankaragomathi1 , M. Can Sarihan1 , M. Schaefer1, 6 , S. Schroeder1 , H. F. Schurkus1 , A.
+                                            Shahingohar1 , M. J. Shearn1 , A. Shorter1 , N. Shutty1 , V. Shvarts1 , S. Small1 , W. C. Smith1 , D. A. Sobel1 , B. Spells1 , S.
+                                            Springer1 , G. Sterling1 , J. Suchard1 , A. Szasz1 , A. Sztein1 , M. Taylor1 , J. Priyanka Thiruraman1 , D. Thor1 , D. Timucin1 , E.
+                                            Tomita1 , A. Torres1 , M. M. Torunbalci1 , H. Tran1 , A. Vaishnav1 , J. Vargas1 , S. Vdovichev1 , G. Vidal1 , B. Villalonga1 , C.
+                                            Vollgraff Heidweiller1 , M. Voorhees1 , S. Waltman1 , J. Waltz1 , S. X. Wang1 , D. Wang1 , B. Ware1 , J. D. Watson1 , Y. Wei1 , T.
+                                            Weidel1 , T. White1 , K. Wong1 , B. W. K. Woo1 , C. J. Wood1 , M. Woodson1 , C. Xing1 , Z. J. Yao1 , P. Yeh1 , B. Ying1 , J.
+                                            Yoo1 , N. Yosri1 , E. Young1 , G. Young1 , A. Zalcman1 , R. Zhang1 , Y. Zhang1 , N. Zhu1 , N. Zobrist1 , Z. Zou1 , H. Neven1 , S.
+                                            Boixo1 , C. Jones1 , J. Kelly1 , A. Bourassa1 , K. J. Satzinger1 **
+
+                                            1
+                                              Google Research
+                                            2
+                                              QuAIL, NASA Ames Research Center, Mountain View, CA, USA
+                                            3
+                                              Department of Electrical and Computer Engineering, University of Massachusetts, Amherst, MA
+                                            4
+                                              Department of Physics, University of Connecticut, Storrs, CT
+                                            5
+                                              Department of Electrical and Computer Engineering, Auburn University, Auburn, AL
+                                            6
+                                              Department of Physics, University of California, Santa Barbara, CA
+                                            *
+                                              Corresponding author: emmarosenfeld@google.com
+                                            **
+                                               Corresponding author: ksatz@google.com
+                                                                                                                             2
+
+                 I.   INTRODUCTION                              Z, Y = 0 coordinates of the Bloch sphere, and post se-
+                                                                lection on the desired value. First, a noisy magic state
+   Non-Clifford gates are required for universal, fault-        is initialized using an injection procotol without fault-
+tolerant quantum computing [1–7] and indispensable for          tolerance (Fig. 1(a), see [SI] for details), which simulta-
+beyond-classical computation [8–10]. The 2D surface             neously prepares the code stabilizers. Then, the state
+[2, 11–14] and color codes [3, 15–18] are favorable for their   cultivation step projects the qubit onto the magic state
+planar geometry and high thresholds, but non-Clifford           axis, using phase kickback with helper qubits (Fig. 1(b),
+gates are not native. Generally, the proposed approach to       see [SI] for details).
+implementing non-Clifford gates is to create magic states
+                                                                   The phase kickback measurement constitutes a mea-
+with ultra-high fidelity, then consume these states in gate
+                                                                surement of the logical Hadamard operator ĤL , to refine
+teleportation [5, 6, 19–21]. For factoring an RSA2048
+                                                                its eigenstates (i.e., a magic state). Specifically, the ĤL
+key, magic state infidelities of ∼ 10−10 are required [22],
+                                                                gate is decomposed transversally onto each physical qubit
+while infidelities between ∼ 10−6 and 10−8 are needed for
+                                                                as Ĥ = T̂ † X̂ T̂ , where T̂ ≡ e−iπσ̂y /8 and T̂ † are applied
+some quantum simulations and optimization [23–26]. To
+                                                                non-conditionally, leaving the conditional X̂L measure-
+create these ultra-high fidelity magic states, costly magic
+                                                                ment as the main task. To support this, the protocol
+state distillation would be necessary, setting a substan-
+                                                                starts in a low-distance color code (Fig. 1(a)), in which
+tial resource bottleneck for running quantum algorithms
+                                                                all the logical single-qubit gates are transversal: they
+[24, 27]. During computation, magic states are consumed
+                                                                can be performed by acting the operation on all physical
+as-needed, so multiple factories can provide magic states
+                                                                qubits independently, limiting the spread of errors and
+asynchronously, allowing for error detection techniques
+                                                                making the ĤL measurement more efficient. The logi-
+for their generation.
+                                                                cal observable component is “folded” down to a single
+   Magic state cultivation [1] is a recent proposal which       physical qubit for measurement (Fig. 1(c), purple lines).
+promises to reduce this overhead, using fault-tolerant
+measurements of the logical state combined with post se-           Subsequently, the entire process is time-reversed,
+lection on the desired result. In magic state cultivation, a    which brings three advantages: the color-code stabiliz-
+magic state is created in a single logical qubit with much      ers are returned back to their values at the start of the
+higher fidelity than state injection protocols, which can       circuit, maintaining compatibility with any previous or
+then reduce the required rounds of magic state distilla-        subsequent QEC cycles, the logical observable is mea-
+tion or even eliminate it altogether [1, 28–31]. Its discov-    sured again, and the helper qubits become additional
+ery has already substantially reduced estimates of the re-      error detectors (Fig. 1(c), orange lines). If any detec-
+source cost for running quantum applications [1, 17, 22].       tion events are registered, including a measurement of the
+   In this work, we present an experimental study of            wrong magic state, the attempt is aborted and restarted.
+magic state cultivation, first implementing the proto-          If all checks pass, the refined magic state is then trans-
+col, then developing and executing a novel, fault-tolerant      ferred into a larger code which can maintain the high
+measurement scheme to characterize the refined magic            state fidelity with a low logical error idling rate. In par-
+state. We observe roughly a 40-fold improvement in state        ticular, the state can be “grafted” into a surface code,
+infidelity, relative to state-injection, corresponding to an    favorable because of its high threshold, matching-based
+upper bound of 1(1) × 10−4 error, after discarding in-          decoders, and well-studied dropout schemes [2, 11–14].
+stances with detected errors in logical state preparation
+and measurement. About 8% of data is retained in this              Here, we study the state injection, the cultivation (i.e.
+case, which includes two extra rounds of cultivation and        phase-kickback) step, and grafting to a surface code, us-
+three quantum error correction (QEC) cycles. This state-        ing a Willow processor with qubits arranged in a square
+of-the-art fidelity is similar to recent demonstrations in      lattice (Fig. 1(b), see [SI] for specifications). We imple-
+trapped ions [5, 20], while retaining the faster speeds af-     ment the superdense color code cycle, adapted to exper-
+forded by superconducting circuits. Finally, to adapt our       imental constraints following Ref. [16]. Throughout this
+cultivated magic states into a resource for our quantum         work, we fine-tune our control calibration using reinforce-
+computer, we graft a magic state into a distance-5 sur-         ment learning [36], optimizing our control parameters by
+face code. Code-switching the state from a color code to        minimizing the number of error detection events in the
+a surface code tests the cultivation protocol beyond the        QEC circuit. We inject the logical qubit into the X/Z
+practical computational limits of previous theory work          plane and cultivate the state |T ⟩ ≡ e−iπσ̂y /8 |0⟩ specifi-
+[1], which simulates Clifford circuits at code distances        cally (differing from the standard e−iπσ̂z /8 |+⟩ state by a
+larger than three. More importantly, grafting also begins       transversal ĤZY ). This allows for tomography measure-
+the experimental treatment of transferring high-fidelity        ments in the X and Z basis, which correspond to the
+magic states into larger codes [34, 35] and establishes the     stabilizers of the color code, reducing the likelihood of
+viability of using cultivated magic states in leading QEC       state mis-characterization from coherent noise (see [SI]
+architectures.                                                  for details). During logical state tomography, the same
+   In short, magic state cultivation comprises a fault-         calibration parameters are used for both axis measure-
+tolerant measurement of the logical qubit along the X =         ments.
+                                                                                                                                                                              3
+
+
+
+                     A                                  inject
+                                                                                 z             B                                                  z
+                                                                                     z=x              HL        X                                        z=x
+                                                                                 θ              ρin        T               T
+                                                                                                                               †
+                                                                                                                                   ψ               π/4
+
+                                       ρ                                                                                                                       H = T† X T
+                                                                                      x                                            1→ T                    x
+                                                                                                           +               X
+                                                                                                                                   1→ T                        T = e-iσyπ/8
+                                                                                                               cultivate
+
+                     C        HL               Fold X
+                                                                ×10
+                                                                                                                                          HL mapped to X
+                      1       ρ            2            T
+                                                                            3              4                        5                      6               7
+                                                    +           +
+                          ρ   ρ    ρ           T        T           T
+                                                    +           +                                                                                                    M
+                          ρ   ρ    ρ           T        T           T
+
+
+                      14      ψ            13               †               12             11                       10                     9               8
+                                                        T
+                                                    M           M
+                       ψ      ψ    ψ        T
+                                                †
+                                                        T
+                                                            †       †
+                                                                    T
+                                                    M           M                                                                                                    +
+                       ψ      ψ    ψ        T
+                                                †       †
+                                                        T           T
+                                                                        †
+
+
+
+                              HL                                                                                                               Unfold
+
+
+FIG. 1. Fundamentals of magic state cultivation. A, We begin cultivation in a distance-3 color code (data qubits in
+yellow, helper qubits in red, blue, and green) [16]. The color code patch sits a larger grid of transmon qubits [32] of a Willow
+processor [11]. A state injection protocol prepares a noisy logical state ρ, including the color code stabilizers. B, High-level
+circuit for cultivation, where we projectively measure the operator ĤL on an input state ρin [1, 33]. Quantum gates map the
+operator ĤL into an X-basis measurement on the helper qubit, where post selecting for a +1 measurement results in a higher
+fidelity magic state |ψ⟩ = |T ⟩, projected along the desired axis. C, Detailed circuit for cultivation. Colored rings around qubits
+represent quantum operators (cyan: Ĥ, red: X̂) that are transformed by the quantum gates. The logical observable (ĤL in step
+1) is folded down to a single measurement (step 7), while flag detectors check for errors (flags, step 13). The circuit reverses
+(steps 8-13) to recover the color code stabilizers.
+
+
+       II.   CULTIVATING A MAGIC STATE                                                                     data). We attribute this improvement to the refinement
+                                                                                                           of the logical state performed by the cultivation step.
+   We begin by comparing the logical state components                                                         We again post select the data for no detection events,
+before and after the cultivation step, characterized with                                                  including the phase-kickback measurement, which filters
+logical state tomography (Fig. 2(a)). For state injection,                                                 the injected logical state for the desired |T ⟩ state. As
+we design a circuit which efficiently expands an arbitrary                                                 expected, the data retainment rate is maximized at θ =
+state of a single physical qubit into the logical qubit in                                                 π/4, when encoding the state that cultivation screens for.
+a distance-3 color code, while also preparing all six color                                                Conversely, at the orthogonal state θ = 5π/4, very little
+code stabilizers [SI]. We sweep over the full range of polar                                               data is retained as cultivation removes most of it, the
+θ values to understand the dependence of each circuit’s                                                    remainder of which we attribute to gate errors. Both the
+behavior on an arbitrary logical state |θ⟩ ≡ e−iθσ̂y /2 |0⟩                                                data retainment rate and state tomography curves are
+(in practice, to prepare |T ⟩, we would always set θ =                                                     in approximate agreement with state vector simulations
+π/4). As expected, the logical state traverses the logical                                                 including a simple depolarizing SI1000 noise model [37]
+Bloch sphere as we vary θ (Fig. 2(b), red crosses).                                                        with a noise strength p = 3.0 × 10−3 (see [SI] for details).
+   Motivated by the broader context of implementing                                                           We do not report a state fidelity at this stage. Fore-
+magic state factories described above, we use post se-                                                     most, a large number of measurements (∼ 108 shots)
+lection to only retain the shots of the data in which no                                                   would be required to resolve errors of ∼ 10−4 within the
+events were observed in all of the circuit detectors. For                                                  projection noise. Also, post selected transversal tomog-
+the injection case (Fig. 2(b)), we retain 76(3)% of the                                                    raphy can overestimate the logical state purity in the
+data (Fig. 2(d), red crosses), largely independent of θ be-                                                presence of coherent noise (see SI). For example, there
+cause the detectors are independent of the logical qubit                                                   exist pure states which appear with a Bloch vector norm
+state.                                                                                                     greater than one, even with perfect measurement and un-
+   Next, we include the cultivation step to our circuit                                                    limited statistics [SI]. While Pauli twirling of the noise
+(Fig. 2(a)). We observe that the logical components fol-                                                   may render the estimated state physical, in practice,
+low the logical X = Z line, even for θ ̸= π/4, because our                                                 twirling must be approximated.
+ĤL eigenvalue measurement for cultivation is projective.                                                     By definition, the cultivation circuit consists of a fault-
+Moreover, the state components we measure are closer                                                       tolerant measurement along the magic state axis. To pre-
+to |T ⟩ with cultivation (Fig. 2(c), cyan diamonds), than                                                  cisely measure an upper bound on the |T ⟩ state error in
+without it (Fig. 2(c), red line, elliptical fit to the injection                                           a single, self-consistent measurement, we use cultivation
+                                                                                                                                                     4
+
+
+
+                                            z                                       z
+                     A                           z=x                                                             z=x
+                                                                                                                                         M
+                                            θ                                           π/4                                          M       M
+                                                                                †                                                M       M
+                                 |ψ
+                                                            T               T                                                                    M
+                                                    x                                                             x                  M       M
+                                                            +               X                                                    M       M       M
+
+                              inject θ                          cultivate                                                    Tomography
+
+                     B                                                              C
+
+
+
+
+                                          Injection only
+                                          Cultivation
+                                          Simulation
+
+
+                                                                                    D
+
+
+
+
+                                                                                          Data retainment rate
+                                                                                                                             T
+
+
+
+
+                                                                                                                       Polar angle θ injected
+
+
+FIG. 2. Cultivating a magic state. A, Circuit for (b, c, d). A state |θ⟩ ≡ e−iθσ̂y /2 |0⟩ is first injected into the X/Z plane
+(left Bloch sphere, red arrow). Then the cultivation circuit projects the state to the X = Z line (right Bloch sphere, red arrow),
+and reduces the state error (red clouds). B, Resulting tomography measurements. Red crosses, without state cultivation. Cyan
+diamonds: with cultivation, we observe that the state is collapsed to the magic state axis (grey dashed line). Grey circles: state
+vector simulations, assuming a depolarizing noise model following SI1000 [37, 38] with noise strength p = 3.0 × 10−3 . C, Same
+data as in B, focused on the |T ⟩ state region. The cultivated state reaches closer to the desired |T ⟩ state (gold star) than the
+injected state (red curve, fit to an ellipse), which we attribute to state refinement from the cultivation step. Error bars are one
+standard deviation, assuming a Gaussian approximation of the binomial distribution. D, Data retainment rates, averaged over
+the X and Z tomography measurements. Cultivation adds a filter for the |T ⟩ state, so the retainment rates of the cultivation
+data and simulation show a sinusoidal dependence on θ, maximized at θ = π/4.
+
+
+itself as a measurement device in a “kickback tomogra-                 ing KT, we are able to resolve an upper bound of the |T ⟩
+phy” (KT) approach. The circuit is shown in Fig. 3(a).                 state error of ϵ ∼ 10−4 within an uncertainty of σ ∼ ϵ
+First, state injection, a QEC cycle, and a first cultiva-              using O(104 ) measurements, as opposed to O(108 ) as re-
+tion round prepares a magic state for characterization.                quired for standard tomography. This difference enables
+Then, the subsequent rounds of cultivation and QEC cy-                 rapid infidelity estimates in practice.
+cles enact a fault-tolerant measurement along the |T ⟩ axis               We start by validating KT as a metrology tool, by
+component to upper-bound the prepared state infidelity.                studying the logical error of the circuit when injecting an
+   To maintain a fault distance of three, two cultivation              arbitrary state on the X/Z plane, removing the cultiva-
+circuits and idling circuits are needed for tomography.                tion round, but still measuring the |T ⟩ component using
+Intuitively, the final cultivation round acts as a “check”             KT. We again sweep the injected polar angle θ and mea-
+of the previous one, while the idling cycles provide op-               sure the logical error of the total circuit and the postse-
+portunities for measurements of the color code stabilizers,            lection rate (Fig. 3(b, d), red crosses), again filtering the
+maintaining fault tolerance.                                           data for no detection events in the entire circuit. As ex-
+   The benefits of KT are twofold. First, since the mea-               pected, the logical error probability is sinusoidal with θ,
+surements are along the desired state axis, it enables fi-             minimized when at θ = π/4 (corresponding to |T ⟩), and
+delity measurements in a single circuit, avoiding inconsis-            maximized at the orthogonal state with θ = 5π/4. With-
+tency issues discussed above in the presence of coherent               out cultivation, any error on the physical qubit used for
+noise. Second, KT reduces the projection noise compared                state injection will result in a logical error. Subsequently,
+to standard tomography: measuring along the prepared                   the logical error probability when injecting θ = π/4 is
+state also results in measurement averages close to zero,              4.4(2) × 10−3 , similar to our physical qubit gate errors
+reducing the variance in the binomial distribution. Us-                [SI]. The postselection rate is constant with θ, since the
+                                                                                                                                                                                                         5
+
+                     A
+                                                                                                      †                            †                                           †
+                                                                 inject θ    QEC     T                T   QEC      T           T       QEC      T                          T       QEC
+                                                                             cycle                        cycle                        cycle                                       cycle
+                                                                                     +            X                +           X                +                          X                 check
+                                                                                                                                                                                           stabilizers
+                                                                                          cultivate                  cultivate                 cultivate
+                                                                 State preparation       (prepare)                  (measure)                  (check)                     Kickback tomography
+
+                     B                                                                                                                                   C
+                                                                                     T
+
+
+
+
+                                                                                                                                                    Logical error prob.
+
+
+
+
+                     Logical error probability (total circuit)
+                                                                                                                                                         D                                 θ
+                                                                       40x
+
+
+
+
+                                                                                                                                                    Data retainment rate
+                                                                                                  Injection only (with sinusoidal fit)
+                                                                                                  Cultivation without QEC cycles
+                                                                                                  Cultivation with QEC cycles
+                                                                                                  Cultivation with QEC cycles (sim)
+
+
+
+                                                                        0
+                                                                                                 Polar angle θ injected                                                                    θ
+
+
+FIG. 3. Kickback tomography (KT). A, We prepare a |T ⟩ state (green box), then implement KT (brown box): subsequent
+rounds of cultivation self-consistently measure the |T ⟩ state in a single circuit that mitigates projection noise. The color code
+stabilizers are measured at the end for additional error detection (here we arbitrarily choose the X̂ stabilizers). B, Logical error
+of the entire circuit as a function of the injected angle θ. Red crosses: state preparation with injection only. Cyan diamonds:
+adding cultivation to the state preparation step, the logical error at |T ⟩ improves by about a factor of 40. Grey circles: state
+vector simulation including an SI1000 depolarizing noise model [37] with noise strength p = 2.3 × 10−3 . Blue circles: removing
+the QEC cycles from the circuit, the logical error worsens drastically, showing the significance of the underlying color code. C,
+Additional data with more statistics, focused on the θ = π/4 region of practical interest. D, Postselection rate as function of
+the injected angle.
+
+
+detectors in this circuit do not depend on the logical qubit                                                              remove the QEC cycles, we remove the quantum error
+state.                                                                                                                    detection framework that upholds the fault distance of
+   Adding cultivation to the state preparation circuit, we                                                                magic state cultivation. In particular, with only one op-
+observe an improvement on the logical error probability                                                                   portunity for stabilizer measurements (at the very end),
+by about a factor of 40. Close to the |T ⟩ state injection                                                                there are single error events that can cause a logical er-
+at θ = π/4, the logical error probability of the full circuit                                                             ror. In this case, removing the QEC cycles makes the
+hovers between 1 × 10−4 and 2 × 10−4 (Fig. 3(b, c), cyan                                                                  error about 100 times worse (blue dots, Fig. 3(b)). The
+diamonds). This error probability is well below the error                                                                 color code is effective: adding four QEC cycles, each with
+of each of the 216 physical two-qubit gates in the circuit,                                                               30 two-qubit gates and 6 measurements, improves logical
+as well as its 54 measurements [SI]. Filtering for any de-                                                                performance by about a factor of 100.
+tection events in the entire circuit, the data retainment
+rate is maximized again at 8% at θ = π/4, and minimized
+at θ = 5π/4 (Fig. 3(d)). These results are in agreement                                                                            III.    GRAFTING TO A SURFACE CODE
+with state vector simulations of the circuit, as shown in
+Fig. 3(b, c), grey dots, which simulate the cultivation cir-                                                                 The surface code boasts a high threshold, matchable
+cuit with a simple SI1000 depolarizing noise model [37]                                                                   decoders, and well-developed dropout approaches [2, 11–
+with a noise strength p = 2.3 × 10−3 . The difference in                                                                  14], but the color code supports cultivation through its
+the device noise strength p compared to that of Fig. 2 is                                                                 transversal single-qubit Clifford gates [1]. We demon-
+likely due to changes in optimal qubit frequencies and the                                                                strate end-to-end compatibility of our magic states with
+distinct control calibrations, while device drift results in                                                              the surface code, by grafting our magic states into a
+logical error variation on the order of 1×10−4 over about                                                                 distance-5 encoding compatible with the surface code for
+an hour [SI].                                                                                                             subsequent lattice surgery (Fig. 4(b)) [1, 30, 34, 35]. In
+   The cultivation circuit does not perform a measure-                                                                    a small code, the high error per QEC cycle following cul-
+ment of the color code stabilizers. Therefore, when we                                                                    tivation engulfs any magic state fidelity improvements
+                                                                                                                                                    6
+
+                     A                                     †
+                                                                                                                                   N -1
+                            inject θ   T               T            QEC cycle (extend)               QEC cycle (grafted)
+                                       +               X                                                              QEC           Tomography
+                                           cultivate
+                                                                         Rz   Rz   Rz   Rz
+                                                                                                                      cycle
+                                                                              Rz   Rz   Rz
+                                                State
+                                           preparation                             Rz   Rz
+
+
+
+                     B                                         Rx
+                                                                         Rx   Rx   Rx   Rx
+
+
+                                                                    Rx   Rx   Rx   Rx   Rx                                               Graft to
+                                                                                                                                    surface code
+
+
+                                                                                                                    Injection only, N = 2
+                                                                                                                    Simulation, injection, N = 2
+                                                                                                                    Cultivation, N = 2
+                                                                                                                    Cultivation, N = 3
+
+
+                                                                                                C
+
+
+
+
+                                                                                             Data retainment rate
+
+
+
+
+                                                                                                                          Polar angle θ injected
+
+
+
+FIG. 4. Grafting from a color code to a surface code. A, We prepare a state in our distance-3 color code (left qubit
+layout) and then expand to a larger code using additional qubits in an extension cycle (central qubit layout). The extension
+cycle also changes the pairs of data and measure qubits we exchange (black arrows), for compatibility between our d = 3
+color code geometry and the stabilizers in [1]. For a total of N cycles in the larger grid, we subsequently run N − 1 cycles
+in the grafted code, at which point all the surface code stabilizers are prepared (right-most qubit layout). The state is then
+characterized with logical state tomography. B, Logical tomography results. Red crosses: the injection-only state preparation
+results traverse a circle, as expected. Grey points: state vector simulations of the injection-only circuit, over all 54 qubits.
+Cyan and dark cyan diamonds: adding cultivation to state preparation, the states are projected toward the Z = X line (see
+[SI] for simulations), for N = 2 and N = 3. C, Data retainment rate as a function of θ. See text for details on post selection.
+
+
+from cultivation [1], so the state must escape into a larger                          We demonstrate grafting by characterizing the logical
+code.                                                                              qubit components in the grafted code, with and with-
+   We transition from the color code into the larger                               out cultivation as part of the state preparation step
+grafted code in two steps (Fig. 4(a), see [SI] for the full                        (Fig. 4(a), green box). We begin by injecting |θ⟩, running
+circuit). First, a single cycle shifts our original color                          one extension cycle and one cycle in the grafted code, and
+code to an alternate geometry compatible with the sur-                             finally performing tomography. Sweeping θ, we observe
+face code stabilizers described in [1], while simultane-                           a circle on the logical Bloch sphere in the XZ plane, as
+ously preparing the stabilizers in the surface code region                         expected (Fig. 4(b), red crosses). State vector simula-
+(Fig. 4(a), QEC cycle (extend)). The data qubits intro-                            tions across all 54 qubits, again using SI1000 [37] with
+duced in the surface code region are initialized into the                          p = 2.3 × 10−3 , are shown in Fig. 4(b, c), grey points
+basis that maximizes the number of detectors in this ini-                          (see [SI] for simulation details). The difference between
+tial cycle, as shown in the central qubit layout. To idle in                       the experiment and simulation may be due to population
+the larger grid for a total of N cycles, we then run N − 1                         leakage, which is not included in our noise model [SI], or
+cycles in this grafted code. In implementation, d − 1                              from the variability in physical qubit performance.
+cycles would be needed before switching to a matchable                                Next, we graft a cultivated magic state into the sur-
+code, beyond the scope of this work.                                               face code, by adding the cultivation step before grafting
+   For consistency with Figs. 2 and 3, we post select for                          (Fig. 4(b, c), cyan diamonds). These results test magic
+no detection events on the state preparation detectors                             state cultivation beyond the Pauli approximations of [1]
+before grafting. The grafted code is not matchable, as                             and confirm that cultivated magic states may be trans-
+it contains stabilizers similar to the color code as well                          ferred to larger codes. The state becomes compressed
+as surface code (Fig. 4(a), qubit grids), so we decode the                         along the |T ⟩ axis, similar to Fig. 2 (see [SI] for sim-
+resulting data with Tesseract, a most likely error decoder                         ulations). In this case, the data does not extend past
+using the A∗ search technique [39].                                                the origin of the Bloch sphere towards the orthogonal
+                                                                                                                              7
+
+state. We attribute this to the different logical error            ther study into decoders for the grafted code [39, 40], and
+mechanisms that can occur when the circuit structure               implementation of a matchable code following grafting as
+is changed, and the effect is reproduced in simulations            in [1].
+[SI]. The spread from the Z = X may be due to time-                   Our results also highlight that experimental quantum
+correlated phase noise in the circuit, and is a topic for          error correction research has utility for understanding
+future study. As expected, the distance to the surface             logical circuits. While standard logical state tomogra-
+of the Bloch sphere at the |T ⟩ state is about the same            phy confirms that cultivation entails a strong, projective
+as the injection-only case, since both are limited by the          measurement of Ĥ, we find that to quantify our state per-
+idle error in the d = 5 grafted code (for a full memory            formance rigorously, we need to develop and implement
+experiment in this code, see [SI]).                                additional quantum error correction techniques. Specifi-
+   Adding a cycle of the grafted code (Fig. 4(c), dark             cally, by using the fault tolerance of the cultivation step
+cyan diamonds) moves the state closer to the origin of the         and stabilizer checks in the superdense color code cycle,
+Bloch sphere, because of the finite error per cycle. While         we can arrive at a precise lower bound on the magic state
+the data retainment rate should be independent of N for            fidelity. Moreover, a standard approximation in QEC
+our post selection strategy (see [SI] for simulations), we         theoretical studies is to replace non-Clifford states with
+observe a 10% difference in data retainment rates around           Pauli states, for computational speed. Our work demon-
+θ = π/4 for the N = 2 and N = 3 experiments. This                  strates that experimental QEC research can study these
+difference could be due to flux transients in our circuit,         assumptions, as exemplified by grafting magic states into
+or drift in the optimal calibration parameters over time           the d = 5 surface code, extending beyond the simulations
+(see [SI]). Overall, our grafting results show a proof-of-         of [1]. Ultimately, these findings transform magic state
+principle demonstration of non-Clifford state escape into          cultivation from a theoretical study into an experimental
+an advantageous code.                                              reality, providing a practical route to universal logic in
+                                                                   superconducting processors.
+                                                                      Acknowledgments and contributions. E.R. con-
+       IV.    CONCLUSION AND OUTLOOK                               structed the circuits, performed the experiments, simula-
+                                                                   tions, and analyses. C.G. provided mentorship on circuit
+   Our experiment establishes magic state cultivation as           construction and the cultivation process. E.R. and C.G.
+a low-cost technique for generating high-fidelity magic            designed the kickback tomography protocol and the in-
+states. Looking ahead, as the processor noise strength p           jection circuit. K.J.S. conceived the study and directed
+[37] improves, the magic state infidelity should drastically       the research. A. Bourassa, G.R., N.L., and A.M. pro-
+scale as p3 . For example, improving the noise strength            vided feedback and experimental support throughout the
+by a factor of two should result in |T ⟩ state infidelity up-      project. The Google Quantum AI team sponsored the
+per bounds of ∼ 2 × 10−5 [SI], approaching relevance for           project, designed and fabricated the device, built and
+some applications [23–26] while using only a distance-3            maintained the cryogenic and control systems, provided
+code for the cultivation step. Beyond device and log-              software infrastructure, performed the initial bring up of
+ical state performance improvements, future directions             the device, and provided relevant guidance.
+include real-time implementation of |T ⟩ gates, grafting              Data availability.            Data is available at
+into larger distances to support high state fidelites, fur-        https://doi.org/10.5281/zenodo.17872003
+
+
+
+
+ [1] C. Gidney, N. Shutty, and C. Jones, Magic state cultiva-           arXiv:2506.14688 [quant-ph].
+     tion: growing T states as cheap as CNOT gates (2024),          [6] R. S. Gupta, N. Sundaresan, T. Alexander, C. J. Wood,
+     arXiv:2409.17595 [quant-ph].                                       S. T. Merkel, M. B. Healy, M. Hillenbrand, T. Jochym-
+ [2] S. Bravyi and A. Kitaev, Universal Quantum Computa-                O’Connor, J. R. Wootton, T. J. Yoder, A. W. Cross,
+     tion with ideal Clifford gates and noisy ancillas, Physical        M. Takita, and B. J. Brown, Encoding a magic state with
+     Review A 71, 022316 (2005), arXiv:quant-ph/0403025.                beyond break-even fidelity, Nature 625, 259 (2024).
+ [3] A. Kubica and M. E. Beverland, Universal transversal           [7] D. Bluvstein, A. A. Geim, S. H. Li, S. J. Evered,
+     gates with color codes: A simplified approach, Physical            J. P. B. Ataides, G. Baranes, A. Gu, T. Manovitz,
+     Review A 91, 032330 (2015).                                        M. Xu, M. Kalinowski, S. Majidy, C. Kokail, N. Maskara,
+ [4] L. Postler, S. Heuben, I. Pogorelov, M. Rispler, T. Feld-          E. C. Trapp, L. M. Stewart, S. Hollerith, H. Zhou,
+     ker, M. Meth, C. D. Marciniak, R. Stricker, M. Ring-               M. J. Gullans, S. F. Yelin, M. Greiner, V. Vuletic,
+     bauer, R. Blatt, P. Schindler, M. Müller, and T. Monz,            M. Cain, and M. D. Lukin, Architectural mechanisms
+     Demonstration of fault-tolerant universal quantum gate             of a universal fault-tolerant quantum computer (2025),
+     operations, Nature 605, 675 (2022).                                arXiv:2506.20661 [quant-ph].
+ [5] S. Dasu, S. Burton, K. Mayer, D. Amaro, J. A. Ger-             [8] Google Quantum AI and Collaborators, Observation of
+     ber, K. Gilmore, D. Gresh, D. DelVento, A. C. Potter,              constructive interference at the edge of quantum ergod-
+     and D. Hayes, Breaking even with magic: demonstra-                 icity, Nature 646, 825 (2025).
+     tion of a high-fidelity logical non-Clifford gate (2025),      [9] A. Morvan, S. Boixo, et al., Phase transitions in random
+                                                                                                                               8
+
+     circuit sampling, Nature 634, 328 (2024).                         arXiv:2510.10967 [quant-ph].
+[10] S. Ebadi, A. Keesling, M. Cain, T. T. Wang, H. Levine,       [26] A. Kan and B. Symons, Resource-optimized fault-
+     D. Bluvstein, G. Semeghini, A. Omran, J.-G. Liu,                  tolerant simulation of the Fermi-Hubbard model and
+     R. Samajdar, X.-Z. Luo, B. Nash, X. Gao, B. Barak,                high-temperature superconductor models, npj Quantum
+     E. Farhi, S. Sachdev, N. Gemelke, L. Zhou, S. Choi,               Information 11, 138 (2025), arXiv:2411.02160 [quant-ph].
+     H. Pichler, S.-T. Wang, M. Greiner, V. Vuletić, and M. D.   [27] A. M. Dalzell, S. McArdle, M. Berta, P. Bienias, C.-
+     Lukin, Quantum optimization of maximum independent                F. Chen, A. Gilyén, C. T. Hann, M. J. Kastoryano,
+     set using Rydberg atom arrays, Science 376, 1209 (2022).          E. T. Khabiboulline, A. Kubica, G. Salton, S. Wang,
+[11] Google Quantum AI and Collaborators, Quantum error                and F. G. S. L. Brandão, Quantum algorithms: A sur-
+     correction below the surface code threshold, Nature 638,          vey of applications and end-to-end complexities (2025)
+     920 (2025).                                                       arXiv:2310.03011 [quant-ph].
+[12] A. G. Fowler, M. Mariantoni, J. M. Martinis, and A. N.       [28] Z.-H. Chen, M.-C. Chen, C.-Y. Lu, and J.-W. Pan,
+     Cleland, Surface codes: Towards practical large-scale             Efficient Magic State Cultivation on RP2 (2025),
+     quantum computation, Physical Review A 86, 032324                 arXiv:2503.18657 [quant-ph].
+     (2012).                                                      [29] Y. Hirano, R. Toshio, T. Itogawa, and K. Fujii, Effi-
+[13] A. Eickbusch, A. Morvan, et al., Demonstration of dy-             cient magic state cultivation with lattice surgery (2025),
+     namic surface codes, Nature Physics , 1 (2025).                   arXiv:2510.24615 [quant-ph].
+[14] D. M. Debroy, M. McEwen, C. Gidney, N. Shutty, and           [30] S. Heußen and J. Hilder, Efficient fault-tolerant code
+     A. Zalcman, LUCI in the Surface Code with Dropouts                switching via one-way transversal CNOT gates, Quan-
+     (2025), arXiv:2410.14891 [quant-ph].                              tum 9, 1846 (2025), arXiv:2409.13465 [quant-ph].
+[15] H. Bombı́n, Gauge color codes: optimal transversal gates     [31] Y. Vaknin, S. Jacoby, A. Grimsmo, and A. Retzker,
+     and gauge fixing in topological stabilizer codes, New             Efficient Magic State Cultivation on the Surface Code
+     Journal of Physics 17, 083002 (2015).                             (2025), arXiv:2502.01743 [quant-ph].
+[16] N. Lacroix, A. Bourassa, K. J. Satzinger, et al., Scaling    [32] J. Koch, T. M. Yu, J. Gambetta, A. A. Houck, D. I.
+     and logic in the colour code on a superconducting quan-           Schuster, J. Majer, A. Blais, M. H. Devoret, S. M. Girvin,
+     tum processor, Nature 645, 614 (2025).                            and R. J. Schoelkopf, Charge-insensitive qubit design de-
+[17] S.-H. Lee, F. Thomsen, N. Fazio, B. J. Brown, and S. D.           rived from the Cooper pair box, Physical Review A 76,
+     Bartlett, Low-Overhead Magic State Distillation with              042319 (2007).
+     Color Codes, PRX Quantum 6, 030317 (2025).                   [33] C. Chamberland and K. Noh, Very low overhead fault-
+[18] C. Gidney and C. Jones, New circuits and an open source           tolerant magic state preparation using redundant ancilla
+     decoder for the color code (2023), arXiv:2312.08813               encoding and flag qubits, npj Quantum Information 6,
+     [quant-ph].                                                       91 (2020).
+[19] P. S. Rodriguez, S. H. Cantú, et al., Experimental          [34] I. Pogorelov, F. Butt, L. Postler, C. D. Marciniak,
+     Demonstration of Logical Magic State Distillation, Na-            P. Schindler, M. Müller, and T. Monz, Experimental
+     ture 645, 620 (2025), arXiv:2412.15165 [quant-ph].                fault-tolerant code switching (2024), arXiv:2403.13732
+[20] L. Daguerre, R. Blume-Kohout, N. C. Brown, D. Hayes,              [quant-ph].
+     and I. H. Kim, Experimental Demonstration of High-           [35] F. Butt, Fault-Tolerant Code-Switching Protocols for
+     Fidelity Logical Magic States from Code Switching,                Near-Term Quantum Processors, PRX Quantum 5,
+     Physical Review X 15, 041008 (2025).                              10.1103/PRXQuantum.5.020345 (2024).
+[21] Y. Ye, T. He, H.-L. Huang, Z. Wei, Y. Zhang, Y. Zhao,        [36] V. Sivak, A. Morvan, P. Klimov, et al., Reinforcement
+     D. Wu, Q. Zhu, H. Guan, S. Cao, F. Chen, T.-H. Chung,             Learning Control of Quantum Error Correction (2025),
+     H. Deng, D. Fan, M. Gong, C. Guo, S. Guo, L. Han,                 arXiv:2511.08493 [quant-ph].
+     N. Li, S. Li, Y. Li, F. Liang, J. Lin, H. Qian, H. Rong,     [37] C. Gidney, M. Newman, A. Fowler, and M. Broughton,
+     H. Su, S. Wang, Y. Wu, Y. Xu, C. Ying, J. Yu, C. Zha,             A Fault-Tolerant Honeycomb Memory, Quantum 5, 605
+     K. Zhang, Y.-H. Huo, C.-Y. Lu, C.-Z. Peng, X. Zhu,                (2021), arXiv:2108.10457 [quant-ph].
+     and J.-W. Pan, Logical Magic State Preparation with          [38] J. Marshall and D. Kafri, Incoherent approximation of
+     Fidelity beyond the Distillation Threshold on a Super-            leakage in quantum error correction, Physical Review Ap-
+     conducting Quantum Processor, Physical Review Letters             plied 23, 054025 (2025).
+     131, 210603 (2023).                                          [39] L. A. Beni, O. Higgott, and N. Shutty, Tesseract: A
+[22] C. Gidney, How to factor 2048 bit RSA integers with               Search-Based Decoder for Quantum Error Correction
+     less than a million noisy qubits (2025), arXiv:2505.15917         (2025), arXiv:2503.10988 [quant-ph].
+     [quant-ph].                                                  [40] J. Bausch, A. W. Senior, F. J. H. Heras, T. Edlich,
+[23] G. H. Low, R. King, D. W. Berry, Q. Han, A. E. De-                A. Davies, M. Newman, C. Jones, K. Satzinger, M. Y.
+     Prince, A. F. White, R. Babbush, R. D. Somma, and                 Niu, S. Blackwell, G. Holland, D. Kafri, J. Atalaya,
+     N. C. Rubin, Fast Quantum Simulation of Electronic                C. Gidney, D. Hassabis, S. Boixo, H. Neven, and P. Kohli,
+     Structure by Spectral Amplification, Physical Review X            Learning high-accuracy error decoding for quantum pro-
+     15, 041016 (2025).                                                cessors, Nature 635, 834 (2024).
+[24] R. Babbush, R. King, S. Boixo, W. Huggins, T. Khattar,       [41] S. Aaronson and D. Gottesman, Improved simulation of
+     G. H. Low, J. R. McClean, T. O’Brien, and N. C. Rubin,            stabilizer circuits, Phys. Rev. A 70, 052328 (2004).
+     The Grand Challenge of Quantum Applications (2025),          [42] T. E. O’Brien, B. Tarasinski, and L. DiCarlo, Density-
+     arXiv:2511.09124 [quant-ph].                                      matrix simulation of small surface codes under current
+[25] T. Khattar, N. Shutty, C. Gidney, A. Zalcman, N. Yosri,           and projected experimental noise, npj Quantum Infor-
+     D. Maslov, R. Babbush, and S. P. Jordan, Verifiable               mation 3, 39 (2017).
+     Quantum Advantage via Optimized DQI Circuits (2025),         [43] J. Marshall and D. Kafri, Incoherent approximation of
+                                                                 9
+
+     leakage in quantum error correction, Phys. Rev. Appl.
+     23, 054025 (2025).
+[44] Suppressing quantum errors by scaling a surface code log-
+     ical qubit, Nature 614, 676 (2023).
+[45] S. Bravyi and D. Gosset, Improved classical simulation
+     of quantum circuits dominated by Clifford gates, Phys.
+     Rev. Lett. 116, 250501 (2016).
+[46] S. Bravyi, D. Browne, P. Calpin, E. Campbell, D. Gosset,
+     and M. Howard, Simulation of quantum circuits by low-
+     rank stabilizer decompositions, Quantum 3, 181 (2019),
+     1808.00128.
+[47] D. Fattal, T. S. Cubitt, Y. Yamamoto, S. Bravyi, and
+     I. L. Chuang, Entanglement in the stabilizer formalism,
+     quant-ph/0406168 (2004), [unpublished].
+[48] M. Hein, W. Dür, J. Eisert, R. Raussendorf, M. Van den
+     Nest, and H.-J. Briegel, Entanglement in graph sates
+     and its applications, in Quant. Comp., Algorithms. and
+     Chaos: Proc. Int. School Physics ”Enrico Fermi”, Vol.
+     162 (Amsterdam, 2005) pp. 115–218.
+[49] Google Quantum AI, Suppressing quantum errors by
+     scaling a surface code logical qubit, Nature 614, 676
+     (2023).
+    Supplemental material to “Magic state cultivation on a superconducting quantum processor”
+
+
+
+
+                                                   CONTENTS
+
+
+   I. Introduction                                                                                                 2
+
+  II. Cultivating a magic state                                                                                    3
+
+ III. Grafting to a surface code                                                                                   5
+
+ IV. Conclusion and outlook                                                                                        7
+
+      References                                                                                                   7
+
+  V. Willow device properties                                                                                     10
+
+ VI. Additional description of magic state cultivation                                                            11
+
+VII. Explicit circuits                                                                                            12
+
+VIII. Reinforcement learning calibration                                                                          12
+
+ IX. Unphysical expectations and post selected logical tomography                                                 14
+
+  X. Effects of coherent noise                                                                                    16
+     A. Logical state tomography in the presence of low frequency noise - simulations                             16
+     B. Magic state performance with and without echos - experimental data                                        18
+
+ XI. State vector simulation methods                                                                              19
+     A. kraus-sim                                                                                                 20
+     B. Restricted-rank quantum trajectory simulator                                                              21
+        1. State representation used by qevol                                                                     22
+        2. Canonical local entanglement form                                                                      22
+        3. Local tableau construction                                                                             23
+     C. Trimming the coefficient list                                                                             24
+
+XII. Validating kickback tomography                                                                               24
+
+XIII. Kickback tomography with interleaved QEC cycles                                                             25
+
+XIV. Memory experiment in the grafted code                                                                        25
+
+
+
+                                     V.    WILLOW DEVICE PROPERTIES
+
+
+   Our work is performed on a Willow processor [11], which contains 105 tunable transmon qubits in a square lattice,
+coupled by tunable transmon couplers. The specifications for device performance are similar to Ref [11]. We plot the
+device single-qubit parameters below in Fig. S5, and the cumulative distributions in Fig. S6. We include qubits that
+were active during the grafting experiment in Fig. 4 of the main text, the largest qubit lattice of this work. The CZ
+two-qubit gate interaction frequencies (the midpoint frequencies of the qubits during the gate) and CZ fidelities are
+shown in Fig. S7. Cumulative distributions for those are shown in Fig. S8. Readout and reset parameters are shown
+in Fig. S9. These parameters are taken from the experiment shown in Fig. 2 of the main text.
+                                                                                                                                                                      11
+
+     a                 Qubit frequency [GHz]                   b                 Qubit f10 - f21 [MHz]             c          Maximum qubit frequency [GHz]
+   3                               0.000.00
+                                   6.22 6.51                                               0.000.00
+                                                                                            201 196                                            0.000.00
+                                                                                                                                               6.72 6.71
+   4                      0.000.000.000.00
+                          6.57 6.72 6.46 6.35                                    0.000.000.000.00
+                                                                                  196 192 196 198                                     0.000.000.000.00
+                                                                                                                                      6.69 6.76 6.67 6.69
+   5       0.000.000.000.000.000.000.000.000.00
+           6.51 6.44 6.49 6.26 6.5 6.43 6.3 6.69 6.38              0.000.000.000.000.000.000.000.000.00
+                                                                    196 194 193 200 196 199 195 196 194                0.000.000.000.000.000.000.000.000.00
+                                                                                                                       6.73 6.6 6.71 6.83 6.68 6.78 6.66 6.88 6.72
+
+           0.000.000.000.000.000.000.000.000.00
+           6.54 6.56 6.54 6.11 6.74 6.62 6.19 6.65 6.36            0.000.000.000.000.000.000.000.000.00
+                                                                    196 197 195 192 189 195 196 196 197                0.000.000.000.000.000.000.000.000.00
+                                                                                                                       6.63 6.66 6.66 6.76 6.79 6.7 6.67 6.71 6.88
+row
+ 7 6       0.000.000.000.000.000.000.000.000.000.00
+           6.27 6.44 6.67 6.41 6.7 6.22 6.17 6.27 6.55 6.29        0.000.000.000.000.000.000.000.000.000.00
+                                                                    198 198 194 199 196 194 195 191 194 197            0.000.000.000.000.000.000.000.000.000.00
+                                                                                                                       6.64 6.68 6.71 6.73 6.77 6.65 6.84 6.89 6.85 6.8
+   8                 0.000.000.000.000.000.000.000.00
+                     6.05 6.62 6.52 6.09 6.32 6.46 6.34 6.69                0.000.000.000.000.000.000.000.00
+                                                                             200 195 202 196 201 196 195 194                     0.000.000.000.000.000.000.000.00
+                                                                                                                                 6.71 6.75 6.7 6.81 6.73 6.82 6.75 6.85
+   9                 0.000.000.000.000.000.00
+                     6.58 6.19 6.07 6.23 6.62 6.44                          0.000.000.000.000.000.00
+                                                                             196 199 198 196 194 193                             0.000.000.000.000.000.00
+                                                                                                                                  6.6 6.66 6.81 6.74 6.67 6.77
+
+                               0.000.000.000.00
+                               6.54 6.68 6.55 6.46                                     0.000.000.000.00
+                                                                                        196 189 195 195                                    0.000.000.000.00
+                                                                                                                                           6.69 6.71 6.77 6.81
+   11 10                       0.000.00
+                               6.73 6.64                                               0.000.00
+                                                                                        194 194                                            0.000.00
+                                                                                                                                           6.76 6.79
+
+
+
+
+     d                      Qubit T1 [µs]                      e                    Qubit T2 [µs]                  f          Single qubit gate error (x 10 4)
+   3                            0.000.00
+                                  96 109                                                 0.000.00
+                                                                                          65 72                                               0.000.00
+                                                                                                                                               5.6 3.9
+   4                   0.000.000.000.00
+                        96 40    112 82                                         0.000.000.000.00
+                                                                                 84 63    77 75                                     0.000.000.000.00
+                                                                                                                                     4.7 6.9   9.6 15
+   5       0.000.000.000.000.000.000.000.000.00
+            105 62 105 81    98 70 92 98 71                        0.000.000.000.000.000.000.000.000.00
+                                                                    91 45 64 29 104       35 38 70 63                  0.000.000.000.000.000.000.000.000.00
+                                                                                                                        2.5 49 3.2 6.4 6.3     11 18 3.8 9.5
+
+           0.000.000.000.000.000.000.000.000.00
+             85 95 54 71     96 96 66 89 94                        0.000.000.000.000.000.000.000.000.00
+                                                                    95 110 77 27 101      113 41 112 65                0.000.000.000.000.000.000.000.000.00
+                                                                                                                        10 8.3 4.1 17 3.4       3   6 15 9.2
+row
+ 7 6       0.000.000.000.000.000.000.000.000.000.00
+             97 88 97 88 81       32 62 88 86 89                   0.000.000.000.000.000.000.000.000.000.00
+                                                                    86 58 94 62 84        39 19 28 75 65               0.000.000.000.000.000.000.000.000.000.00
+                                                                                                                        2.7 3 2.7 2.8 3.4      13 8.1 31 4.4 4.3
+   8               0.000.000.000.000.000.000.000.00
+                    53  95  104  102  93 91 102 93                         0.000.000.000.000.000.000.000.00
+                                                                             35  70   83  53 19 40 70 81                       0.000.000.000.000.000.000.000.00
+                                                                                                                                16   11   3.8  4.1 8.9 4.9 6.2 9.6
+   9               0.000.000.000.000.000.00
+                    86 98 27      89 84 87                                 0.000.000.000.000.000.00
+                                                                            105 59 26     63 65 60                             0.000.000.000.000.000.00
+                                                                                                                                5.8 5.7 23     4.5 4.1 17
+
+                           0.000.000.000.00
+                             61 61    85 87                                         0.000.000.000.00
+                                                                                      56 59   60 51                                      0.000.000.000.00
+                                                                                                                                          30 8.3   3.2 42
+   11 10                   0.000.00
+                             98   94                                                0.000.00
+                                                                                     107  64                                             0.000.00
+                                                                                                                                          7.1  3.8
+
+            2    3    4    5    6 7 8           9 10 11             2   3    4     5    6 7 8            9 10 11        2    3    4    5    6 7 8           9 10 11
+                               column                                                  column                                              column
+
+FIG. S5. Single-qubit specifications. The qubits are frequency-tunable; performance numbers are specific to the indicated
+operating frequencies for Fig. 4 of the main text. The coherence T2 is from a CPMG experiment. Single-qubit gate error is
+from Clifford randomized benchmarking (including both π and π/2 rotations), and we report “average” error. The single-qubit
+gates all had duration 35 ns.
+
+
+
+
+                           VI.      ADDITIONAL DESCRIPTION OF MAGIC STATE CULTIVATION
+
+
+
+   Cultivation includes a fault-tolerant measurement along the magic state axis, with post selection on the desired
+result. The conditional, logical ĤL gate as required for phase kickback occurs through a decomposition of the
+transversal ĤL gate into physical T̂ ≡ e−iσ̂y π/8 and conditional X̂ (CNOT) operations. First, T̂ gates are applied to
+every data qubit. This causes the processor to temporarily leave the color code, as the state is no longer an eigenstate
+of the stabilizers following the T̂ gates. Then, a conditional X̂ is performed by folding the joint parity of the data
+qubits’ X̂ component down to a single qubit, which is measured (Fig. S10(d), circuit up to first Mx ). To restore the
+color code stabilizers, the process is time reversed, which simultaneously acts as a second measurement of the logical
+X̂ component (Fig. S10(d), second Mx ), as well as adds flag checks to catch additional errors. The second observable
+and flag checks are crucial for achieving fault tolerance; to follow how they work within the circuit, see Fig. S11,
+which highlights how the relevant operators translate into measurements. Because the code stabilizers are ultimately
+maintained through this process (Fig. S10(e)), errors on physical qubits can also be detected and post selected with
+subsequent stabilizer measurements. Finally, after post selection on the measurement results for the desired |T ⟩ state,
+the “cultivation” step is complete, and the state becomes “cultivated.” This fault-tolerant “cultivation” of the logical
+observable extends the fault distance of the entire circuit to three, meaning specific chains of three physical qubit
+errors are required to result in a logical error (as opposed to state injection which generally has a fault distance of
+one, where single errors on the injection qubit propagate out to logical errors).
+                                                                                                                                                        12
+
+        a                                           b                                                     c
+       1.0                                         1.0                                                   1.0
+
+       0.8                                         0.8                                                   0.8
+
+       0.6                                         0.6                                                   0.6
+ECDF                                        ECDF                                                  ECDF
+       0.4                                         0.4                                                   0.4
+
+       0.2                                         0.2                                                   0.2
+
+       0.0                                         0.0                                                   0.0
+              6.2        6.4      6.6                          190            195           200                6.6          6.7          6.8       6.9
+               Qubit frequency [GHz]                                  Qubit f10 - f21 [MHz]                          Maximum qubit frequency [GHz]
+        d                                           e                                                      f
+       1.0                                         1.0                                                   1.0
+
+       0.8                                         0.8                                                   0.8
+
+       0.6                                         0.6                                                   0.6
+ECDF                                        ECDF                                                  ECDF
+       0.4                                         0.4                                                   0.4
+
+       0.2                                         0.2                                                   0.2
+
+       0.0                                         0.0                                                   0.0
+             40     60       80     100                   20         40     60       80     100                                   10
+                                                                                                                                    1
+                   Qubit T1 [µs]                                          Qubit T2 [µs]                              Single qubit gate error (x 10 4)
+
+
+FIG. S6. Empirical cumulative distribution functions (EDCF) of single-qubit specifications. Median values are shown with
+black dashed lines.
+
+
+                                                   VII.        EXPLICIT CIRCUITS
+
+  Here, we attach crumble links for the explicit circuits used for each element reported in the main text. Detectors
+are included in the circuit and shown as small colored squares in the dots. For the crumble manual, see here (use
+keyboard “e” to move forward and “q” to move back through the circuit). Circuits were constructed using STIM. To
+access the STIM circuit, click “Show Import/Export.” In the following links, we include an example stabilizer and/or
+observable component for illustrative purposes.
+    • State injection circuit
+    • Cultivation circuit
+    • Grafting - adapt to new code
+    • Grafting - idling in new code
+  For complete circuits we ran for each figure, see
+    • Figure 2: cultivation, cyan curve
+    • Figure 3: kickback tomography, cyan curve
+    • Figure 4: grafting, N = 2, with cultivation, cyan curve
+
+
+                               VIII.      REINFORCEMENT LEARNING CALIBRATION
+
+  We use reinforcement learning (RL) control framework introduced in Ref. [36] as a final step in our calibration
+protocol. This framework tunes the control parameters with an objective to minimize the rate of error detection
+                                                                                                                                                                                            13
+
+      a                            Interaction frequency [GHz]                                            b                                CZ error (x 10 3)
+                                                                                                  6.7                                                                                      6
+   3                                                 0.006.570.00                                                                                    0.003.60.00
+                                                      6.53   6.43                                                                                     6.1   1.6
+   4                                0.006.620.006.600.006.450.00                                  6.6                                0.001.90.002.30.003.50.00                             5
+                                       6.41   6.61    6.38   6.22                                                                     1.9      1.5    2.1      0
+   5        0.006.170.006.540.006.560.006.140.006.350.006.370.006.530.006.540.00                                0.00 0 0.00 0 0.00 2 0.002.60.001.60.000.770.000.770.003.70.00
+            6.46    6.24    6.34       6.20   6.63    6.54   6.45    6.72    6.24                 6.5            1.2     0     1.8    2.1     0.67    1     1.9    0.41    1.9
+                                                                                                                                                                                           4
+   6        0.006.420.006.410.006.240.006.250.006.610.006.410.006.460.006.560.00                                0.000.970.00 3 0.003.80.003.60.002.60.003.30.003.20.001.40.00
+            6.47    6.40    6.37       6.21   6.65    6.32   6.28    6.53    6.45                                0.9    2.1    3.1     2       1.4    1.5   4.4     0      1.1
+row         0.006.350.006.550.006.520.006.350.006.560.006.290.006.150.006.480.006.520.00          6.4           0.001.70.001.60.00 2 0.002.60.002.40.004.10.000.560.001.60.002.40.00
+ 7                                                                                                                                                                                         3
+                            6.32       6.43   6.57    6.17   6.26    6.57    6.24    6.71                                      1.9    0.55     2.1    4.7   2.8     2.2    3         1.3
+   8                       0.006.260.006.620.006.420.006.050.006.680.006.380.006.210.00           6.3                         0.000.550.000.30.00 3 0.00 3 0.00 5 0.001.90.004.80.00
+                            6.09       6.18   6.28    6.13   6.46    6.56                                                     0.88    1.4      1.5    3.5   1.9     4.8                    2
+   9                       0.006.150.006.130.006.110.006.480.006.530.00                                                       0.003.30.000.480.000.450.003.40.000.820.00
+                                              6.51    6.58   6.64    6.40                         6.2                                         0.95    2.7   1.6     0
+   10                                         0.006.580.006.600.006.590.00                                                                    0.00 0 0.003.20.00 0 0.00                    1
+                                              6.51    6.55                                                                                      0     1.8
+   11                                         0.006.620.00                                        6.1                                         0.002.10.00
+                                                                                                                                                                                           0
+             2       3       4          5      6    7          8      9      10       11                            2   3       4      5       6    7          8    9      10        11
+                                               column                                                                                          column
+
+FIG. S7. Two-qubit CZ gate specifications on our device, for the control parameters used in Fig. 4 of the main text. The CZ
+gates all had duration 35 ns.
+
+
+      a                                                                                                   b
+      1.0                                                                                                 1.0
+
+
+
+      0.8                                                                                                 0.8
+
+
+
+      0.6                                                                                                 0.6
+
+row                                                                                                ECDF
+      0.4                                                                                                 0.4
+
+
+
+      0.2                                                                                                 0.2
+
+
+
+      0.0                                                                                                 0.0
+                    6.1          6.2          6.3       6.4     6.5                 6.6     6.7                 0              2               4             6                   8         10
+                                        Interaction frequency [GHz]                                                                           CZ error (x 10 3)
+
+
+FIG. S8. Empirical cumulative distribution functions (EDCF) of CZ gate specifications. Median values are shown with black
+dashed lines.
+
+
+events. The optimized control parameters are the same as in Supplementary Material Section II of Ref.[36]. For the
+kickback tomography data in Fig. 3 of the main text where an error of ∼ 1×10−4 is observed, we find an improvement
+in the error detection rate (EDR) by about 30% on average, as shown in Fig. S12. Training occurs over about 4 hours
+immediately before the main text data is taken. In Fig. S13, we show the difference in performance when adding
+the RL control technique on top of the traditional calibration stack. We compare the logical error probability for the
+full circuit using kickback tomography, as well as the data retainment rates. Both metrics are improved by about an
+order of magnitude by the RL agent.
+                                                                                                                                                                             14
+
+     a            Bare resonator frequency [GHz]               b                  Ringdown time [ns]                   c        Resonator-qubit coupling efficiency [%]
+   3                               0.000.00
+                                   4.46 4.43                                               0.000.00
+                                                                                            18  22                                                    0.000.00
+                                                                                                                                                       4.2 4.3
+   4                      0.000.000.000.00
+                          4.53 4.50 4.47 4.49                                     0.000.000.000.00
+                                                                                   22 17 16 19                                              0.000.000.000.00
+                                                                                                                                             4.1 4.3 4.3 4.2
+   5       0.000.000.000.000.000.000.000.000.00
+           4.62 4.59 4.57 4.54 4.51 4.53 4.50 4.43 4.44            0.000.000.000.000.000.000.000.000.00
+                                                                    13 12 15 24     18 17 19 22 24                         0.000.000.000.000.000.000.000.000.00
+                                                                                                                            4.3 4.2 4.2 4.3 4.2 4.3 4.2 4.2 4.2
+
+           0.000.000.000.000.000.000.000.000.00
+           4.63 4.61 4.58 4.55 4.57 4.54 4.47 4.48 4.50            0.000.000.000.000.000.000.000.000.00
+                                                                     9 14 19 18     14 19 18 19 16                         0.000.000.000.000.000.000.000.000.00
+                                                                                                                            4.3 4.4 4.2 4.5 4.2 4.2 4.4 4.3 4.3
+row
+ 7 6       0.000.000.000.000.000.000.000.000.000.00
+           4.65 4.62 4.59 4.60 4.58 4.51 4.52 4.54 4.47 4.44       0.000.000.000.000.000.000.000.000.000.00
+                                                                    14 11 11 14 17      17 12 17 23 14                     0.000.000.000.000.000.000.000.000.000.00
+                                                                                                                            4.4 4.3 4.2 4.2 4.2 4.3 4.3 4.4 4.3 4.3
+   8                 0.000.000.000.000.000.000.000.00
+                     4.65 4.62 4.55 4.57 4.58 4.51 4.48 4.50                 0.000.000.000.000.000.000.000.00
+                                                                              18 14 19 20     17 22 17 19                             0.000.000.000.000.000.000.000.00
+                                                                                                                                       4.3 4.2 4.3 4.3 4.4 4.4 4.3 4.3
+   9                 0.000.000.000.000.000.00
+                     4.66 4.59 4.60 4.62 4.55 4.52                           0.000.000.000.000.000.00
+                                                                              13 15 15 10 20 14                                       0.000.000.000.000.000.00
+                                                                                                                                       4.3 4.3 4.4 4.5 4.3 4.4
+
+                               0.000.000.000.00
+                               4.66 4.59 4.56 4.58                                     0.000.000.000.00
+                                                                                        20 15   15 17                                          0.000.000.000.00
+                                                                                                                                                4.3 4.8 4.5 4.2
+   11 10                       0.000.00
+                               4.63 4.60                                               0.000.00
+                                                                                        16   6                                                 0.000.00
+                                                                                                                                                4.3 4.4
+
+
+
+     d               Measurement efficiency [%]                e        Qubit frequency during readout [GHz]           f              Readout pulse length [ns]
+   3                               0.000.00
+                                    27  30                                                 0.000.00
+                                                                                           5.89 5.73                                                  0.000.00
+                                                                                                                                                       355 375
+   4                      0.000.000.000.00
+                           20 21   26 26                                          0.000.000.000.00
+                                                                                  6.39 5.78 6.02 5.79                                       0.000.000.000.00
+                                                                                                                                             315 385 200 415
+   5       0.000.000.000.000.000.000.000.000.00
+            30 30 28 17     27 27 23 26 26                         0.000.000.000.000.000.000.000.000.00
+                                                                   6.26 5.63 5.98 5.82 5.66 5.7 5.76 5.89 5.96             0.000.000.000.000.000.000.000.000.00
+                                                                                                                            415 455 140 345 405 430 150 335 365
+
+           0.000.000.000.000.000.000.000.000.00
+            21 20 21 25     28 34 28 27 26                         0.000.000.000.000.000.000.000.000.00
+                                                                   5.61 6.12 5.72 6.36 5.73 6.2 5.86 6.34 5.72             0.000.000.000.000.000.000.000.000.00
+                                                                                                                            465 405 355 310 400 365 405 365 390
+row
+ 7 6       0.000.000.000.000.000.000.000.000.000.00
+            19 19 27 25 25 29 28 25 26 22                          0.000.000.000.000.000.000.000.000.000.00
+                                                                   6.18 5.77 6.31 5.82 6.06 5.62 6.27 5.89 5.78 5.85       0.000.000.000.000.000.000.000.000.000.00
+                                                                                                                            385 405 380 430 385 435 390 390 360 405
+   8                 0.000.000.000.000.000.000.000.00
+                      27 28 26 25     26 24 23 28                            0.000.000.000.000.000.000.000.00
+                                                                             5.87 6.16 5.71 5.93 5.72 6.16 6.2 6.24                 0.000.000.000.000.000.000.000.00
+                                                                                                                                     425 385 375 360  370 305 390 370
+   9                 0.000.000.000.000.000.00
+                      29 30 26    23 28 26                                   0.000.000.000.000.000.00
+                                                                             6.24 5.8 5.77 5.61 6.08 5.79                           0.000.000.000.000.000.00
+                                                                                                                                     360 395 395  430 365 405
+
+                               0.000.000.000.00
+                                29 23   23 22                                          0.000.000.000.00
+                                                                                       5.67 6.39 5.72 5.67                                   0.000.000.000.00
+                                                                                                                                              470 250 435 395
+   11 10                       0.000.00
+                                23  23                                                 0.000.00
+                                                                                       6.32 5.76                                             0.000.00
+                                                                                                                                              365 465
+
+
+
+     g               Readout pulse power [dBm]                 h          Maximum mean photon number                   i                   Avg readout error [%]
+   3                               0.000.00
+                                   -126 -130                                               0.000.00
+                                                                                            7.6 3.5                                                   0.000.00
+                                                                                                                                                       1.8 0.6
+   4                      0.000.000.000.00
+                          -122 -127 -121 -128                                     0.000.000.000.00
+                                                                                   24 6    21 4.3                                           0.000.000.000.00
+                                                                                                                                             1.5 1.4 0.6 1.1
+   5       0.000.000.000.000.000.000.000.000.00
+           -125 -131 -122 -129 -130 -129 -124 -127 -125            0.000.000.000.000.000.000.000.000.00
+                                                                    8.5 1.8 17 4.1 2.5 3 12 8.2 11                         0.000.000.000.000.000.000.000.000.00
+                                                                                                                            0.5 0.7 0.5 0.8 0.7 0.6 0.9 0.8 0.6
+
+           0.000.000.000.000.000.000.000.000.00
+           -130 -128 -130 -125 -131 -126 -128 -122 -130            0.000.000.000.000.000.000.000.000.00
+                                                                    1.9 4.5 2.8 13 2.4   9 4.7 19 3.2                      0.000.000.000.000.000.000.000.000.00
+                                                                                                                            0.6 1.7 1.3 0.9 0.8 0.7 0.8 0.5 1.8
+row
+ 7 6       0.000.000.000.000.000.000.000.000.000.00
+           -126 -130 -124 -130 -127 -132 -124 -129 -129 -125       0.000.000.000.000.000.000.000.000.000.00
+                                                                    7.7 2.7 11 2.5 6.7  1.7 13 3.8 3.8 8.4                 0.000.000.000.000.000.000.000.000.000.00
+                                                                                                                            1.0 0.8 0.9 0.9 0.7 1.0 0.9 0.9 0.9 0.7
+   8                 0.000.000.000.000.000.000.000.00
+                     -130 -126 -131 -128 -130 -126 -122 -125                 0.000.000.000.000.000.000.000.00
+                                                                              2.7 7.4 2.2 5   2.5 9.6 19 12                           0.000.000.000.000.000.000.000.00
+                                                                                                                                       0.8 0.6 1.4 0.8 2.2 1.0 0.5 0.7
+   9                 0.000.000.000.000.000.00
+                     -127 -131 -131 -132 -126 -130                           0.000.000.000.000.000.00
+                                                                              6.8 2.2 2.2 1.2 7.2 2.9                                 0.000.000.000.000.000.00
+                                                                                                                                       0.7 0.7 1.0 0.9 0.7 0.8
+
+                               0.000.000.000.00
+                               -131 -118 -131 -130                                     0.000.000.000.00
+                                                                                        1.4 43 2.1 2.8                                            0.000.000.000.00
+                                                                                                                                                   0.7 1.5 0.7 0.5
+   11 10                       0.000.00
+                               -124 -129                                               0.000.00
+                                                                                        14  2.4                                                   0.000.00
+                                                                                                                                                   0.5 0.7
+
+            2    3    4    5    6 7 8           9 10 11             2    3    4    5    6 7 8           9 10 11             2     3    4      5    6 7 8           9 10 11
+                               column                                                  column                                                     column
+
+FIG. S9. Readout performance specifications. Qubits and control parameters correspond to the ones used in Fig. 4 of the main
+text.
+
+
+           IX.       UNPHYSICAL EXPECTATIONS AND POST SELECTED LOGICAL TOMOGRAPHY
+
+
+   In this section, we discuss the main reason we do not report a state fidelity using the data in Fig. 2 of the main
+text: post selected logical state tomography may overestimate fidelity in the presence of coherent noise.
+   The qubit state output by a process can be estimated by tomography; by separately sampling ⟨X⟩, ⟨Y ⟩, and ⟨Z⟩
+in order to derive a Bloch vector (⟨X⟩, ⟨Y ⟩, ⟨Z⟩). A well known downside of tomography is that the estimated Bloch
+vector can end up outside the Bloch sphere (⟨X⟩2 + ⟨Y ⟩2 + ⟨Z⟩2 > 1); it can produce an estimate that doesn’t
+correspond to a physical state.
+   In the ideal case, a non-physical estimate would be due to shot noise. In that case, the physical state could be
+                                                                                                                                 15
+
+                                (a)                                        (e)
+                                         (c) |ψ
+                                                       HZX
+                                               L                  Mx                                                Stabilizer
+                                            |+                                   Fold                  Fold†        Observable
+                                                  A                                                                 Flag
+
+                                                      cultivate                            |+
+                                                                                         Mx A
+                                                                  (d)
+                                                                  |d         T                                 T†
+                                (b)                                  1
+                                                                  |d         T                                 T†
+                                                                     2
+                                                                    ...            ...                   ...
+                                                                  |d         T                                 T†
+                                                                    7                    Mx
+                                         Measure qubit            |+                          |+
+                                                                       A                           A
+                                         Data qubit                                                            Mx
+
+
+
+
+FIG. S10. Details of magic state cultivation. (a) State injection in a color code. We swap data and measure qubit pairs (black
+arrows) to satisfy readout line constraints. (b) Patch of d=3 color code qubits on a Willow processor. (c) Phase kickback high
+level description, indicating the projective measurement of the logical Hadamard operator. (d) The conditional ĤL gate is
+decomposed into its transversal physical qubit gates (Ĥ ⊗7 , which is in turn decomposed into T̂ and X̂ gates using the identity
+Ĥ = T̂ X̂ T̂ † , where the X̂ is conditional on a helper qubit initialized in |+⟩. The conditional X̂ measurement is repeated in a
+“double-check” of the logical state component. (e) Graphical depiction of the logical observable and stabilizers in MSC during
+the cyan part of the circuit in (d). By repeating the logical state measurement in a time reverse of the first, the stabilizers
+(pink) return to their original value, where they may be used for subsequent QEC cycles. Additional flag detectors (purple)
+detect additional error mechanisms and constitute the second observable measurement, which together brings the fault distance
+of the circuit to three. For a detailed description of how the second observable measurement and flag checks work in the circuit,
+see Fig. S11.
+
+
+
+resolved by simply taking more shots. Unfortunately, there are also more insidious causes of apparent non-physicality.
+For example, it’s conceivable that calibration drift could happen to bias the state slightly towards the X axis while
+estimating ⟨X⟩ and slightly towards the Y axis while estimating ⟨Y ⟩ resulting in ⟨X⟩2 + ⟨Y ⟩2 > 1. Taking more shots
+may not resolve this issue (a better resolution in this case would be to interleave the shots being used for each of the
+three coordinate estimates). Another example, and the one we will be discussing here in more detail, is the possibility
+of systemic bias due to non-uniform post selection.
+   When a state is encoded into a quantum error correcting code, a natural thing to do in order to improve the
+tomography of that state is to discard shots where the error correcting code has indicated there’s a problem, as we
+do in the main text. For example, if a logical state is being measured transversally, the measurements will reveal not
+only the logical measurement result but also the values of some of the stabilizers of the code. If one of the stabilizers
+is in the wrong state, this suggests there was some sort of error during the tomography. A natural thing to do in
+that situation is to discard the shot. This especially makes sense in the context of cultivation, which unconditionally
+discards shots when stabilizer measurements are seen to be wrong (while the system is at a small code distance). We
+will refer to doing tomography on the subset of shots where all revealed stabilizers have the expected value as “post
+selected logical tomography”.
+   Consider the seven-qubit quantum state |TC ⟩ that corresponds to a distance-3 color code with its X and Z stabilizer
+generators in the +1 eigenbasis, and its logical qubit in the state |Tz ⟩ = 12 |0⟩ + eiπ/4 |1⟩ . Let Û be a single qubit
+operation that corresponds to the following actions: rotate −10◦ around the Z axis, then −10◦ around the X axis,
+then −10◦ around the Z axis. Let |Tf   C⟩ = U
+                                               ⊗7
+                                                  |TC ⟩ be the pure state produced by applying Û to each of the seven
+data qubits of the color code state. If we compute what happens during noiseless post selected logical tomography of
+|Tf
+  C ⟩, we find:
+    • The chance of keeping an X axis tomography shot is ≈ 82.0%.
+    • The chance of keeping a Y axis tomography shot is ≈ 94.7%.
+    • The chance of keeping a Z axis tomography shot is ≈ 100.0%.
+    • Within kept shots, ⟨X̂L ⟩kept ≈ 0.6530.
+    • Within kept shots, ⟨ŶL ⟩kept ≈ −0.7588.
+    • Within kept shots, ⟨ẐL ⟩kept ≈ 0.0072.
+   Note that X 2 + Y 2 ≈ 1.0016 > 1. A pure state |Tf
+                kept     kept                               C ⟩ undergoing noiseless tomography produced an expected
+                                                                                                                           16
+
+            A      HL            X
+                                     ×7
+                                             (no resets included)
+                       ρ                     T
+                                         +        +
+              ρ        ρ    ρ    T           T        T
+                                         +        +                                                         M
+              ρ        ρ    ρ    T           T        T
+
+
+
+                       ψ                     T
+                                              †
+
+                                         M        M
+              ψ        ψ    ψ    T
+                                     †
+                                             T
+                                              †       †
+                                                      T
+                                         M        M                                                         +
+              ψ        ψ    ψ    T
+                                     †
+                                             T
+                                              †       †
+                                                      T
+
+                                                                           ×3
+            Observable double-check                       HL mapped to X
+
+
+            B
+                       ρ                     T
+                                         +        +
+              ρ        ρ    ρ    T           T        T
+                                         +        +                                                         M
+              ρ        ρ    ρ    T           T        T
+
+
+
+                       ψ                     T
+                                              †
+
+                                         M        M
+              ψ        ψ    ψ    T
+                                     †
+                                             T
+                                              †       †
+                                                      T
+                                         M        M                                                         +
+              ψ        ψ    ψ    T
+                                     †
+                                             T
+                                              †       †
+                                                      T
+
+
+            Flag checks
+
+FIG. S11. Flag and double-check detectors in magic state cultivation. Colored outlines on the qubits represent operators being
+transformed by the gates of the circuit (cyan: Ĥ, red: X̂). Measurements are in the X basis. (a) The second observable
+measurement results at the final measurements in the circuit, just after the Ĥ operator is mapped to three X components on
+the flag qubits. (b) Because the cultivation circuit is time-symmetric, the measurements at the end are deterministic (in the
+absence of errors). This results in “flag detectors” which help to check if errors have occurred during cultivation. We follow
+the three flag checks through the circuit with different red and orange shading.
+
+
+result that is non-physical. Unfortunately, the existence of |Tf
+                                                               C ⟩ implies the existence of more problematic cases, where
+the error in the estimated state is small enough to go unnoticed but not small enough to be negligible, especially in
+the context of a high state fidelity. In this work, we bypass this problem by using kickback tomography. Note that in
+principle, this effect may be mitigated by Pauli twirling the noise throughout the circuit, turning the pure state into
+a mixed state. We do not take that approach here – Pauli twirling must be approximated, and reporting a fidelity
+would require a robust understanding of the coherent noise and Pauli twirling approximation requirements.
+
+
+                                                          X.   EFFECTS OF COHERENT NOISE
+
+                  A.       Logical state tomography in the presence of low frequency noise - simulations
+
+   When starting this project, we observed a non-physical norm in experiments when measuring cultivated magic states
+with logical state tomography. We attribute this to low-frequency phase noise in the circuit. Here, we approximate
+coherent phase noise in state vector simulations and show that indeed, non-physical norms are possible in this context.
+It is not surprising that coherent noise is playing a role in our experiments. Sources of such fixed detunings on the
+qubits could come from slow qubit frequency drift, residual magnetic fields from our control lines, or Stark shifts on
+the qubits through microwave crosstalk. Our cultivation circuit is especially sensitive to such noise sources, because
+for a significant fraction of the time, the data qubits are idling in an entangled state, giving ample opportunity for
+coherent phase accumulation. Intuitively, during the circuit, the stabilizers may be more sensitive to phase noise
+for one stabilizer quadrature (e.g. X) compared to the other (e.g. Z). Subsequent quantum error correction or post
+selection means that the final state of the logical qubit may be different depending on the tomography axis being
+measured, leading to inconsistent results and an apparent non-physical norm of the logical state when that noise is
+coherent. While Pauli twirling of the noise should render the tomography results physical (norm less than one), in
+                                                                                                                            17
+
+
+
+
+FIG. S12. Normalized error detection rate (EDR) as a function of the training epoch in the RL process. Normalization is done
+by computing the ratio of EDR achieved by the RL agent to the EDR at epoch 0 achieved with our traditional calibration
+stack.
+
+                                                  A
+
+
+
+
+                                            Logical error (total circuit)
+
+
+
+                                                  B
+
+
+
+
+                                            Data retainment rate
+
+
+
+
+FIG. S13. Logical error probability of the full circuit as measured via kickback tomography, and data retainment rate, with and
+without RL calibration. In our experiment, RL calibration was crucial for observing the magic state fidelity and post selection
+rates reported in the main text.
+
+
+practice twirling must be approximated. Because we want to rigorously measure high state fidelities, we did not trust
+our approximations of Pauli twirling for noise sources that are not yet fully characterized or understood, and instead
+developed kickback tomography for a single, self-consistent measurement.
+  For simulations, we first choose a random “detuning” for each qubit, drawn from a uniform distribution from
+−200 kHz to 200 kHz. Then, phases are added to each qubit at every gate layer, given by the gate layer duration (35
+ns, for both single qubit and two qubit gate layers) and its fixed detuning. (Note that no phases are added to data
+                                                                                                                            18
+
+
+A                                          B                                         C
+
+
+
+
+FIG. S14. State vector simulation results for circuits containing state injection, cultivation, and tomography (see Fig 2(a) of
+the main text). The simulations include an SI1000 depolarizing noise model (p = 3.0 × 10−3 ) as well as coherent phase errors
+applied to each qubit at every circuit layer. The coherent errors are given by a random, fixed detuning applied to each qubit,
+to simulate low-frequency phase noise. Detunings are drawn from a uniform random distribution from −200 to 200 kHz. We
+perform each simulation three times (color intensity), with three different sets of detunings, drawn from the uniform random
+distribution, that are consistent across panels A-C. (a) We inject in the XY plane and measure the X and Y stabilizers during
+tomography to reconstruct the state. No dynamical decoupling strategy is applied. (b) We inject in the XZ plane, using our
+injection circuit described in Sec. VII, and do not include any dynamical decoupling strategy. (c) Circuit used in the main
+text. Injection in the XZ plane, with echoing added to the circuit. We observe the least amount of distortion this way, but
+non-physical norms are still possible, as shown.
+
+
+qubits that idle during measure qubit readout and reset, as we assume that the dynamical decoupling we perform on
+the data qubits during that time nulls the phase accumulation; see Ref. [11] for details). This approximates circuit
+errors to first order in the phase noise, neglecting effects like pulse errors or gate distortions that could lead to bit flip
+errors or leakage. The detuning on each qubit is fixed for every run of our simulation, to approximate quasi-static noise
+(in future work, a more accurate simulation could change the detuning according to a 1/f spectrum, for example).
+   We run simulations of our cultivation circuit, again sweeping θ as in the cyan curve of Fig. 2(b) in the main text.
+We include an SI1000 Pauli noise model in addition to the coherent noise, with a noise strength p = 3.0 × 10−3 as is
+done for the simulations corresponding to the gray points. In Fig. S14, we show simulation results for three sets of
+random qubit detunings and for three circuit strategies.
+   First, as shown in Fig. S14(a), we inject in the XY plane instead of XZ plane, cultivate the e−iσ̂z π/8 |+⟩ state,
+and measure the X and Y stabilizers during tomography to reconstruct the logical state. Because of the different
+sensitivities of the X and Y stabilizers to coherent phase noise, the resulting state is asymmetric across the X = Y
+line. Additionally, non-physical norms are possible when injecting close to ϕ = π/4. We attribute both effects to the
+coherent phases added to the circuit.
+   In Fig. S14(b), we instead inject in the XZ plane, using our injection circuit described in Sec. VII. While the logical
+qubit collapses closer to the X = Z line, there are still deviations from it and a nonphysical norm is possible, both
+of which we again attribute to the coherent errors added to the circuit. As shown in the main text, Fig. 2(b), gray
+curve, both of these effects disappear when only simulating Pauli noise.
+   In Fig. S14(c), we again inject in the XZ plane our injection circuit described in Sec. VII. However, we also apply
+Pauli X̂ gates halfway between pairs of Hadamard gates on each qubit, to “echo” low frequency noise wherever
+possible. We adjust the circuit before each non-Clifford (T̂ ) layer to invert these echo gates and restore the Pauli
+frame, preserving the desired evolution. We observe that the state is collapsed to the X = Z line, implying that the
+phase noise has largely been mitigated. However, for some sets of detunings, non-physical norms can still be observed,
+as shown. This is why we do not quote a state fidelity using logical state tomography, and develop and implement
+kickback tomography instead.
+
+
+                    B.   Magic state performance with and without echos - experimental data
+
+  As discussed in Sec. X A, we add echos to the circuit by finding consecutive pairs of Hadamards on each qubit
+and applying a π pulse halfway between them. We study the difference in performance as measured in kickback
+                                                                                                                        19
+
+                                                A
+
+
+
+
+                                          Logical error (total circuit)
+
+
+
+                                                B
+
+
+
+
+                                          Data retainment rate
+
+
+
+
+FIG. S15. Logical error probability (full circuit) as measured via kickback tomography, and data retainment rates, with and
+without echos to filter coherent phase noise.
+
+
+tomography in Fig. S15. In both cases, RL calibration is performed on each circuit for about four hours. The results
+suggest that without echos, our performance is dominated by low-frequency phase noise.
+  To determine how much our state performance may be limited by coherent phase noise even with echoing, we
+performed additional simulations of kickback tomography, using the same random distribution for qubit detunings
+as in Sec. X A, i.e., uniform random distributed from -200 to 200 kHz (similar to our expected low frequency noise
+magnitude), and without any depolarizing noise. We found an upper bound of |T ⟩ state infidelity of order ∼ 10−5 ,
+well below our experimental results. This suggests that our magic state performance when using echoing is limited
+by gate error and decoherence, not quasi-static detunings.
+
+
+                                XI.   STATE VECTOR SIMULATION METHODS
+
+   In this section we discuss the numerical techniques used to simulate the magic state cultivation, kickback to-
+mography, and grafting experiments. These experiments are more challenging to simulate than quantum memory
+experiments because they involve T̂ gates. T̂ gate unitaries are not elements of the Clifford group and are therefore
+not compatible with standard Clifford simulation methods [41]. Instead, they require a “fully quantum” description
+of the system’s state vector as it propagates throughout the experimental circuit. For the distance-3 cultivation and
+kickback tomography experiments (Figs. 2 and 3), we used the kraus-sim quantum trajectories simulator. While the
+experiments used 12(14) measure, helper, and data qubits for Fig. 2(3), to speed up the simulation we implemented a
+modified Kraus operator reordering algorithm to ensure that, averaging over the circuit layers, 8.4(10.2) qubits were
+required in memory[42, 43]. This is described in Subsection XI A.
+   To simulate the distance-5 (54 qubit) grafting experiment, we used a different simulation technique. This technique
+was implemented in the simulator qevol, an extension of the Pauli+ simulator (described in ref. [44]) that maintains
+superpositions of stabilizer states. It is particularly amenable to simulations of these experiments in this work given
+the modest number of T̂ gates used. The simulator implementation is described in detail in Subsection XI B.
+                                                                                                                          20
+
+                                                      A.   kraus-sim
+
+   Here we discuss a numerical method to optimize the qubit-count overhead in a (noisy) circuit simulation, which is of
+particular relevance to quantum trajectories simulations which store the full state vector. The aim of the optimization
+is, given a particular circuit description as a sequence of quantum channels, to find an equivalent ordering of the
+operations, such that the number of qubits required to be kept in memory is minimized. Two orderings are equivalent
+if one can be transformed into the other through a sequence of swaps of consecutive commuting operations. In practice,
+we only swap operations which trivially commute, acting on disjoint qubits. This takes advantage of the observation
+that after measuring a qubit, it can be removed from the simulation, and only reintroduced later when it’s required.
+This is directly applicable to error correction simulations, where measure qubits are repeatedly measured and reset,
+allowing them to be periodically removed from memory. In fact, it is known that in the repetition and surface codes, it
+is possible to perform a simulation with at most one measure qubit in memory at any one time [42, 43]. In particular,
+for the rotated surface code this reduces the active qubit-count from 2d2 − 1 to d2 + 1. Though in general finding
+an optimal solution to this task appears to be a non-trivial problem, we can in practice make good progress using a
+heuristic optimization method.
+   In order to facilitate the removal and addition of qubit degrees of freedom from a circuit, we convert all measurement
+operations to destructive measurements followed by creative resets, which reduce or increase the qubit count by one,
+respectively. These are formally defined in [43], but can simply be thought of as operations with non-square Kraus
+operators, such as {⟨0|, ⟨1|} for a destructive measurement. Note that reset to either |0⟩ or |1⟩ can be conditioned
+on a prior measurement. However, in the setting of the relevant error correction circuits, a reset deterministically
+prepares the state |0⟩.
+   We define a noisy quantum circuit as a sequence of quantum channels (E1 , E2 , . . . , EN ), which are applied from left
+to right. This sequence is then decomposed into a directed acyclic graph (DAG) as follows: Each node j of the graph
+is associated with channel Ej . A directed edge j → k is assigned whenever, for j < k:
+     • There exists a qubit q acted on by both Ej , Ek
+     • There is no l such that j < l < k, where El acts on q.
+In particular, there is some qubit q, such that operation j will first act on it, followed directly by operation k. We call
+a node j ‘upstream’ of k, if there is a path from j to k in the DAG. We can observe that any ordering of the operations
+is physically equivalent, so long as the ordering implied by the above edges is conserved. In particular, this means we
+can freely add edges to the DAG (so long as it indeed remains a DAG) without breaking any causality constraints.
+Going the other way, a sequence of operations consistent with the DAG can be found by performing a topological
+sort. We show an example of a circuit and a DAG in Fig. S16. In the DAG, we have pruned the operations that are
+not measurements or resets for simplicity, but keep track of the implied causality (for the purposes of reordering, one
+only requires the DAG of resets/measurements).
+   Now, notice that one could solve the problem in question by brute force; given a valid ordering of measurements
+(the measurement order is consistent with the circuit DAG), it is simple to figure out the maximal number of qubits
+in memory at any one time. In particular, the first measurement in the ordering uniquely determines the requisite
+upstream reset operations to be included beforehand (in a valid ordering, the first measurement has no upstream
+measurements). After the measurement, one can remove the associated degree of freedom (qubit), and consider the
+second measurement, which requires including additional reset operations. One can go through the list of measure-
+ments, and construct the full circuit order, and thus count the number of qubits in memory at any one time. Doing
+this for all valid measurement orderings would result in the optimal circuit. Of course, this is infeasible, since for m
+measurements, there are m! measurement orders. Whilst many of these will not be valid orderings, the number of
+valid combinations is in most cases likely still prohibitive.
+   Instead, we consider a heuristic approach, where measurements are added greedily into the circuit. To begin with,
+we start with an empty list C, to be populated by the order of resets and measurements. We additionally keep track
+of M, as the set of measurements that are not yet included in C (initially M consists of all measurements). Then we
+repeatedly apply the following steps until all measurements have been placed:
+    1. Generate the subset M′ ⊆ M, such that M ∈ M′ has no upstream measurements in M. That is, M ∈ M′ has
+       no upstream measurements that still need to be included in the circuit.
+    2. Pick the element Mopt in M′ that introduces the fewest number of resets to the circuit, as determined by the
+       number of upstream resets of Mopt that are not already in C. Pick randomly in case of a tie. Append all (new)
+       upstream reset operations of Mopt to C, followed by Mopt itself. Remove Mopt from M.
+Due to the randomness of tie-breaking, it is often advantageous to run the above routine several times. To enforce the
+constraints imposed by the new ordering C, the relevant edges implied by C are added to the circuit DAG. Performing
+a topological sort will result in the optimized circuit.
+   When applied to Fig. S16, initially we have C = [] and M′ = [M0,1 , M0,3 ]. Note, the remaining 5 measurements are
+not included in M′ , since they all require at least one of M0,1 , M0,3 to be included first, as they are upstream. The first
+                                                                                                                        21
+
+
+                                  R0                                                              M0
+
+                                  R0,1                            M0,1   R0,1                     M1,1
+
+
+                                  R2                                                              M2
+
+                                  R0,3                            M0,3   R0,3                     M1,3
+
+
+                                  R4                                                               M4
+
+
+
+
+                                              R0                                       M0
+
+
+
+
+                                             R0,1          M0,1                 R1,1   M1,1
+
+
+
+
+                                              R2                                       M2
+
+
+
+
+                                             R0,3          M0,3                 R1,3   M1,3
+
+
+
+
+                                              R4                                       M4
+
+
+
+
+FIG. S16. (Top) Two QEC cycles of distance 3 repetition code circuit. (Bottom) Simplified DAG of only the reset/measurement
+operations.
+
+
+measurement added to C will be M0,3 , since it has only 3 upstream resets, in comparison to M0,1 which has 4. After
+this initial step, we have C = [R2 , R0,3 , R4 , M0,3 ], M′ = [M0,1 , M1,3 , M4 ]. As before, the remaining measurements
+(M0 , M1,1 , M2 ) are not included in M′ , as they all have M0,1 upstream. Next, M0,1 would be added, which requires
+two new qubits (from R0 , R0,1 ). In contrast, M1,3 and M4 would require three new qubits (R0 , R0,1 , R1,3 ). At this
+point, M′ consists of the final 5 measurements, as all of their upstream measurements have already been included in
+the circuit. Continuing this process, we arrive at the full order of resets/measurements (ties were broken arbitrarily):
+
+                      C = [R2 , R0,3 , R4 , M0,3 , R0 , R0,1 , M0,1 , R1,3 , M1,3 , M4 , R1,1 , M0 , M1,1 , M2 ].
+
+This requires at most 4 qubits to be kept in memory (directly after R0,1 ). In order to arrive at the full circuit order,
+one adds the above directed edges to the circuit DAG, to enforce the ordering (R2 → R0,3 → R4 → M0,3 → . . . ).
+Performing a topological sort of the new DAG will yield the qubit-count optimized circuit. We show results in Fig. S17
+for repetition and surface codes, which demonstrates significant savings for shallow circuits.
+
+
+                                 B.      Restricted-rank quantum trajectory simulator
+
+   For faster simulations, we have also used a restricted-rank quantum trajectory simulator called qevol. Unlike
+kraus sim which represents an n-qubit state vector Ψ in terms of 2n complex coefficients, qevol maintains an
+expansion in the basis of a stabilizer group that is in some sense optimal for the given state vector Ψ. At any time
+(and this is different from the stabilizer-state decomposition in Refs. 45 and 46), there is only one stabilizer group
+with n generators, so that a k-qubit Clifford unitary (which is implemented by transforming the basis) has complexity
+of order O(kn), independent of the number of coefficients in the decomposition. The same applies to an arbitrary
+k-qubit Pauli channel.
+   Other operations, like single-qubit measurements and reset operations, or general few-qubit channels, require that
+coefficients in the expansion be modified. To make the change as local as possible, a set of tableau generators is chosen
+so that only a few are supported on the qubits in question. This allows to define an auxiliary local representation of
+the original state which involves only a few qubits, and the channel be applied locally. After that, a new local tableau
+is chosen, for a near-optimal description of the modified state vector, and the global tableau operators are updated.
+As explained in more detail below, for an initial state with m non-zero coefficients and a channel acting on k qubits,
+                                                                                                                                                      22
+
+
+                          10                                                                                       d2 + 1
+                                                                                                       80
+                                                                                                                   d=3
+                           9                                                                           70          d=5
+                                                                                                                   d=7
+
+
+
+
+Max. # qubits in memory                                                      Max. # qubits in memory
+                           8                                                                           60          d=9
+
+                               d+1
+                           7   d=3                                                                     50
+                               d=5
+                           6   d=7                                                                     40
+                               d=9
+                           5                                                                           30
+
+                                                                                                       20
+                           4
+
+                                                                                                       10
+                           3
+                                2    4        6        8             10                                              2          4        6   8   10
+                                         Rounds                                                                                     Rounds
+
+
+FIG. S17. (Left) Optimized qubit count for repetition codes of varying code distances d, as a function of circuit depth (number
+of QEC cycles). (Right) Rotated surface code. We see in both cases, for deep enough circuits (≥ d − 1 cycles), the result tends
+to a single measure qubit, namely d + 1 and d2 + 1 respectively, but for short circuits, the requirements can be significantly
+less; a 1 cycles surface code only requires 2d + 1 qubits in memory.
+
+
+the complexity is O(kN 2 ) to update the tableau, and up to O(42k ) + O(N 22k ) for the local-basis operations, where
+N = max(n, m), and some additional logarithmic factors have been omitted.
+
+
+                                                  1.   State representation used by qevol
+
+  Internally, qevol maintains a Gottesman tableau[41], two sets of n commuting Hermitian n-qubit Pauli operators,
+stabilizer generators Gi and destabilizers Dj , 1 ≤ i, j ≤ n, such that Gi and Dj anticommute if and only if i = j.
+Explicitly, the state decomposition has the form,
+
+                                                       X                     X                               n
+                                                                                                             Y
+                                                  Ψ=           Cs Ds |S⟩ ≡                              Cs         Disi |S⟩ ,                     (1)
+                                                           s                            s                    i=1
+
+where the stabilizer state |S⟩ (defined up to an overall phase) is a joint +1 eigenstate of the stabilizer generators
+Gi (and the elements of the stabilizer group S ≡ ⟨G1 , G2 , . . . , Gn ⟩), and complex coefficients Cs are associated with
+the binary syndrome vectors s with components si ∈ {0, 1}, 1 ≤ i ≤ n. Generally, such an expansion contains 2n
+coefficients; in practice the number m of non-zero coefficients can be much smaller.
+  It is easy to verify that for any n-qubit Clifford unitary U , the state U Ψ, up to an overall phase, can be written
+in the form Eq. (1) with the same coefficients Cs , but transformed generators, Di → U Di U † , Gi → U Gi U † . In
+particular, when U is a Pauli operator, such a transformation reduces to a change of some signs. This implies that a
+k-qubit Clifford unitary or a Pauli channel can be implemented efficiently, with the complexity O(kn) [41].
+  A representation (Eq. 1) is not unique. Canonical operations modifying the set of generators but preserving
+commutation relations, the stabilizer group, and the state vector include:
+    • swap(i, j): swap generators and syndrome bits (Gi , Di , si ) and (Gj , Dj , sj );
+    • GG(i, j): Gi → Gi Gj , Dj → Dj Di , si → si + sj ;
+    • DG1(i): Di → −iDi Gi , and also Cs → iCs iff si = 1;
+    • DG2(i, j): Di → Di Gj , Dj → Dj Gi , and also Cs → −Cs iff si = sj = 1.
+These operations, each with complexity O(N ), preserve the magnitudes of the coefficients.
+
+
+                                                  2.   Canonical local entanglement form
+
+  Application of a quantum channel, a completely positive trace-preserving map acting on k qubits in a set A ⊂
+{1, 2, . . . , n}, starts with transforming the tableau to a canonical local entanglement (CLE) form. To simplify the
+presentation, take A = {1, 2, . . . , k}. Then, a CLE form is defined as follows:
+                                                                                                                         23
+
+    • The first k destabilizers of weight 1, Di = Pi ∈ {±Xi , ±Yi , ±Zi }, are supported on the corresponding qubits,
+      supp Di = {i}, i ∈ A, while the remaining destabilizers have no support on A, supp Dj ∩ A = ∅.
+    • Exactly k + p stabilizer generators should have any support in A, where 0 ≤ p ≤ k is the entropy of bipartite
+      entanglement[47] of the region A with its complement in the stabilizer state |S⟩. Further, the first k stabilizer
+      generators should commute with each other when punctured to A, Gi [A]Gj [A] = Gj [A]Gi [A], i, j ∈ A, while
+      each of the remaining p generators should anticommute with exactly one of the first k, Gi(j) [A]Gj+k [A] =
+      −Gj+k [A]Gi(j) [A], where 1 ≤ j ≤ p and the pivot index i(j) is a strictly increasing function of its argument j,
+      i : {1, . . . , p} → A.
+Here, Gj [A] is a k-qubit Pauli operator obtained from Gj by dropping all single-qubit factors outside A. Since each
+of Di = Pi , i ≤ k, anticommutes only with the corresponding Gi , these commutation relations imply that single-qubit
+Pauli operators along the diagonal are Gi [i] = Qi ̸∈ {I, Pi }, i ≤ k, off the diagonal Gi [j] ∈ {I, Pi }, j ̸= i ≤ k, while
+each of the operators Gk+j [A], j ≤ p, contains only one non-trivial term, Gk+i(j) [A] = ±Pj for j ≤ p. That is, the
+operators Gj [A], j ≤ k, generators of the local stabilizer group, are in a graph state form [48], up to a local Clifford
+transformation, while the operators Gj+k [A], j ≤ p, coincide with the destabilizers Di(j) , up to a sign.
+   Reduction to a CLE form is done with the help of canonical operations discussed in Sec. XI B 1; it is similar to the
+Gauss elimination algorithm. The corresponding complexity is O(N 2 ) per column, or O(kN 2 ) for a set of k qubits.
+
+
+
+                                               3.   Local tableau construction
+
+
+  Given the constructed CLE form of a tableau with k + p non-trivial rows Gi [A], we add p ancillary qubits and
+multiply the punctured generators Gi [A] by the corresponding X and Z operators to ensure commutativity. The
+operators Gi [B], where set B is the complement of A are also modified, to simplify bookkeeping:
+   1. Multiply every pivot row among the first k by a Z ancillary operator, to get local generators: Gi(j) [A]Z j , j ≤ p,
+      store Gi(j) [B]Z j . The remaining (non-pivot) rows are entirely supported on A and require no modification [47].
+   2. Multiply each of the p additional rows by an X ancillary operator, Gj+k [A]X j , store Gj+k [B]X j , j ≤ p.
+   3. Add destabilizer rows Dj+k = Z j formed by ancillary qubits only, j ≤ p.
+With this representation, a local decomposition of the state is readily constructed, by splitting the syndrome vectors
+s → s′ |s′′ , where s′ has only the syndrome bits corresponding to the first k + p stabilizer generators with a support
+on the qubits in A. The remaining syndrome bits are not affected by the transformation. An example of such a
+decomposition is shown in Fig. S18.
+
+                                      1234       12a        a34
+                                   G1 ZZZZ       ZZZ        ZZZ
+                                   G2 XX..       XX.         ..
+                                   G3 X.X.       X.X        XX.
+                                   G4 ..XX       ...         XX
+                                      ---- ----> --          --
+                                   D1 X...       X..        X..
+                                   D2 .Z..       .Z.        ...
+                                   D3 ..ZZ       ..Z        .ZZ
+                                   D4 ...Z       ...        ..Z
+FIG. S18. Example of a local tableau on qubits A = {1, 2} and an ancillary qubit a from a 4-qubit tableau in a CLE form.
+Top row shows qubit indices, rows labeled Gi and Di with 1 ≤ i ≤ 4, respectively, correspond to stabilizer generators and
+destabilizers.
+
+
+   After constructing a local tableau on k + p qubits, any state vector in the form (1) can be written as a density
+matrix ρ on k + p qubits, namely, the qubits in A and the p ancillary qubits added. The construction uses only the
+first k + p syndrome bits; the remaining syndrome bits are summed over. To apply an arbitrary two-qubit unitary
+operation, ρ → (U × I)ρ(U † × I), we (a) construct a unitary matrix transforming from the basis specified by the local
+tableau to the Z-basis on k + p qubits, (b) transform the basis vectors using only the first k + p bits of the syndrome,
+(c) apply the unitary U × Ip , (d) select new local stabilizer basis, (e) construct yet another unitary transforming
+from the Z-basis to the modified local tableau generators chosen, (f) transform the coefficients, dropping those whose
+magnitude is below certain cut-off ε, typically ε = 10−4 , and, finally, (g) update the global tableau by tracing out the
+ancillary qubits.
+                                                                                                                             24
+
+
+
+
+                         Logical error probability (total circuit)
+
+
+
+
+FIG. S19. Validating that the upper bound of the |T ⟩ state we measure with kickback tomography scales as the cube of the
+noise strength. We simulate the circuit in Fig. 3 (cyan curve) of the main text, measuring a cultivated |T ⟩ state with KT. We
+sweep the noise strength p of our SI1000 simulations and show that the extracted logical error probability scales as p3 . This
+is expected, because cultivation increases the fault distance of the state to three. The error bars represent the 68% confidence
+interval using a Clopper Pearson statistical test.
+
+
+
+                                                                              C.   Trimming the coefficient list
+
+
+  The number of non-zero coefficients may increase after a unitary or a CPTP map is applied. If the number of
+non-zero coefficients exceeds the desired maximum, the coefficient list is trimmed, by removing a sufficient number of
+the coefficients smallest in magnitude. In the present simulations this was not necessary, as the number of terms in
+the expansion (1) remained well below the set limit, mmax = 103 .
+
+
+
+
+                                                                     XII.   VALIDATING KICKBACK TOMOGRAPHY
+
+
+  In this section, we report additional discussion and simulations that validate kickback tomography (KT) as a
+metrological tool for measuring the lower bound on |T ⟩ state fidelities. In KT, the QEC cycles are crucial for detecting
+and post selecting against errors. Note that one could instead decode in a trade-off of performance for speed, beyond
+the scope of this work. In particular, the stabilizer measurements ensure that the noise can be described with a Pauli
+model, digitizing it as usual when running a QEC memory experiment. For example, suppose there was an under or
+over-rotation of the |T ⟩ gate in the first gate of the Ĥ = T̂ † X̂ T̂ implementation. Because cultivation comprises an
+implementation of the fault-tolerant, logical gate ĤL , this under or over-rotation would appear as a physical qubit
+gate error, which would then be caught by the stabilizer rounds. Chains of errors that are evaded by the stabilizers
+or cultivation detectors result in the logical error probability, which we report.
+   We also confirm that the upper bound in the |T ⟩ state error that we measure with KT scales as the cube of the noise
+strength, as expected since cultivation improves the fault distance of the magic state to three [1]. We run simulations
+using kraus sim, with an SI1000 depolarizing noise model [37], sweeping the noise strength p. The simulated circuit
+is same one as described in Fig. 3 of the main text with cultivation (cyan curve). We inject an angle θ = π/4 to
+specifically study the best-case |T ⟩ state error (and as would be done in practice when running quantum algorithms).
+Fig. S19 shows that the extracted logical error probability is described by a fit proportional to p3 . This validates that
+our KT metrology tool is estimating the |T ⟩ state fidelity as expected.
+                                                                                                                              25
+
+            A                                                                          B
+
+
+
+
+                                                                                       C
+
+                                                    Main text data
+                                                    Interleaved QEC
+                                                    Without QEC cycles
+                                                    Simulation
+                                                    Injection
+
+
+
+
+FIG. S20. Adding an “interleaved QEC” circuit to the kickback tomography results (purple stars). This circuit has a fault
+distance of 3, like the one in the main text, but the second and fourth QEC cycles are removed. (a) As expected, we observe
+similar fidelity for the interleaved QEC case as the usual case, which is because both circuits have the same fault distance. (b)
+Zooming in and taking more statistics, we can distinguish slightly better performance when including all QEC cycles, which
+we attribute to smaller detection regions in the circuit as the stabilizers are measured more frequently. (c) We observe slightly
+higher post selection rates for the interleaved qec circuit case, because there are few detectors to post select on.
+
+
+                  XIII.   KICKBACK TOMOGRAPHY WITH INTERLEAVED QEC CYCLES
+
+  Instead of running kickback tomography with QEC cycles between every cultivation round, we may remove two
+QEC cycles and still maintain a fault distance of three. Specifically, an “Interleaving QEC” circuit may remove
+the second and fourth QEC cycles from the original circuit in Fig. 3(a), while maintaining fault tolerance. We
+show experimental results when running this interleaved-QEC circuit in Fig. S20, with comparisons to simulations
+in Fig. S21. We observe slightly higher error for the interleaved-QEC curve, which is reproduced in simulations, as
+shown in Fig. S21. We attribute the improved performance when including all QEC cycles to the fact that there are
+fewer contributing error mechanisms per detector, leading to more errors being accurately detected and post selected.
+Similarly and consistently, the data retainment rates are slightly higher with the interleaved case.
+
+
+                           XIV.    MEMORY EXPERIMENT IN THE GRAFTED CODE
+
+   In practice, it will be necessary to idle in the grafted code for some number of QEC cycles, either when using the
+magic state in gate teleportation (lattice surgery), or when escaping in the cultivation protocol [1]. Although we expect
+to graft to much larger distances in the future, with improved logical error rate, here we run a memory experiment
+to start studying the cost of QEC cycles and develop our capability to do so. We inject specifically at θ = π/4,
+cultivate the |T ⟩ state, and extend the number N of QEC cycles (Fig S22(a, b), purple diamonds). From those data,
+we extract the logical error rate (LER) for the |T ⟩ state in the grafted code. We also run state vector simulations of
+the full grafting experiment shown in Fig. 4 of the main text, also including the memory experiment (Fig S22(d, e,
+f)). Simulations are performed using qevol, with a simple depolarizing noise model, SI1000, p = 2.3 × 10−3 , as in
+Fig. 4 of the main text. We observe that the LER in our experiment is about seven times higher than expected from
+simulations (Fig S22(b, e)). It is likely that the main source of disagreement is population leakage. In particular,
+leakage appears as a slow increase in detection event likelihood over time within the circuit, which is seen in the
+experimental data of Fig. S23, but not in the simulation results (which do not include leakage approximations).
+   Additionally, leakage manifests as time correlations between detectors. We plot the covariance between detectors
+in Fig. S24, and observe signatures of leakage. Specifically, the detector space coordinates are plotted on the x and y
+                                                                                                                           26
+
+                                                  Simulation                  Data
+                                      A                            B
+
+
+
+
+                                      C                             D
+
+
+
+
+                                                    Main text circuit
+                                                    Interleaved QEC
+
+
+
+
+FIG. S21. Comparing experiment and simulations for kickback tomography circuits with all QEC cycles and with interleaved
+QEC cycles. For simulations, we use an SI1000 depolarizing noise model with noise strength p = 2.3 × 10−3 , as in the main
+text. (a, b): Simulation and experimental data for logical error in kickback tomography. Cyan data in (b) is the same as in
+the main text as well as in Fig. S20(b). (c, d): Simulation and data for post selection rates for the two circuits. We observe
+qualitative agreement between simulation and experiment. We attribute the improvement when retaining all QEC cycles to be
+from reducing the number of detection event mechanisms that can contribute to each detector.
+
+
+axes, and the time coordinates (given by the QEC cycle index within the circuit) are within each x and y box on the
+grid. Since the results are symmetric across the x = y line, we plot the nominal correlation value above x = y and
+the absolute value of it below. In the experimental data (Fig. S22, left), for some x and y coordinates, we observe
+a “bleeding” effect, namely strong time correlations that result in the box corresponding to x and y appearing as a
+dark color. Generally, these correlations are caused by leakage, which is time-correlated and can propagate across the
+qubit grid, appearing as dark boxes at coordinates where x ̸= y. We do not observe these “bleeding” signatures in
+the simulation results (Fig. S22, right), which does not treat leakage.
+   It is not surprising that leakage is an issue in this experiment. Our circuits did not contain the leakage removal
+units described in previous work (see e.g. [49]). As described in the main text, the grafting circuit redefines which
+sub-lattice of qubits are measured in the middle of the circuit. This is done for compatibility between our color
+code in the cultivation step and the stabilizers constructed in the circuit in [1]. Our readout control parameters for
+qubit readout were not optimized for this configuration, leading to possible frequency collisions involving qubit |2⟩
+states and subsequent leakage. The data-measure re-definition may be avoided in the future, where we start in a
+different color code stabilizer geometry than reported in the main text, beyond the scope of this work. We expect
+that improvements in the LER will follow from improved control calibrations when running such a simpler circuit,
+the addition of leakage removal units, and when extending to larger distances.
+                                                                                                                               27
+
+                          A                                        Experiment   B
+
+
+
+
+                                                                                       Exp. fit, LER = 5.3%
+
+                                                                                             N
+                                                                                C
+
+
+
+                                    Injection, N = 2
+                                    Cultivation, N = 2
+                                    Cultivation, N = 3
+                                    Simulation, injection, N = 2
+
+
+
+                          D                                        Simulation   E
+
+
+
+
+                                                                                       Exp. fit, LER = 0.8%
+
+                                                                                F            N
+
+
+
+
+FIG. S22. Memory experiment in the grafted code. (a-c): experimental data, (d-f) bottom row: simulations (SI1000 p =
+2.3 × 10−3 ). We inject a variable state, cultivate it in the d = 3 color code, then graft it to a surface code and idle for N QEC
+cycles. (a, d): Cultivation graft experiment as described in Fig 4 of the main text, but with increasing QEC cycles N at the
+|T ⟩ state (purple diamonds, color lightness, increasing N ). (c, f): post selection rates as a function of injected angles. Same
+post selection technique as described in the main text. (b, e): Logical error rate (LER) as a function of N . We observe worse
+LER than simulated, likely due to leakage as described in the text and subsequent figures.
+                                                                                                                                28
+
+                             Experiment                                                    Simulation
+
+
+
+
+FIG. S23. Detection fractions for detectors in the N = 9 grafting circuit. We observe a slow increase in detection fractions for
+some detectors over time in the experimental data (left), suggestive of long-lived population excitations outside the computa-
+tional subspace. This effect does not appear in simulations (right), which do not include leakage.
+
+
+
+
+      0.015                   Experiment                 0.05       0.015                     Simulation                 0.05
+
+      0.010                                                         0.010
+                                                         0.04                                                            0.04
+
+      0.005                                                         0.005
+                                                         0.03                                                            0.03
+
+              Detector 2                                                     Detector 2
+pij   0.000                                                 |pij|
+                                                             pij    0.000                                                  |pij|
+                                                         0.02                                                            0.02
+      0.005                                                         0.005
+
+                                                         0.01                                                            0.01
+      0.010                                                         0.010
+
+      0.015                                              0.00       0.015                                                0.00
+
+                              Detector 1                                                      Detector 1
+
+
+
+FIG. S24. Correlation between detectors in a grafting memory experiment with N = 9 QEC cycles. Experimental data, left
+plot, simulation results, right plot. The detection space coordinates are on the axes, and the time coordinate is the pixel
+value for each cell of the 2D grid. The “bleeding” effect observed in the data (not seen in simulation) typically corresponds to
+population leakage, because it is time-correlated.
+
