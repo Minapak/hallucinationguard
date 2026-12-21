@@ -165,3 +165,17 @@ Nothing below is in an entry. Status is as seen on 2026-12-22.
 Nielsen & Chuang (no open text). The Science article (HTTP 403). Harvard: not tried today. The rest
 of Watrous arXiv:2507.11536 (416 of 498 pages) was not read. csrc.nist.gov has no page at the address
 tried for a FIPS 206 draft (404).
+
+### Update, same day: `magic_states` corrected
+
+On the owner's instruction the production text was corrected and the entry was copied here again
+(7 locales, citation, asOfDate 2026-07-10 → 2026-12-22; grade and `verifiedBy` unchanged).
+
+- What it says now: the cultivation experiment is peer reviewed (Science 394, 1007–1012); the proposal
+  (arXiv:2409.17595) and its cost claim are still a preprint; the experiment does not show that cost.
+- Science record: the publisher's article page opened in a browser (it had returned 403 to curl).
+  It gives accepted 2026-10-01, online 2026-10-15, in print 2026-11-26. PubMed 42879532 and Crossref
+  agree. Read there: record, editor's summary, abstract, references. The full text is paywalled and
+  was not read; arXiv v1 was read in full. The article's reference list still cites the proposal as arXiv.
+- Translations: a second automated review found no wrong fact and proposed wording fixes in 6 locales,
+  which were applied. No native speaker has reviewed them (ROADMAP M3).
