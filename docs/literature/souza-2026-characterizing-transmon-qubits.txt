@@ -1,0 +1,1140 @@
+Vendored full text (plain-text extraction, pdftotext -layout, nothing cut, summarized or rewritten). Souza, Chaves, Gilardoni, Sarthour,
+Sinnecker, Oliveira, "A Tutorial for Characterizing Transmon Qubits." arXiv:2606.03815v1. https://arxiv.org/abs/2606.03815
+Status: preprint (no journal reference on the arXiv page on 2026-12-24).
+Licence: CC BY 4.0 (licence link on the arXiv abstract page, checked 2026-12-24). Fetched and read in full 2026-12-24 (19 pages; the reference list is included here).
+Not included: the figures as images. Equations, figures and layout are garbled by text extraction; the PDF is authoritative.
+What this repo takes from it: nothing in code. It is a cross-check source in docs/KB-SOURCE-LOG.md (2026-12-24) for `transmon` and `anharmonicity`.
+
+                                           A Tutorial for Characterizing Transmon Qubits
+                                                    Alexandre M. Souza,1 Davi A. D. Chaves,1 Carmem M. Gilardoni,1 Roberto S. Sarthour,1 João P. Sinnecker,1
+                                                    and Ivan S. Oliveira1
+                                                    Centro Brasileiro de Pesquisas Físicas, Rua Dr. Xavier Sigaud 150, Rio de Janeiro 22290-180, RJ,
+                                                    Brazil
+                                                    (*Electronic mail: amsouza@cbpf.br)
+                                                    (Dated: 3 June 2026)
+                                                    Superconducting transmon qubits are a leading technology for quantum information processing, yet their reliable op-
+                                                    eration rests on meticulous calibration and characterization routines. These processes have been fine-tuned and are
+                                                    relatively well understood by the quantum computing community. Nevertheless, it is often challenging for newcomers
+                                                    to compile all the available information into a practical experimental flow. In this tutorial, we present a comprehen-
+                                                    sive walkthrough for the characterization and optimization of tunable transmon qubits, demonstrated on a commercial
+                                                    five-qubit processor. Moving beyond theoretical description, we detail in a straightforward manner the complete work-
+
+
+
+
+arXiv:2606.03815v1 [quant-ph] 2 Jun 2026
+                                                    flow, from cryogenic setup and wiring to parametric amplifier optimum operation, flux sweet-spot identification, pulse
+                                                    calibration, and readout optimization. We also demonstrate the characterization of qubit-qubit coupling, covering all
+                                                    steps before multiqubit operations. This guide serves as a reference for experimentalists seeking to efficiently bring up
+                                                    transmon-based quantum devices.
+
+
+                                           I.   INTRODUCTION                                                   dated and practical guidance that bridges the gap between
+                                                                                                               theoretical descriptions and day-to-day laboratory operation.
+                                              Quantum computing based on Josephson junctions1 , and            In particular, issues such as the ordering of calibration steps,
+                                           in particular transmon qubits, is progressing rapidly, with         the choice of measurement parameters, expected signal mag-
+                                           demonstrations of verifiability and promises of precise quan-       nitudes, identification of spurious features, and diagnosis of
+                                           tum control in chips containing hundreds of qubits in the next      hardware-related problems are rarely discussed in detail in the
+                                           few years2,3 . This technology is reaching the criteria of scala-   literature. As a result, significant experimental effort is often
+                                           bility, universality, and error control necessary for the imple-    spent rediscovering procedures, tuning heuristics, and failure
+                                           mentation of quantum computing on a large scale. Alongside          modes that are common across different devices and architec-
+                                           their role in quantum computing, superconducting qubits have        tures.
+                                           proven to be highly versatile experimental systems, enabling           In this tutorial, we present a comprehensive set of charac-
+                                           studies and applications that range from condensed-matter           terization and calibration procedures applied to a commercial
+                                           sensing4–6 and fundamental investigations in circuit quantum        five-qubit coupled transmon chip. The main goal is to pro-
+                                           electrodynamics and microwave photonics7 to dark matter             vide a detailed overview of the relevant physical properties
+                                           detection8,9 . As a consequence, an increasing number of aca-       of transmon qubits and of the experimental methods used to
+                                           demic laboratories are now operating small- to intermediate-        measure and optimize their performance. The emphasis of this
+                                           scale superconducting quantum chips, either fabricated in-          article is on experimentally relevant procedures and best prac-
+                                           house or obtained from commercial foundries, as an experi-          tices, rather than on device design or large-scale system inte-
+                                           mental testbed for both fundamental and applied research.           gration. We provide step-by-step descriptions of commonly
+                                              Operating a transmon-based quantum chip, however, re-            used calibration measurements, indicate typical signal levels
+                                           quires a substantial experimental overhead that goes well be-       and parameter ranges, and highlight recurrent pitfalls encoun-
+                                           yond the design of the device itself. Before any quantum pro-       tered during transmon operation.
+                                           tocol can be implemented, the chip must be carefully pack-             This article is not intended as a comprehensive review of su-
+                                           aged, wired, cooled to the millikelvin temperature range, and       perconducting qubit technology. Readers interested in the en-
+                                           shielded to ensure a low-noise electromagnetic and thermal          gineering and design aspects of superconducting qubits are re-
+                                           environment. Once at base temperature, the device must un-          ferred to the reviews10–12 , while a detailed theoretical and ex-
+                                           dergo a systematic sequence of spectroscopy measurements,           perimental overview of circuit quantum electrodynamics can
+                                           calibrations, and optimization routines in order to identify its    be found in Ref.13 .
+                                           relevant parameters, such as qubit and resonator frequencies,          The remainder of this paper is organized as follows. Sec-
+                                           coupling strengths, anharmonicities, relaxation and dephasing       tion II presents a concise theoretical overview of the trans-
+                                           times, and optimal operating points. While general princi-          mon qubit and the key parameters relevant for experimental
+                                           ples for transmon control and readout are well established, in      characterization. We then describe in Section III a standard
+                                           practice these procedures are highly dependent on the specific      experimental setup and measurement infrastructure used in
+                                           chip layout, fabrication details, wiring scheme, and measure-       transmon experiments. In Section IV, we detail the charac-
+                                           ment hardware, and must therefore be repeated and adapted           terization and optimization procedures applied to the qubits,
+                                           for each experimental setup.                                        discussing both the underlying methodology and practical
+                                              For experimentalists running their own superconducting           lessons learned, with the goal of providing a useful reference
+                                           quantum hardware, it is often challenging to find consoli-          for experimentalists operating transmon-based quantum de-
+                                                                                                                                   2
+
+vices. In Section V we discuss error characterization and mit-      nian (1) can be approximated as10,13
+igation strategies. Finally, in Section VI, we draw the conclu-                                      
+sions with a one-page summary of the suggested experimental                                   †     1     EC † †
+                                                                                  Ĥ = h̄ωq â â +     −    â â ââ,         (2)
+workflow for characterization of transmon qubits.                                                   2      2
+                                                                    which corresponds to a weakly anharmonic quantum oscilla-
+                                                                    tor with potential and energy levels depicted in Fig. 1d. The
+II.   TRANSMON QUBITS                                               two lowest eigenstates of this oscillator are identified as the
+                                                                    logical qubit states |0⟩ and |1⟩. The qubit transition frequency,
+   For our study, we used a commercially-available chip con-                                     1 p            
+taining five coupled qubits. Figure 1a is a pictorial represen-                    ωq = ω01 =         8EJ EC − EC ,              (3)
+tation of the distribution of these qubits within the chip. To                                   h̄
+facilitate comprehension, Fig. 1b depicts two coupled qubits        is typically engineered to lie in the range of 4–8 GHz, while
+along with all necessary on-chip components for quantum             the anharmonicity,
+state control and readout. In this architecture, a single Joseph-
+son junction or a superconducting quantum interference de-                               α = (ω12 − ω01 )/2π,                    (4)
+vice (SQUID) loop is shunted by a large external capacitor.
+The equivalent electrical circuit consists of a nonlinear induc-    is usually on the order of 200–300 MHz10 . This weak anhar-
+tor in parallel with a capacitor (see Fig. 1c), for which the       monicity is sufficient to enable selective qubit control while
+Hamiltonian can be written as10,13                                  maintaining reduced sensitivity to charge noise.
+                                                                       For sufficiently small excitation numbers, the Hilbert space
+                    Ĥ = 4EC n̂2 − EJ cos φ̂ ,               (1)    of the transmon can be truncated to its two lowest energy lev-
+                                                                    els. In this two-level approximation, the bosonic ladder oper-
+                                                                    ators can be mapped onto Pauli operators according to
+where EC = e2 /(2CΣ ) is the charging energy and CΣ is the
+total capacitance of the circuit, including the shunt capaci-                           â → σ − ,      â† → σ + ,              (5)
+tance CS and the self-capacitance of the Josephson junctions
+CJ . For a single junction, the Josephson energy is given by        as discussed in Ref.13 . The transmon then behaves effectively
+EJ = Φ0 Ic /(2π), where Φ0 is the superconducting magnetic          as a spin-1/2 system described by the Hamiltonian
+flux quantum and Ic is the critical current of the junction. The
+operator n̂ represents the number of excess Cooper pairs on                                          h̄ωq
+                                                                                              Ĥ =        σz .                   (6)
+the superconducting island, while φ̂ is the reduced supercon-                                          2
+ducting phase across the junction, conjugate to n̂. When a
+SQUID loop is used instead of a single junction, as shown              This effective two-level description provides the foundation
+in the inset of Fig. 1b, the same formalism applies, with           for qubit control, coupling, and readout, and it is conveniently
+the important modification that the Josephson energy becomes        visualized using a geometric representation. The most general
+tunable by an externally applied magnetic flux. In this case,       pure state of a two-level system is
+the Josephson energy is replaced by a flux-dependent term
+                                                                                 |ψ⟩ = cos(θ /2)|0⟩ + eiφ sin(θ /2)|1⟩,          (7)
+EJ (Φ)14 , enabling in situ tuning of the qubit transition fre-
+quency and, to a lesser extent, its anharmonicity. This tunabil-    with θ ∈ [0, π] and φ ∈ [0, 2π). This state can be represented
+ity constitutes a major experimental advantage, allowing post-      as a point on the surface of the Bloch sphere, where θ and φ
+fabrication optimization and frequency allocation in multi-         denote the polar and azimuthal angles, respectively, as shown
+qubit devices. Determining optimal magnetic flux configu-           in Fig. 2.
+ration constitutes one of the most important steps towards es-         Universal control of qubits can be achieved using single-
+tablishing reliable qubit operation. Experimental guidance for      and two-qubit gates. Single-qubit control is realized by cou-
+this procedure is detailed in Sec.IV B.                             pling the transmon to external microwave transmission lines
+   For a superconducting circuit to function as a high-quality      and applying coherent drives at the qubit transition frequency.
+qubit, it is essential to minimize decoherence arising from         In the rotating frame picture, these drives induce controlled
+charge and flux noise. Early experiments demonstrated that          rotations of the qubit state on the Bloch sphere, enabling the
+charge noise is particularly deleterious to qubit coherence and     implementation of arbitrary single-qubit gates through appro-
+difficult to mitigate14 . As a result, modern superconducting       priate calibration of pulse amplitude, phase, and duration15,16 .
+qubits are typically designed to operate in a regime where sen-     The required calibration steps are detailed in Sec. IV B.
+sitivity to charge fluctuations is strongly suppressed, namely         Two-qubit gates require interactions between qubits. Such
+EJ ≫ EC . This regime is achieved by shunting the Josephson         interactions can be implemented either directly, via capaci-
+junction with a large capacitance, such that CS ≫ CJ .              tive or inductive coupling, or indirectly through a common
+   Qubits operating in the regime EJ ≫ EC are known as trans-       resonator bus, as illustrated in Fig. 1. Depending on the cir-
+mon qubits, with typical values EJ /EC ≳ 50. In this limit, we      cuit design, the effective qubit–qubit interaction Hamiltonian
+can express phase and charge operators in terms of bosonic          may take different forms, allowing for a variety of two-qubit
+creation and annihilation operators â and â† and the Hamilto-     gate implementations. For tunable transmons, two-qubit gates
+                                                                                                                                               3
+
+
+
+
+FIG. 1. Overview of transmon qubits. (a) Schematic view of the five qubits Soprano-D2 chip. (b) Schematics of a typical chip containing two
+coupled transmon qubits, labeled Q2 and Q4 in accordance with panel (a). Panel (b) highlights in different colors all essential components
+for qubit control and readout. Contact pads at one or both ends of different transmission lines identify the components which are electrically
+connected to electronics outside of the chip. (c) Circuit representation of a capacitively shunted Josephson junction. (d) Energy level structure
+comparing a harmonic oscillator (dotted line) and a transmon (red solid line).
+
+
+                                𝑧𝑧    |0⟩                                     To read out the qubit state, the transmon is typically coupled
+                                                                           to a microwave resonator, commonly implemented as a λ /4 or
+                                                                           λ /2 coplanar waveguide resonator. The interaction between
+                                               |𝜓𝜓⟩
+                                                                           a single qubit and a single resonator mode is described by the
+                                          𝜃𝜃
+                                                                           Jaynes–Cummings Hamiltonian17,18
+                                                      𝑦𝑦
+                                                       |0⟩ + 𝑖𝑖|1⟩
+                                                                                                          h̄ωq
+                                                                                     Ĥ = h̄ωr b̂† b̂ +        σ̂z + h̄g b̂† σ− + b̂σ+ ,
+                                                                                                                                      
+                                     𝜑𝜑                                                                                                      (8)
+                                                            2                                               2
+          |0⟩ + |1⟩                                                        where ωr and ωq are the resonance frequencies of the res-
+              2
+                      𝑥𝑥                                                   onator and qubit, respectively, b̂† and b̂ are the photon creation
+                                                                           and annihilation operators of the resonator mode, and g is the
+                                      |1⟩
+                                                                           qubit–resonator coupling strength.
+                                                                             In the dispersive regime, defined by
+FIG. 2. Bloch sphere representation of a qubit. Each point on the
+surface of the sphere represents a different quantum state.                                         g ≪ ∆ = ωq − ωr ,                        (9)
+                                                                           and for a small average photon number in the resonator, direct
+                                                                           energy exchange between the qubit and the resonator is sup-
+can be realized by applying DC flux bias to modify the lo-                 pressed. Expanding the Hamiltonian perturbatively to second
+cal magnetic flux and dynamically tune the qubit transition                order in g/∆ leads to the effective dispersive Hamiltonian10,13
+frequency, a protocol presented in detail in Sec. IV D. Ex-
+                                                                                                                            g2
+                                                                                                                              
+amples include the iSWAP gate, which exchanges the states                                                          h̄
+                                                                                     Ĥdisp = h̄ (ωr + χ σz ) n̂ +     ωq +      σz , (10)
+|01⟩ and |10⟩, and the controlled-phase (CPHASE) gate,                                                             2        ∆
+which applies a conditional phase depending on the state of
+the coupled qubit. The latter typically relies on the anhar-               where χ = g2 /∆ is the dispersive shift in the two levels ap-
+monicity of the transmon and the involvement of higher ex-                 proximation and n̂ = b̂† b̂ is the resonator photon number op-
+cited states, which must be carefully characterized through                erator. This Hamiltonian shows that the resonator frequency
+spectroscopy protocols presented in Sec. IV B. Alternatively,              is shifted by ±χ depending on the qubit state. The state-
+purely microwave-driven schemes can be employed, such as                   dependent frequency shift form the basis of standard disper-
+the cross-resonance, bSWAP, microwave-activated CPHASE                     sive qubit readout schemes. Experimental implementation of
+or MAP, and resonator-induced phase (RIP) gates, which rely                these readout schemes is presented in Sec. IV C. At the same
+on frequency-selective drives to engineer effective qubit–qubit            time, the qubit transition frequency is modified by the Lamb
+interactions. A comprehensive review of different ways of im-              shift g2 /∆, becoming ωq + g2 /∆.
+plementing two-qubit gates with tunable and non-tunable cou-                  In practice, the qubit–resonator coupling must be engi-
+plings can be found in10 .                                                 neered such that the dispersive shift χ is large enough to
+                                                                                                                                     4
+
+clearly resolve the resonator responses associated with the
+ground and excited states of the qubit, while remaining within
+the dispersive limit. Taking into account the multilevel struc-
+ture of the transmon, a more accurate expression for the dis-
+persive shift is10
+
+                               g2 α
+                      χ =−            ,                   (11)
+                             ∆(∆ + α)
+
+where α is the transmon anharmonicity. For typical experi-
+mental parameters g/2π ∼ 50–150 MHz, ∆/2π ∼ 1–2 GHz,
+and α ∼ 200–300 MHz, such that the resulting dispersive
+shifts are on the order of hundreds of kilohertz. Note that,
+while the dispersive shift and the Lamb shift coincide for a
+harmonic two levels system, they take on different expressions
+in the presence of small anharmonicity13 .
+   Furthermore, dispersive readout must be performed well
+below the critical photon number
+
+                                   ∆2
+                         ncrit ≃       ,                  (12)
+                                   4g2
+
+which typically ranges from tens to hundreds of photons10 .
+
+
+III.   EXPERIMENTAL SETUP
+
+   One of the main challenges in quantum computing sys-
+tems based on superconducting technology is minimizing the
+loss of quantum coherence through electromagnetic noise and
+thermal excitations. For this reason, transmon qubits are op-
+erated at extremely low-temperatures inside a dilution refrig-
+erator containing appropriate radiation shielding. Figure 3       FIG. 3. Representation of the experimental setup used in the exper-
+shows a representation of a standard experimental setup used      iments, highlighting the different temperature stages of the dilution
+                                                                  refrigerator and all low-temperature electronic components. Tem-
+for quantum computing. The different temperature stages of
+                                                                  perature stages where attenuation is not required are connected us-
+the dilution refrigerator are represented by black horizontal     ing 0 dB attenuators for thermal anchoring and impedance matching;
+dashed lines with the qubits thermally anchored at the mixing     these components are not explicitly shown in the figure.
+chamber plate, usually below 10 mK.
+   A typical experiment using transmon qubits consists of
+applying coherent microwave “drive” pulses to control the
+qubits state. These pulses form the basis of single- and two-     addressed qubits. For qubit readout, the system must be op-
+qubit gate operations, as discussed above. Qubit “readout”        erated in the small-photon number regime. To ensure that the
+is achieved by probing an associated microwave resonator          signal reaches the sensitive components at the mixing cham-
+through a coupled readout line with dedicated readout probe       ber with a low-enough power, the input microwave lines are
+pulses and detecting the transmitted or reflected signal, of      heavily attenuated at multiple temperature stages of the dilu-
+which the response depends on the qubit state through the         tion refrigerator. Because attenuators dissipate power, their
+dispersive interaction. In addition to microwave control and      distribution across the temperature stages must be carefully
+readout pulses, experiments often require (DC) bias currents      optimized. Excessive dissipation at a given stage may exceed
+to tune qubit parameters and coupling strengths, such as qubit    the available cooling power and lead to unwanted heating. The
+frequencies and inter-qubit couplings. Thus, the experimental     attenuation of the readout lines is typically designed such that
+setup requires careful design of the wiring connecting room-      the microwave power delivered to the chip for the readout is
+temperature electronics to the cryogenic environment, with        below −100 dBm. In contrast, qubit control pulses are gen-
+the dual goal of minimizing thermal fluctuations and suppress-    erally applied with typical powers at the chip on the range of
+ing electromagnetic noise11 .                                     −70 dBm to −90 dBm and on time scales ranging from tens
+   Figure 3 schematically shows these different microwave         to hundreds of nanoseconds.
+and DC lines as vertical black lines. For simplicity, we only        In contrast to the input signals, the output signal origi-
+represent one drive and flux bias line, however, the number       nating from the qubits typically contains only a few pho-
+of such components on the setup scales with the number of         tons and must therefore be amplified before being transmitted
+                                                                                                                                  5
+
+out of the dilution refrigerator. The first amplification stage    ing qubit experiments.
+is the most critical one, as it largely determines the overall        This tutorial will report on actual experimental results to
+noise performance of the measurement chain. For this reason,       illustrate the initial and fundamental steps required for cali-
+a near-quantum-limited amplifier is employed at the mixing         bration and operation of transmon qubits. We used a standard
+chamber19 . A common choice is a traveling-wave paramet-           experimental setup and commercial qubit chip, such that the
+ric amplifier (TWPA), which provides broadband gain with           conditions, processes, and range of experimental parameters
+near-quantum-limited noise performance. The TWPA oper-             will be similar to those encountered in others superconducting
+ates by combining the weak qubit readout signal at frequency       chips. Our measurements were performed in a BlueFors dilu-
+ωs with a strong “pump" tone at frequency ω p , enabling para-     tion refrigerator model LD400, providing a base temperature
+metric amplification through the nonlinear response of engi-       of approximately 9 mK under load. The cryogenic directional
+neered superconducting transmission lines20 . The pump and         coupler used in the measurement chain was a 20 dB cou-
+signal tones are combined using a cryogenic directional cou-       pler model QMC-CRYOCOUPLER-20NMT from Quantum
+pler, while cryogenic circulators are used to prevent thermal      Microwave Components. Signal routing and isolation were
+noise generated at higher-temperature stages from propagat-        achieved using double-junction cryogenic circulators model
+ing back to the qubits and to protect the TWPA from backac-        LNF-CICIC4_12A from Low Noise Factory, providing ap-
+tion. After the first amplification stage, the signal is further   proximately 30 dB of isolation. For amplification, we em-
+amplified at the 4 K stage using a low-noise high-electron-        ployed a cryogenic HEMT amplifier model LNF-LNC4_8G
+mobility transistor (HEMT) amplifier, followed by additional       from Low Noise Factory with average gain of 39 dB in the
+amplification at room temperature.                                 4-8 GHz band, as well as a TWPA, the Crescendo amplifier
+   Flux tuning of transmon qubits can be achieved using ded-       from Quantum Ware, for which the gain is optimized as will
+icated DC “flux bias” lines. Typical flux-bias currents range      be discussed in Section IV A. Microwave input lines were at-
+from a few microamperes up to few milliamperes, depending          tenuated using commercial cryogenic attenuators supplied by
+on the mutual inductance of the flux line and the specific cir-    BlueFors, as indicated in Fig. 3.
+cuit design. To mitigate the impact of temperature-dependent          Microwave control and readout pulses were generated us-
+resistance variations along the cryogenic wiring, it is impor-     ing Keysight arbitrary waveform generators (AWGs) model
+tant to use current sources with very high output resistance21     5300A. Signal down-conversion and digitization were per-
+which reduce sensitivity to resistance fluctuations, suppress      formed using Keysight M5201A and 5200A, respectively,
+slow drifts of the qubit operating point, and improve repro-       while DC bias currents for flux tuning were supplied by a low-
+ducibility across different cooldown cycles21 .                    noise Keysight current source model M9615A with output fil-
+   Careful filtering and thermalization of both microwave and      ter PX01074. The entire experiment was controlled using the
+bias lines are essential for stable and low-noise operation        Keysight Quantum Control System (QCS), which provided
+of superconducting qubits. Improperly filtered or poorly           synchronized waveform generation, data acquisition, and ex-
+thermalized lines constitute a dominant pathway for low-           periment programming. A vector network analyzer (VNA)
+frequency noise and thermal photons to enter the cryogenic         model Keysight M9804A was also employed to probe the
+environment11 , leading to enhanced dephasing and energy re-       resonator frequencies and to characterize the microwave re-
+laxation. In typical experimental setups, low-pass filters are     sponse of the device during initial spectroscopy and calibra-
+installed at the mixing chamber stage to suppress spurious         tion procedures.
+high-frequency components that could couple directly to the           The experiments were performed on a five-qubit Soprano-
+qubit degrees of freedom, as represented in Figure 3. At           D2 quantum processor supplied by Quantum Ware, composed
+this stage, Eccosorb filters can be adopted to efficiently ab-     of five frequency-tunable transmon qubits at which a central
+sorb residual microwave radiation, particularly at frequencies     transmon is coupled to each of the four outer qubits. The
+above ∼ 20 GHz11 . For suppression of noise in the bias flux       coupling strengths in this architecture are fixed and not tun-
+lines, multi-stage low-pass filters, such as QFilters, can also    able. Each qubit is individually addressable through its own
+be employed22 .                                                    microwave drive line, and its transition frequency can be tuned
+   Magnetic shielding is also a critical issue of the experimen-   by applying a DC current to the corresponding flux-bias line.
+tal setup. Several studies have shown that if the cooldown         Qubit readout is performed via a common readout line cou-
+process is performed in the presence of magnetic fields cor-       pled to all readout resonators, each associated with one par-
+responding to approximately 0.1 G or higher, magnetic vor-         ticular qubit. All these essential features are captured by the
+tices can become trapped in superconducting materials, lead-       schematics presented in Fig. 1. For the purposes of this tu-
+ing to reduced coherence times of the qubits23–25 and shifts       torial, we will only demonstrate procedures involved in one-
+of the optimal flux-bias operating point21 . To mitigate these     and two-qubit processes.
+effects, only non-magnetic screws, RF connectors, and ca-
+bles are used in the cryogenic environment. In addition to
+the magnetic shielding provided at each stage of the dilu-         IV.   QUBIT CHARACTERIZATION AND CALIBRATION
+tion refrigerator, the quantum chip and sensitive components
+such as parametric amplifiers are often further shielded using        In this section, we will describe the essential steps required
+high-permeability nickel-based alloys or bulk superconduct-        for qubit characterization, calibration, and performance op-
+ing shields11 , which is now standard practice in superconduct-    timization. We begin by discussing the optimization of the
+                                                                                                                                         6
+
+readout pulses and the determination of the resonator frequen-
+cies using a VNA. Next, we outline the procedures for qubit
+characterization, including the identification of the flux sweet
+spot, the optimization of control pulses, and the implementa-
+tion of measurement protocols. We will also discuss qubit-
+qubit coupling characterization.
+
+
+A.   Readout Optimization
+
+   The first step one needs to perform consists of optimizing
+the readout signal amplification. This calibration is performed
+by injecting weak probe signals with fixed input powers at the
+TWPA input, bypassing the chip readout line, while sweeping
+both the TWPA pump power and frequency. The average gain
+within the probe frequency band is measured as a function of
+the pump parameters, and the optimal operating point is cho-
+sen by maximizing the measured gain, as demonstrated in Fig.
+4a for the TPWA used in our experimental setup. Once the op-
+                                                                     FIG. 4. Calibration of traveling-wave parametric amplifier. (a) Signal
+timal pump configuration is established, the dynamic range of        amplification as a function of pump pulse amplitude and frequency.
+the TWPA can be characterized, as seen in Fig. 4b, which             Optimal operation is achieved at the intersection of the highlighted
+shows the average gain in the 7-8 GHz band as a function of          black lines. (b) The average gain of the amplifier in the 7-8 GHz
+input signal power. For a properly filtered experimental setup,      band as a function of the input signal amplitude. The gain was calcu-
+TWPA performance bares no implications on qubit behavior.            lated comparing the output signal with optimized amplification and
+   Once amplification is adjusted, we may turn our attention to      without amplification.
+the calibration of the on-chip components related with qubit
+state readout. As explained, all readout is performed by in-
+terrogating the behavior of a common readout line coupled to
+                                                                     qubit is effectively decoupled from the resonator, allowing the
+readout resonators, which, in turn, are individually coupled to
+                                                                     identification of the bare resonator’s resonance frequency. In
+particular qubits (see Fig. 1b for reference). To differentiate
+                                                                     other words, this frequency corresponds to the resonator re-
+between different readout resonators, each is designed with
+                                                                     sponse in the absence of a dispersive qubit-induced shift (the
+a particular and distinguishable characteristic resonance fre-
+                                                                     blue curve in Fig. 5a). The chip under study uses quarter-wave
+quency. At such a frequency, the resonator stores microwave
+                                                                     (or λ /4) resonators to couple the qubit to the readout line and,
+energy, changing the transmission through the readout line.
+                                                                     in this case, the resonance frequency is related to a clear dip
+As such, we must now identify the resonators frequencies and
+                                                                     in S21 . The complete characterization of the resonator can be
+verify that the qubit is coupled to the resonator. For the pur-
+                                                                     performed using methods described in26,27 .
+pose of this tutorial, we will focus on a single qubit-resonator
+pair. However, when operating a multi-qubit chip, all res-              The probe power is then gradually reduced, and the res-
+onators must be properly characterized.                              onator response is monitored as a function of input power. At
+   This initial characterization is typically performed by mea-      low probe powers, where the average photon number in the
+suring the resonator response using the vector network an-           resonator is well below the critical photon number (see Equa-
+alyzer, either in forward transmission (S21 ) or in reflection       tion (12)), the system enters the dispersive regime. In this
+(S11 ). During this measurement, we injected the probe sig-          regime, the measured resonance corresponds to the dressed
+nal into the readout line and the forward transmission signal        resonator frequency, which includes the qubit-state-dependent
+was amplified using the cryogenic HEMT amplifier at the 4 K          dispersive shift and is the relevant frequency for the following
+stage. At this stage, near-quantum-limited parametric ampli-         steps. The transition between the bare and dressed resonator
+fication is not critical, as the goal is to identify the resonator   responses as a function of probe power provides clear evi-
+response rather than to resolve qubit states with single-shot        dence of qubit–resonator coupling, as illustrated in Fig. 5b,
+measurements.                                                        while also indicating the maximum readout probe power at
+   If the qubit is coupled to the resonator, the resonance fre-      which the qubit can still be probed via the resonator in the
+quency presents two distinct regimes depending on the power          dispersive regime.
+of the probe tone. A practical procedure to observe those               Although straightforward, averaged frequency-domain
+regimes is to first locate the resonator frequency using a rela-     VNA measurements are relatively slow, limiting readout times
+tively strong probe tone. This typically translates to a signal      and masking the relaxation dynamics of the qubits. Thus,
+on the order of −80 dBm at the resonator, such that the power        for single-shot qubit readout, the most efficient and widely
+at the output of the VNA (or other signal generator) will be         adopted approach is heterodyne demodulation10 . After inter-
+much higher to account for the heavy attenuation throughout          acting with the qubit, a general microwave readout signal with
+the input wiring. At these sufficiently high probe powers, the       angular frequency ωs can be written as
+                                                                                                                                         7
+
+
+
+
+                                                                        FIG. 6. Readout probe frequency versus flux bias. The initial probe
+                                                                        frequency and amplitude are chosen to enable dispersive resonator-
+                                                                        qubit interaction with zero flux bias. The maximum readout fre-
+                                                                        quency gives a first approximation for the qubit flux sweet spot.
+
+
+                                                                        evaluation of readout fidelity. For a more detailed descrip-
+FIG. 5. (a) Forward transmission through the readout line evidencing    tion of heterodyne detection and the associated hardware, we
+different resonator responses measured at three representative input    refer the reader to Refs.10,11 and28 . Additional information
+probe powers. The probe powers in the graph represent the input sig-    on the open software frameworks employed in these experi-
+nal before 70dB attenuation. The low-power trace corresponds to the
+                                                                        ments for low level programming can be found in Refs.29–32 ,
+dressed resonator frequency in the dispersive regime, while the high-
+power trace reveals the bare resonator frequency, obtained when the     and in Refs33,34 for high level programming. Nowadays, sev-
+qubit is saturated and effectively decoupled from the resonator. (b)    eral companies provide well-integrated hardware and software
+Detailed transmission response as a function of the input frequency     platforms capable of performing these experiments with high
+and input power, allowing to determine the onset of the dispersive      reliability and performance.
+regime. White arrows represent the probe powers depicted in panel          There is another important consideration regarding the re-
+(a).                                                                    sults presented in Fig. 5. Following the suggested resonator
+                                                                        spectroscopy procedure always results in the same value for
+                                                                        resonance frequency. Nevertheless, we know that this value
+                                                                        should depend on the qubit state. We always observe the same
+                                   h            i                       response in this experiment because we never excite the qubit.
+               A cos(ωst + θ ) = Re Aei(ωs t+θ ) ,              (13)    In other words, Fig. 5 shows only measurements performed
+                                                                        when the qubit is in the ground state. To observe how the
+where A and θ are amplitude and phase terms that depend on              dispersive shift changes the resonance frequency between the
+the qubit state through the dispersive interaction between the          qubit states and optimize the readout frequency, it is first nec-
+qubit and the readout resonator and, therefore, are the experi-         essary to calibrate single-qubit control pulses, allowing reli-
+mentally relevant measuring parameters.                                 able qubit state manipulation. As we continue to describe the
+   To extract information about A and θ we use the heterodyne           natural experimental workflow of setting up quantum comput-
+detection. Here, the readout signal is first down-converted by          ing experiments, the next section will be dedicated to demon-
+mixing it with a local oscillator at angular frequency ωLO , pro-       strating how to control the qubit state.
+ducing intermediate frequencies ωs − ωLO and ωs + ωLO . Af-
+ter low-pass filtering to remove high-frequency components,
+the resulting signal oscillates at the difference frequency             B.   Qubit Spectroscopy
+ωIF = ωs − ωLO . This time trace is discretized and split into
+two branches, where the first is multiplied by cos(ωIF n), while           Tunable transmon qubits are sensitive to magnetic-flux
+the second is multiplied by sin(ωIF n). Each of the resulting           noise, which leads to fluctuations of qubit parameters, en-
+signals is integrated in time, resulting in one in-phase ampli-         hanced dephasing, and reduced coherence times10 . To miti-
+tude I, and one quadrature amplitude Q, which are related to            gate these effects, it is essential to operate the qubit at theso-
+the relevant parameters A and θ through                                 called flux sweet spot, defined as the bias point at which the
+                                                                        qubit transition frequency is first-order insensitive to small
+                          Aeiθ = I + iQ.                        (14)    variations of the applied magnetic flux. Formally, this con-
+                                                                        dition corresponds to
+  As a result, the complex quadrature pair (I, Q) provides a
+convenient and efficient representation of the qubit state, en-                                     ∂ ωq
+abling state discrimination, histogram-based readout, and the                                            = 0.                         (15)
+                                                                                                    ∂Φ
+                                                                                                                                     8
+
+                                                                        the sweet spot.
+                                                                           A more accurate determination of the sweet spot and the
+                                                                        corresponding qubit frequency can be achieved through qubit
+                                                                        spectroscopy, which is performed using the one-tone experi-
+                                                                        ment represented by the pulse sequence shown in Fig. 7. This
+                                                                        experiment is composed of a qubit-control section, where a
+                                                                        microwave drive tone is applied to the qubit through the drive
+                                                                        line, followed a readout section, where a probe pulse is used
+                                                                        to interrogate the resonator in the dispersive regime and while
+                                                                        a pump tone is applied to the TWPA. To avoid transient ef-
+                                                                        fects associated with the resonator ring-up, the acquisition of
+FIG. 7. One-tone experiment. A drive pulse is applied to the qubit      the signal is typically delayed by a few nanoseconds after the
+through the drive line. The readout is performed using a probe pulse    beginning of the readout pulse. Either the transmission coeffi-
+sent through the readout line simultaneously with the pump tone ap-     cient S21 or the output transmission voltage Vout are measured
+plied to the TWPA.                                                      at a fixed frequency corresponding to a calibrated readout fre-
+                                                                        quency, such as the dressed resonator frequency. Because the
+                                                                        drive and readout pulses must be precisely synchronized, a
+                                                                        VNA is not used in this experiment. Instead, the measure-
+                                                                        ment is performed using an AWG combined with heterodyne
+                                                                        detection (see Section III). For typical measurements, this ex-
+                                                                        periment is repeated up to thousands of times to obtain rep-
+                                                                        resentative averages of the probabilistic qubit dynamics and
+                                                                        improve signal-to-noise ratio.
+                                                                           To perform qubit spectroscopy, the frequency of the mi-
+                                                                        crowave drive tone is swept. When the drive tone frequency
+                                                                        matches the qubit transition frequency, an absorption peak ap-
+                                                                        pears in the resonator response, as illustrated in Fig. 8a. The
+                                                                        peak is more clearly resolved when the drive pulse parameters
+                                                                        are calibrated to maximize the population transfer between the
+                                                                        |0⟩ and |1⟩ states. However, since the optimal pulse parame-
+                                                                        ters are not known a priori, an iterative procedure alternating
+                                                                        between qubit spectroscopy and pulse calibration (described
+                                                                        below) is typically required to obtain an optimal spectroscopic
+                                                                        response.
+                                                                           Repeating this measurement for different values of the flux
+                                                                        bias yields the qubit transition frequency as a function of
+                                                                        the applied flux. The resulting qubit spectroscopy map ex-
+                                                                        hibits the characteristic flux-dependent dispersion of a tun-
+                                                                        able transmon, with the sweet spot located at the maximum
+                                                                        of the ωq (Φ)/2π curve, as shown in Fig. 8b. At this operating
+                                                                        point, the qubit is optimally protected against low-frequency
+                                                                        flux noise. The qubit transition frequency at the sweet spot
+FIG. 8. Sweet-spot determination. (a) Qubit spectroscopy show-          is then used as the reference control frequency for subsequent
+ing the resonator transmission, probed at the dressed resonator fre-    calibration and control procedures.
+quency, as a function of the qubit drive frequency. (b) Qubit spec-
+                                                                           Once the flux sweet spot has been identified and the qubit
+troscopy measured for different flux-bias values, revealing the flux-
+dependent qubit transition frequency and enabling identification of
+                                                                        transition frequency has been determined, the next step is the
+the flux sweet spot.                                                    calibration of the qubit control pulses. In the rotating frame
+                                                                        picture of the qubit, the dynamics induced by a microwave
+                                                                        pulse with amplitude A, angular frequency ω, and phase φ are
+                                                                        described by the Hamiltonian
+   An initial estimate of the sweet-spot location can be ob-
+tained by measuring how the dressed resonator frequency                                  A                             Ω
+varies as a function of the applied flux bias. To perform this                     H=      [cos(φ ) σx + sin(φ ) σy ] + σz ,      (16)
+                                                                                         2                             2
+measurement, we repeat the resonator spectroscopy of the pre-
+vious section with a fixed probe power that enables operation           where Ω = ω − ωq is the detuning between the applied mi-
+in the dispersive regime, while now varying the DC flux bias            crowave frequency and the qubit transition frequency ωq . Ide-
+current applied to the qubit. The resulting dependence typ-             ally, for resonant control, Ω = 0. Therefore, a microwave
+ically follows a cosine-like behavior10 , as shown in Fig. 6,           pulse with fixed amplitude and duration tg produces a coherent
+with the maximum of the curve indicating a flux bias close to           rotation of the qubit state on the Bloch sphere. The rotation
+                                                                                                                                      9
+
+                                                                      applied to the qubit. In practice, either or both the pulse ampli-
+                                                                      tude and duration are varied. The resulting signal exhibits an
+                                                                      oscillatory behavior known as Rabi oscillations, characterized
+                                                                      by a sinusoidal dependence of the measured signal on the con-
+                                                                      trol parameter, as shown in Fig. 9a for results obtained while
+                                                                      varying the drive pulse duration in one-tone experiments. The
+                                                                      oscillation frequency corresponds to the Rabi frequency and
+                                                                      provides direct calibration of the pulse amplitude and duration
+                                                                      required to implement π and π/2 rotations, with a π pulse
+                                                                      corresponding to a pulse that transfers the qubit population
+                                                                      from the ground state |0⟩ to the excited state |1⟩, related to the
+                                                                      minimum and maximum in the transmission of readout signal,
+                                                                      respectively.
+                                                                         These Rabi oscillations may also be used to optimize the
+                                                                      qubit rotation angle. This is realized by fine-tuning the drive
+                                                                      frequency ω towards ωq to minimize the detuning Ω in Eq.
+                                                                      (16). To achieve this, we repeat the experiment above vary-
+                                                                      ing ω around the previously calibrated value. The results are
+                                                                      plotted in a 2D map of the transmitted signal as a function of
+                                                                      the frequency and duration of the drive pulse, known as Rabi
+                                                                      Chevron pattern, as shown in Fig. 9b. The optimal frequency
+                                                                      ωq corresponds to the drive frequency value that minimizes
+                                                                      the Rabi oscillation frequency.
+FIG. 9. Rabi oscillation of a transmon qubit. (a) Rabi oscillations      Considering the effects of pulse amplitudes for qubit
+measured at a fixed drive frequency and amplitude, showing the co-    linewidth, excessive drive power can lead to power broaden-
+herent population oscillation as a function of pulse duration. (b)    ing and an artificial increase of the qubit linewidth, while in-
+Chevron pattern obtained by sweeping the drive frequency and pulse    sufficient power may fail to excite the qubit. Figure 10 shows
+duration.                                                             the results of qubit spectroscopy performed using three dif-
+                                                                      ferent calibrated π pulses with increasing drive power (and,
+                                                                      consequently, decreasing pulse duration). As can be seen, al-
+angle is determined by the product of pulse amplitude and du-
+                                                                      though shorter pulses are preferable to reduce the impact of
+ration, while the rotation axis in the equatorial plane is set by
+                                                                      decoherence, they require higher powers and can induce sig-
+the pulse phase φ . By properly choosing these parameters,
+                                                                      nificant linewidth broadening.
+arbitrary single-qubit gates can be implemented.
+                                                                         Beyond the fundamental qubit transition, higher excited
+   The pulse envelope can also be shaped in time, and the
+                                                                      states can also be probed to determine the anharmonicity of
+choice of pulse shape is a crucial aspect of high-fidelity qubit
+                                                                      the transmon, enabling different multi-qubit gates, as dis-
+control. From the perspective of decoherence, short pulses
+                                                                      cussed in Section II. This can be achieved using either two-
+are generally desirable, since they reduce the time during
+                                                                      tone or single-tone experiments. In the two-tone approach,
+which the qubit is exposed to relaxation and dephasing pro-
+                                                                      the qubit is first prepared in the excited state |1⟩ using a cali-
+cesses. However, excessively short pulses possess a broad
+                                                                      brated π pulse. Then, a second microwave tone is applied to
+spectral bandwidth, which may lead to unwanted excitation of
+                                                                      the qubit. When the second tone frequency matches the fre-
+higher transmon levels, particularly the |1⟩ → |2⟩ transition.
+                                                                      quency f12 of the |1⟩ → |2⟩ transition, a distinct transmission
+This effect causes leakage out of the computational subspace
+                                                                      peak appears in the spectroscopy experiment, as indicated in
+spanned by the two lowest energy levels of the transmon. For
+                                                                      Fig. 11a. The anharmonicity can thus be directly obtained in
+this reason, smooth pulse envelopes are commonly employed,
+                                                                      Hertz as
+as they provide a suitable compromise between gate speed
+and suppression of leakage errors. Several pulse-shaping tech-                                 α = f12 − f01 .                     (17)
+niques have been developed to mitigate leakage and other con-
+                                                                         In the single-tone approach, the second excited state is ac-
+trol errors in transmon qubits. Many of these techniques orig-
+                                                                      cessed via a two-photon transition that drives the qubit from
+inate from the nuclear magnetic resonance (NMR) framework
+                                                                      the ground state |0⟩ directly to the second excited state |2⟩. To
+for coherent control of nuclear spins35–37 . A widely adopted
+                                                                      increase the probability of this two-photon process, the drive
+approach in superconducting qubit experiments is the use of
+                                                                      power or pulse duration must be systematically increased.
+Gaussian-shaped pulses combined with the DRAG (Deriva-
+                                                                      As illustrated in Fig. 11b, once the drive frequency matches
+tive Removal by Adiabatic Gate) scheme38,39 , which signifi-
+                                                                       f02 /2 = ω02 /4π, a peak appears in Vout , corresponding to the
+cantly suppresses leakage to higher excited states while main-
+                                                                      energy transferred to the qubit by each of the two individual
+taining fast gate operations40 .
+                                                                      microwave photons. We can use this result to find the anhar-
+   The calibration of control pulses consists on the determina-
+                                                                      monicity as
+tion of the Bloch sphere coherent rotation angle induced by
+a given pulse by varying the characteristics of the drive pulse                               α = f02 − 2 f01 ,                    (18)
+                                                                                                                                            10
+
+                                                                         tion between qubit states. Readout of a transmon qubit is
+                                                                         performed in the dispersive regime, where the resonator fre-
+                                                                         quency depends on the qubit state, as discussed in the previous
+                                                                         sections. Once the π pulse is calibrated, state preparation can
+                                                                         be established and the dispersive shift can be directly mea-
+                                                                         sured by comparing the resonator response when the qubit is
+                                                                         prepared in the ground state |0⟩ and in the excited state |1⟩.
+
+
+
+
+FIG. 10. Qubit spectroscopy showing the output voltage observed
+after exciting the qubit with different calibrated π pulses. The input
+power at the quantum chip and line widths of the resonance peaks
+are (a) -66 dBm and 43 MHz, (b) -70 dBm and 23 MHz, and (c) -72
+dBm and 15 MHz.
+
+
+
+
+                                                                         FIG. 12. Dispersive shift. (a) Output transmission voltage measured
+                                                                         when the qubit is prepared in the ground state |0⟩ and in the excited
+                                                                         state |1⟩, showing a qubit-state-dependent shift of the resonance fre-
+                                                                         quency. (b) Phase of the transmitted signal through the readout line
+                                                                         for the two qubit states, highlighting the state-dependent phase re-
+                                                                         sponse used for qubit readout in the dispersive regime.
+
+                                                                            Figure 12 shows a typical resonator response for the qubit
+                                                                         prepared in states |0⟩ (red) and |1⟩ (blue). In Fig. 12a, the
+                                                                         voltage amplitude of the transmission is plotted as a function
+                                                                         of readout pulse frequency, revealing a shift of the resonator
+                                                                         frequency that depends on the qubit state. The difference be-
+                                                                         tween the two resonance frequencies arises from the disper-
+                                                                         sive shift and corresponds to 2χ (see Equation (11)). In addi-
+FIG. 11. Qubit anharmonicity measurements. Anharmonicity ex-             tion, the phase of the transmitted signal also depends on the
+tracted using (a) two-tone and (b) one-tone spectroscopy, probing        qubit state, as seen in Figure 12b. Probing the system at the
+transitions involving higher excited states of the transmon.             frequency located midway between the resonances associated
+                                                                         with |0⟩ and |1⟩ results in equal transmission amplitudes for
+                                                                         either qubit state. In contrast, the maximally separated phase
+where we used that f02 = f01 + f12 .                                     values carry all relevant information to distinguish between
+                                                                         the two states. Thus, this choice of readout-pulse frequency
+                                                                         simplifies identification of the qubit state by encoding the in-
+C.   Single-Shot Readout Calibration                                     formation in a single quadrature value.
+                                                                            Now that we have determined the readout pulse frequency,
+  Establishing single-shot readout of a transmon qubit re-               we might turn our attention to the readout pulse duration to
+quires calibrating readout-pulse frequency and duration, as              optimize the readout protocol for single-shot measurements.
+well as identifying the criteria that enable maximum distinc-            A common representation of the complex transmission data is
+                                                                                                                                      11
+
+the IQ diagram. It consists of a plot in which a measurement         state discrimination and readout fidelity, as discussed in41–45 .
+is represented by a data point with horizontal and vertical co-      The fidelity can also be improved using fast readout schemes
+ordinates corresponding to I and Q values, respectively. For         based on resonator reset46,47 .
+N occurrences of measuring the system prepared in a given
+quantum state, the resulting data points will typically cluster
+in an ellipsoid centered at a mean IQ value. The shape and
+position of this ellipsoid will depend on experimental setup,        D.   Qubit–Qubit Coupling
+demodulation process, and readout parameters. Note that in
+this representation, each point results from a single one-tone          In addition to optimizing single-qubit properties, it is also
+experiment, not from the average of multiple shots as in pre-        essential to characterize the couplings between qubits. These
+vious Figures.                                                       couplings play a central role in the implementation of two-
+   In order to reliably distinguish between qubit states |0⟩ and     qubit gates, which are required to generate entanglement and
+|1⟩, both readout probe tone and pulse parameters must be cal-       enable universal quantum computation. In this tutorial, we
+ibrated to ensure sufficiently high signal-to-noise ratio while      focus on tunable transmon qubits coupled via a bus res-
+reducing the effects of state relaxation during the readout pro-     onator, a widely used architecture in superconducting quan-
+cedure. Figure 13 demonstrates this trend while showing a            tum processors48 . When two qubits are coupled to the same
+typical readout calibration process performed by preparing the       resonator and operated in the dispersive regime, i.e., when
+qubit in the states |0⟩ and |1⟩ and interrogating the resonator at   both qubits are far detuned from the resonator frequency, an
+the chosen readout frequency (see Fig. 12). In all panels, red       effective qubit–qubit interaction arises. In this regime, the ef-
+points correspond to measurements performed after preparing          fective Hamiltonian of the system can be written as49,50
+the qubit in state |0⟩ and blue points correspond to measure-
+ments performed after preparing the qubit in state |1⟩. The                                                  !
+goal of this procedure is to maximize the separation between                     h̄ωk (k)                (k)
+                                                                          H= ∑       σz + h̄ ωr + ∑ χk σz      a† a+
+the two corresponding clusters in the IQ plane by optimizing                k=1,2 2               k=1,2                             (20)
+the readout pulse. Figure 13a shows a set of measurements ob-                                 
+                                                                                                 (1) (2)  (1) (2)
+                                                                                                                   
+tained after interrogating the qubit using a readout pulse with a                         +h̄J σ+ σ− + σ− σ+ ,
+duration of 500 ns. With this pulse configuration, we observe
+almost indistinguishable clusters for either states. Increasing      where ωk are the qubit transition frequencies, ωr is the single
+pulse duration to 1000 ns results in some clear separation be-       mode resonator frequency, χk are the dispersive shifts, and J
+tween the results for states |0⟩ and |1⟩.                            is the effective qubit–qubit coupling strength.
+   In the simplest analysis scheme, a linear threshold is de-           The first two terms correspond to the dispersive qubit–
+fined to separate these regions, and the qubit state is assigned     resonator Hamiltonian (see Eq. (10)), while the last term de-
+based on which side of the threshold the measured point lies.        scribes an effective exchange interaction between the qubits.
+The probability of the qubit being in a given state is then          This interaction is analogous to the J-coupling observed in
+obtained by counting the number of measurement outcomes              NMR experiments. Although there is no real energy exchange
+classified as |0⟩ or |1⟩ and dividing by the total number of         between qubits and the resonator in the dispersive regime, this
+repetitions. The efficiency of the measurement is quantified         effective interaction arises from the virtual exchange of pho-
+by the readout fidelity, defined as                                  tons mediated by the resonator. As a consequence, an exci-
+                             (p00 + p11 )                            tation initially localized in one qubit can be coherently trans-
+                        f=                ,                  (19)    ferred to the other. When the qubits are far detuned from each
+                                  2                                  other, i.e., |ω1 − ω2 | ≫ J, this process becomes energetically
+where p00 (p11 ) is the probability to measure the state |0⟩ (|1⟩)   unfavorable and the interaction is effectively suppressed48 .
+when the qubit is prepared in |0⟩ (|1⟩). Note that the IQ clus-      Therefore, the effective coupling can be dynamically con-
+ters corresponding to the two qubit states may be centered           trolled by tuning the qubit transition frequencies via external
+around arbitrary points depending on experimental conditions.        flux bias.
+In this case, determining the linear threshold for discriminat-         A standard method to determine the coupling strength J is
+ing between qubit states requires determining the optimal pro-       the observation of an avoided level crossing (anticrossing).
+jection direction, for example, based on Linear Discriminant         In this experiment, the two-qubit system is prepared in the
+Analysis.                                                            single-excitation subspace, in state |01⟩ or |10⟩. Then, we
+   Figures 13c-d highlight the double-sided effects of further       sweep the drive frequency of one qubit while varying the flux
+increasing readout pulse duration. While there is an improve-        bias applied to a second, coupled qubit, and monitor transmis-
+ment in fidelity, we start to observe a well-defined cluster of      sion through the readout line around the previously-calibrated
+blue points within the red points distribution. In other words,      transition frequency ( f01 ) of the first qubit. As the flux is var-
+after preparing the qubit in state |1⟩, a relevant portion of the    ied, the transition frequency of the second qubit shifts while
+data is readout as |0⟩. This is not simply due to the overlap        that of the first qubit remains unchanged. As the two qubits
+of the IQ clusters, but due to qubit relaxation flipping the pre-    become resonant with each other, the states |01⟩ and |10⟩
+pared state to |0⟩. More advanced analysis methods, includ-          cease to be the eigenstates of the coupled Hamiltonian. In this
+ing machine-learning-based approaches, can further improve           condition, the eigenstates of the system become the entangled
+                                                                                                                                            12
+
+
+
+
+FIG. 13. Calibrating Readout pulse. Plots show IQ diagrams obtained after interrogating the qubit using distinct readout pulse durations: (a)
+500 ns, (b) 1000 ns, (c) 1500 ns, (d) 2000 ns. All other probe parameters are kept fixed between the graphs. Red points represent results after
+preparing the qubit in state |0⟩. Blue data points are prepared in state |1⟩.
+
+
+superpositions given by48                                                 terization of errors affecting quantum control is of fundamen-
+                                                                          tal importance. In this section, we briefly discuss the main
+                        1                                                 sources of errors in transmon systems. We then present deter-
+                        √ (|01⟩ ± |10⟩) .                       (21)
+                         2                                                ministic benchmarking as an efficient method for error char-
+                                                                          acterization. Finally, we outline strategies to mitigate some of
+   As an example, we consider here the couplings between                  these errors and improve gate performance.
+qubits Q2, Q3 and Q4. In Fig. 14a, we show how the res-
+onance transition frequency of Q3 (see Figure 1a) varies as a
+function of the flux bias applied to Q3 itself. In the sweet spot,        A.   Coherent and Incoherent Errors
+the qubit resonance frequency is first-order insensitive to flux,
+while away from this region the resonance frequency exhibits
+                                                                             Errors affecting qubits can be broadly classified into co-
+an approximately linear dependence on the applied bias. The
+                                                                         herent and incoherent errors, each originating from different
+figure also indicates the points where the resonance frequency
+                                                                         physical mechanisms and requiring distinct mitigation strate-
+of Q3 matches those of Q2 and Q4 when these are biased at
+                                                                         gies. Coherent errors arise primarily from imperfections in the
+their respective sweet spots.
+                                                                         control hardware and pulse calibration. The most common
+   The experiment in which the transition frequency of the
+                                                                         sources of coherent errors are miscalibrated control pulses,
+central Q2 is measured while tuning the flux bias applied to
+                                                                         which lead to incorrect rotation angles, and detuning be-
+Q3 is shown in Figure 14b. In this case, the transition fre-
+                                                                         tween the applied microwave drive and the qubit transition fre-
+quency of Q2 remains approximately constant; however, an
+                                                                         quency. Such detuning results in rotations about unintended
+avoided crossing is clearly observed when both qubits become
+                                                                         axes.
+resonant, indicating coherent coupling mediated by the bus
+                                                                             In the rotating-frame picture, the Hamiltonian governing
+resonator. Near the avoided crossing, the frequencies associ-
+                                                                         single-qubit control is given by Eq. (16). For a gate of duration
+ated the two eigenstates can be fit by49
+                                                                         tg , the intended rotation angle is θ . Under realistic conditions,
+                   ω1 + ω2 1
+                                 q                                       however, the actual implemented rotation deviates from the
+            ω± =            ±      (ω1 − ω2 )2 + 4J 2 .       (22)       target value by an amount δ θ , typically due to pulse ampli-
+                       2       2
+                                                                         tude or duration miscalibration. Ideally, resonant driving cor-
+   At resonance, where ω1 = ω2 , the energy splitting between            responds to Ω = 0, but in practice residual detuning (Ω ̸= 0) is
+the two branches is ∆ω = 2J. This splitting provides a direct            often present. In this case, the qubit accumulates an unwanted
+experimental measure of the qubit–qubit coupling strength.               phase during the gate operation, leading to a phase error de-
+As shown in Fig. 14b, the observed splitting corresponds                 noted by δ φ .
+to a coupling strength of approximately J ≃ 3.0 MHz. Fi-                     In contrast, incoherent errors originate from the interaction
+nally, Fig. 14c shows the analogous experiment performed                 of the qubit with its environment and lead to irreversible loss
+between Q3 and Q4. Since these qubits are not directly cou-              of quantum coherence. These errors are commonly charac-
+pled, no avoided crossing is observed when their frequencies             terized by two fundamental timescales, T1 and T2 . The energy
+coincide, confirming the absence of significant interaction be-          relaxation time T1 quantifies how long the qubit remains in the
+tween them.                                                              excited state before decaying to the ground state by releasing
+                                                                         energy to the environment. The coherence time T2 charac-
+                                                                         terizes the decay of phase coherence of a superposition state
+V.   ERROR CHARACTERIZATION                                              and is influenced by both energy relaxation and pure dephas-
+                                                                         ing processes. Measurements of T2 are particularly sensitive
+   Precise quantum control is essential for the reliable opera-          to low-frequency noise sources such as magnetic-flux noise,
+tion of superconducting qubits. Therefore, a proper charac-              charge noise, and frequency drift. As a result, T2 characteri-
+                                                                                                                                         13
+
+
+
+
+FIG. 14. Qubit–qubit coupling experiments. (a) Transition frequency of Q3 as a function of the applied flux bias. (b) Avoided level crossing
+observed when Q2 and Q3 are brought into resonance, demonstrating coherent coupling between them. The solid black line corresponds to
+the theoretical fit of the coupled-qubit model. (c) Absence of an avoided crossing when Q3 and Q4 are tuned into resonance, indicating that
+these qubits are effectively uncoupled.
+
+
+zation plays a key role in guiding improvements in shielding,           or equivalently,
+filtering, and device design.
+    Incoherent processes acting on a single qubit can be con-                                             2T1 T2
+                                                                                                 Tφ =             .                    (30)
+veniently modeled using the operator-sum (Kraus) represen-                                               2T1 − T2
+tation, which maps the qubit density matrix according to15
+                      ρ(t) = ∑ Ek ρ(0)Ek† ,                   (23)      B.   Deterministic Benchmarking
+                               k
+
+where the Kraus operators Ek satisfy the completeness relation             To complete the characterization of errors affecting a sin-
+                                                                        gle qubit, it is sufficient to determine the set of parameters
+                          ∑ Ek† Ek = I.                       (24)      {T1 , T2 , δ θ , δ φ }, which quantify the dominant incoherent and
+                           k                                            coherent error mechanisms. Several experimental techniques
+  Energy relaxation is commonly modeled as an amplitude-                have been developed to characterize gate errors, each with its
+damping channel. For a qubit, this process is described by two          own strengths and limitations. A recent comprehensive re-
+Kraus operators,                                                        view of these methods can be found in Ref.51 . In this tu-
+                                        √                           torial, we employ a simple and efficient approach known as
+         E0 =
+                 1 √0
+                            ,       E1 =
+                                           0 γ
+                                                    ,     (25)          deterministic benchmarking51 , which enables the estimation
+                 0 1−γ                     0 0                          of both coherent and incoherent errors relevant to single-qubit
+                                                                        gate operations using a small number of state-fidelity mea-
+where γ is the probability of decay from the excited state to the
+                                                                        surements. Deterministic benchmarking is strongly inspired
+ground state during a time interval t. The relaxation parameter
+                                                                        by techniques originally developed in NMR experiments.
+is related to the energy relaxation time T1 by
+                                                                           To determine rotation-angle miscalibration errors, the qubit
+                         γ = 1 − e−t/T1 .                     (26)      is first prepared in the superposition state
+
+  Pure dephasing processes are modeled by a phase-damping                                                |0⟩ + |1⟩
+                                                                                                 |+⟩ =      √      ,                   (31)
+channel, described by the Kraus operators                                                                     2
+       r                         r             
+          1+λ 1 0                     1−λ 1 0                           using a π/2 rotation. A sequence of 2n nominal π pulses
+  E0 =                  ,    E1 =                   , (27)              about the Y axis is then applied, followed by a final −π/2
+            2     0 1                   2   0 −1
+                                                                        pulse that ideally returns the qubit to the ground state |0⟩. In
+where the dephasing parameter λ is related to the pure de-              the presence of pulse miscalibration, however, the probability
+phasing time Tφ by                                                      of finding the qubit in the ground state oscillates sinusoidally
+                                                                        as a function of the number of applied pulses, or equivalently,
+                           λ = e−t/Tφ .                       (28)      the time t↔ during which the π pulses are applied. By fitting
+   The total coherence time T2 is determined by both energy             this oscillatory behavior, the rotation-angle error δ θ can be
+relaxation and pure dephasing, according to                             extracted, with an oscillation frequency given by
+                         1     1   1                                                                       δθ
+                            =    + ,                          (29)                                   ω=        ,                       (32)
+                         T2   2T1 Tφ                                                                       2tg
+                                                                                                                                         14
+
+where tg is the duration of a π pulse. Figure 15a shows a
+representative result obtained for one of our qubits.
+   To characterize phase errors, the sequence of two consec-
+utive Y -axis π pulses is replaced by alternating X and −X π
+pulses. Here, we recall that the equatorial rotation axis is set
+by the drive pulse phase. In this case, the resulting oscillatory
+behavior is sensitive to phase accumulation caused by resid-
+ual detuning. This accumulated phase error, denoted by δ φ ,
+produces an oscillation frequency given by
+                                 δφ
+                           ω=       ,                       (33)
+                                 tg
+as illustrated in Fig. 15b.
+   Energy relaxation is experimentally characterized through
+an inversion-recovery experiment, in which the qubit is pre-
+pared in the excited state |1⟩ and allowed to relax freely back
+to its equilibrium ground state |0⟩. The excited-state popula-
+tion decays exponentially as a function of the free-evolution
+time t↔ , and the relaxation time T1 is extracted from an expo-
+nential fit, following Eq. (26), as shown in Fig. 16a.
+   Dephasing processes can be observed using Ramsey inter-
+ference experiments, in which the qubit is prepared in the su-
+perposition state (31) and allowed to evolve freely for a vari-
+able time interval before the final readout pulse. This mea-        FIG. 15. Error characterization showing the evolution of the proba-
+surement is highly sensitive to slow frequency fluctuations,        bility of finding the qubit in state |0⟩ as a function of t↔ after: (a)
+                                                                    Flip-angle error measurement. Fitting of the oscillatory signal yields
+residual detuning, and other low-frequency noise sources. To
+                                                                    a rotation error of δ θ ≈ 2.2◦ ; (b) Phase error measurement. Fitting
+suppress such slowly varying contributions, a π pulse can be        yields a phase error of δ φ ≈ 1.0◦ .
+inserted at the midpoint of the free-evolution interval, result-
+ing in a Hahn echo experiment. The echo signal typically ex-
+hibits an exponential decay of the form e−t/T2 , from which the
+coherence time T2 is extracted, as illustrated in Fig. 16b.
+
+
+C.   Error Mitigation
+
+   After the characterization of gate errors, it is possible to
+mitigate them in order to improve quantum control. Coher-
+ent errors lead to deterministic deviations from the intended
+single-qubit gate operations. Once the parameters δ θ and δ φ
+are known, it is possible to recalibrate control pulses and re-
+fine pulse parameters initially obtained from the Rabi experi-
+ments discussed in Sec. IV B. A practical procedure consists
+of first estimating the qubit detuning, for example by extract-
+ing δ φ or from the oscillation frequency in a Ramsey exper-
+iment. After compensating for the detuning, the pulse ampli-
+tude can be recalibrated. This procedure improves gate per-
+formance; however, it remains sensitive to slow drifts of qubit
+parameters and therefore requires periodic recalibration.
+   Another widely used strategy to mitigate systematic errors
+is the implementation of control operations that are intrinsi-
+cally robust against variations of qubit parameters. Examples
+include optimized pulse envelopes such as DRAG pulses52,53 ,
+as well as numerically optimized pulses obtained through            FIG. 16. Error characterization showing the evolution of the prob-
+optimal-control methods54 . These approaches contribute to          ability of finding the qubit in state |0⟩ as a function of t↔ after: (a)
+                                                                    Inversion recovery experiment. Fitting yields T1 ≈ 24.5 µs; (b) Ram-
+suppressing leakage and improving gate fidelity.
+                                                                    sey and Hahn echo experiments. Fitting the echo experiment yields
+   A further class of techniques, strongly inspired by NMR ex-      T2 ≈ 9.3 µs. From T1 and T2 we can calculate the pure dephasing
+periments, is based on composite pulses55,56 . In this approach,    time as Tφ ≈ 14.2 µs.
+a single imperfect pulse is replaced by a sequence of imperfect
+                                                                                                                                      15
+
+
+
+
+FIG. 17. Comparison between the probability of finding the intended   FIG. 18. Comparison between the probability of finding the intended
+state after exciting the qubit with a varying even number of imper-   state after Hahn echo and dynamical decoupling sequences. The co-
+fectly calibrated π pulses and composite pulses.                      herence time T2 increases from 13 µs (Hahn echo) to 20 µs under
+                                                                      dynamical decoupling (DD).
+
+
+pulses for which individual errors compensate for each other.
+Although composite pulses are typically longer than simple            out unwanted residual interactions, they can additionally be
+pulses, the resulting operations are significantly more robust        used to mitigate crosstalk and spurious couplings between
+against calibration errors and fluctuations in qubit parameters.      neighboring qubits67 .
+   This effect is illustrated in Fig. 17, where we show the state        It is important to emphasize that a variety of techniques
+fidelity as a function of the number of sequentially applied          have been developed to mitigate errors in transmon-based
+pulses. For this particular experiment, the number of pulses          quantum computing devices. Among these, Pauli twirling68
+was always even, such that the expected final state is the same       is a widely used method in which random Pauli operations are
+as the initial state, |0⟩. When standard calibrated π pulses are      applied to a quantum circuit. More advanced techniques in-
+used, the fidelity decays rapidly due to the accumulation of          clude probabilistic error amplification (PEA) and zero-noise
+systematic errors. In contrast, when each π pulse is replaced         extrapolation methods, in which controlled amounts of noise
+by a composite pulse sequence57 , the decay is significantly          are artificially introduced into the system. By performing
+reduced. For instance, after applying 60 composite pulses,            measurements at different noise levels, it is possible to ex-
+the fidelity remains around 0.7, whereas it drops to around           trapolate the expectation values to the zero-noise limit, pro-
+0.45 for the same number of standard pulses. It is important          viding an estimate of the ideal, noise-free result69 . An-
+to note that each composite pulse used here is approximately          other important class of mitigation strategies targets measure-
+five times longer than a simple pulse. Nevertheless, the im-          ment errors. For instance, Twirled Readout Error eXtinction
+proved robustness compensates for the increased duration. In          (TREX) techniques are designed to reduce the impact of read-
+some cases, the observed performance even exceeds expec-              out imperfections70 .
+tations based solely on T2 measurements, since certain com-              Finally, in addition to the error sources discussed above,
+posite sequences can also effectively refocus environmental           leakage out of the computational subspace constitutes another
+interactions, in a manner analogous to NMR58,59 .                     major contribution to gate infidelity in transmon qubits. Be-
+                                                                      cause leakage is a dynamical effect that depends sensitively on
+   Dephasing errors, on their turn, can be partially miti-
+                                                                      pulse shape, timing, and the multilevel structure of the device,
+gated using dynamical decoupling techniques60,61 . In this ap-
+                                                                      no simple analytical expression can fully capture its impact on
+proach, a sequence of π pulses is applied to the qubit in or-
+                                                                      gate fidelity51 . Nevertheless, leakage can be mitigated using
+der to refocus its evolution and effectively decouple it from
+                                                                      suitably shaped pulses, such as DRAG protocols52,53 .
+environmental noise. This technique suppresses the effect
+of low-frequency fluctuations and has been experimentally
+demonstrated to extend the coherence time T2 in transmon
+qubits62–64 . In Fig. 18, we show an example of a dynamical           VI.   CONCLUSION
+decoupling sequence, namely the KDD protocol65 , applied to
+one of the qubits in our system.                                         Transmon qubits play a central role in superconducting
+   Dynamical decoupling has also been employed to demon-              quantum computing architectures and are also becoming in-
+strate computational advantages, where a quantum speedup              creasingly relevant as versatile quantum systems for sensing,
+was observed only when the computation was protected by               metrology, microwave photonics, and fundamental studies in
+such sequences66 . Since these pulse sequences also average           quantum physics. As more academic laboratories gain access
+                                                                                                                                                           16
+
+to superconducting quantum hardware, the need for practical                   6 C.W. Fink, C.P. Salemi, B.A. Young, D.I. Schuster, and N.A. Kurinsky.
+
+and experimentally oriented references becomes increasingly                      Superconducting quasiparticle-amplifying transmon: A qubit-based sen-
+important.                                                                       sor for mev-scale phonons and single terahertz photons. Phys. Rev. Appl.,
+                                                                                 22:054009, Nov 2024.
+   In this tutorial, we presented a practical guide for the char-              7 X. Gu, A. F. Kockum, A. Miranowicz, Y.-X. Liu, and F. Nori. Microwave
+acterization, calibration, and error analysis of superconduct-                   photonics with superconducting quantum circuits. Physics Reports, 718–
+ing transmon qubits. Using a commercial five-qubit quan-                         719:1–102, 2017.
+                                                                               8 Akash V. Dixit, Srivatsan Chakram, Kevin He, Ankur Agrawal, Ravi K.
+tum processor operated in a dilution refrigerator, we described
+                                                                                 Naik, David I. Schuster, and Aaron Chou. Searching for dark matter with a
+a complete experimental workflow, ranging from cryogenic                         superconducting qubit. Phys. Rev. Lett., 126:141302, Apr 2021.
+setup and microwave wiring to resonator and qubit spec-                        9 C. Braggio, L. Balembois, R. Di Vora, Z. Wang, J. Travesedo, L. Palle-
+troscopy, calibration of control and readout pulses, qubit–                      goix, G. Carugno, A. Ortolan, G. Ruoso, U. Gambardella, D. D’Agostino,
+qubit coupling characterization, and error characterization and                  P. Bertet, and E. Flurin. Quantum-enhanced sensing of axion dark mat-
+mitigation. Figure 19 summarizes the experiments presented                       ter with a transmon-based single microwave photon counter. Phys. Rev. X,
+                                                                                 15:021031, Apr 2025.
+in this work and illustrates a suggested experimental workflow                10 P. Krantz, M. Kjærgaard, F. Yan, T. P. Orlando, S. Gustavsson, and W. D.
+for the characterization and calibration of transmon qubits.                     Oliver. A quantum engineer’s guide to superconducting qubits. Applied
+   Particular emphasis was placed on experimentally relevant                     Physics Reviews, 6(2):021318, 2019.
+                                                                              11 Maxime Yvonne Y. Gao, M. Adriaan Rol, Steven Touzard, and Chen Wang.
+procedures and practical considerations commonly encoun-
+tered in laboratory implementations. In this sense, the tuto-                    Practical guide for building superconducting quantum devices. PRX Quan-
+                                                                                 tum, 2:040202, 2021.
+rial is intended not only as a collection of measurement pro-                 12 G Wendin. Quantum information processing with superconducting circuits:
+tocols, but also as a bridge between the theoretical concepts                    a review. Reports on Progress in Physics, 80(10):106001, sep 2017.
+                                                                              13 Alexandre Blais, Arne L. Grimsmo, S. M. Girvin, and Andreas Wallraff.
+commonly discussed in the literature and the practical opera-
+tion of superconducting quantum hardware. The tutorial does                      Circuit quantum electrodynamics. Rev. Mod. Phys., 93:025005, May 2021.
+                                                                              14 Jens Koch, Terri M. Yu, Jay Gambetta, A. A. Houck, D. I. Schuster, J. Ma-
+not aim to provide a comprehensive overview of all aspects
+                                                                                 jer, Alexandre Blais, M. H. Devoret, S. M. Girvin, and R. J. Schoelkopf.
+of transmon control and characterization, particularly in the                    Charge-insensitive qubit design derived from the cooper pair box. Phys.
+context of large-scale quantum processors. For a broader per-                    Rev. A, 76:042319, Oct 2007.
+                                                                              15 Michael A. Nielsen and Isaac L. Chuang. Quantum Computation and
+spective on the challenges associated with scaling supercon-
+ducting quantum hardware to millions of qubits, we refer the                     Quantum Information: 10th Anniversary Edition. Cambridge University
+                                                                                 Press, 2010.
+reader to the recent review in Ref.71 .                                       16 I. Oliveira, R. Sarthour, T. Bonagamba, E. Azevedo, and J.C.C. Freitas.
+   Finally, we hope that this work contributes to lowering the                   NMR Quantum Information Processing. Elsevier Science, 2011.
+experimental barrier associated with superconducting quan-                    17 Alexandre Blais, Ren-Shou Huang, Andreas Wallraff, S. M. Girvin, and
+
+tum technologies and helps accelerate the dissemination of                       R. J. Schoelkopf. Cavity quantum electrodynamics for superconducting
+practical knowledge within the community. As quantum hard-                       electrical circuits: An architecture for quantum computation. Physical Re-
+                                                                                 view A, 69:062320, 2004.
+ware continues to mature, the development of reliable and                     18 Maxime Boissonneault, J. M. Gambetta, and Alexandre Blais. Improved
+reproducible characterization procedures will remain a cen-                      superconducting qubit readout by qubit-induced nonlinearities. Physical
+tral ingredient for advancing both fundamental research and                      Review Letters, 105:100504, 2010.
+                                                                              19 Carlton M. Caves. Quantum limits on noise in linear amplifiers. Phys. Rev.
+emerging quantum technologies based on superconducting
+circuits.                                                                        D, 26:1817–1839, Oct 1982.
+                                                                              20 Maxime Malnou and José Aumentado. Deconstructing the traveling wave
+
+                                                                                 parametric amplifier. IEEE Transactions on Microwave Theory and Tech-
+                                                                                 niques, 72(4):2158–2167, 2024.
+ACKNOWLEDGMENTS                                                               21 Cora N. Barrett, Amir H. Karamlou, Sarah E. Muschinske, Ilan T. Rosen,
+
+                                                                                 Jochen Braumüller, Rabindra Das, David K. Kim, Bethany M. Niedziel-
+                                                                                 ski, Meghan Schuldt, Kyle Serniak, Mollie E. Schwartz, Jonilyn L. Yoder,
+  This work was supported by CNPq, Finep (Project                                Terry P. Orlando, Simon Gustavsson, Jeffrey A. Grover, and William D.
+01.22.0500.00) and Petrobras (Project 2024/00517-8).                             Oliver. Learning-based calibration of flux crosstalk in transmon qubit ar-
+AMS acknowledges support from FAPERJ (Grant no                                   rays. Phys. Rev. Appl., 20:024070, Aug 2023.
+                                                                              22 Elias Roos Hansen, Ferdinand Kuemmeth, and Joost van der Heijden. Low-
+E-26/203.946/2024) and CNPq (306283/2022-0) . ISO
+                                                                                 temperature benchmarking of qubit control wires by primary electron ther-
+acknowledges support from FAPERJ (Grant no 315078) and                           mometry, 2024.
+CNPq (300644/2005-1).                                                         23 I. Nsanzineza and B. L. T. Plourde. Trapping a single vortex and reducing
+
+1 Morten Kjaergaard, Mollie E. Schwartz, Jochen Braumüller, Philip Krantz,
+                                                                                 quasiparticles in a superconducting resonator. Phys. Rev. Lett., 113:117002,
+                                                                                 Sep 2014.
+  Joel I.-J. Wang, Simon Gustavsson, and William D. Oliver. Superconduct-     24 U. Vool, I. M. Pop, K. Sliwa, B. Abdo, C. Wang, T. Brecht, Y. Y. Gao,
+  ing qubits: Current state of play. Annual Review of Condensed Matter           S. Shankar, M. Hatridge, G. Catelani, M. Mirrahimi, L. Frunzio, R. J.
+  Physics, 11(Volume 11, 2020):369–395, 2020.                                    Schoelkopf, L. I. Glazman, and M. H. Devoret. Non-poissonian quantum
+2 Google Quantum AI and Collaborators. Observation of constructive inter-
+                                                                                 jumps of a fluxonium qubit due to quasiparticle excitations. Phys. Rev. Lett.,
+  ference at the edge of quantum ergodicity. Nature, 646:825–830, 2025.          113:247001, Dec 2014.
+3 IBM Quantum.        Ibm quantum roadmap. https://www.ibm.com/               25 Chen Wang, Y. Yvonne Y. Gao, Ioan M. Pop, Uri Vool, Chris Axline, Teresa
+  roadmaps/quantum/. Accessed online.                                            Brecht, Reinier W. Heeres, Lucio Frunzio, Michel H. Devoret, Giovanni
+4 Sonia Rani, Xi Cao, Alejandro E. Baptista, Axel Hoffmann, and Wolfgang
+                                                                                 Catelani, Leonid I. Glazman, and Robert J. Schoelkopf. Measurement and
+  Pfaff. High-dynamic-range quantum sensing of magnons and their dynam-          control of quasiparticle dynamics in a superconducting qubit. Nature Com-
+  ics using a superconducting qubit. Phys. Rev. Appl., 23:064032, Jun 2025.      munications, 5:5836, 2014.
+5 Agnetta Y Cleland, Wollack, Safavi-Naeini E. Alex, and Amir H. Study-
+                                                                              26 S. Probst, F. B. Song, P. A. Bushev, A. V. Ustinov, and M. Weides. Efficient
+  ing phonon coherence with a quantum sensor. Nature Communications,             and robust analysis of complex scattering data under noise in microwave
+  15:4979, 2024.
+                                                                                                                                                    17
+
+
+
+
+FIG. 19. Diagram summarizing the minimal required steps for transmon qubit characterization. A schematic representation of on-chip
+components and out-of-chip amplification is shown on the top right.
+
+
+ resonators. Review of Scientific Instruments, 86(024706), 2015.                 Thomas A. Ohki. Hardware for dynamic quantum computing. Review of
+27 M. S. Khalil, M. J. A. Stoutimore, F. C. Wellstood, and K. D. Osborn. An      Scientific Instruments, 88(10):104703, 10 2017.
+   analysis method for asymmetric resonator transmission applied to super-    29 Jens Hedegaard Nielsen, Mikhail Astafev, William H. P. Nielsen, Dominik
+
+   conducting devices. Journal of Applied Physics, 111(054510), 2012.            Vogel, Harshit Lakhotia, Alex Johnson, et al. microsoft/Qcodes: QCoDeS
+28 Colm A. Ryan, Blake R. Johnson, Diego Ristè, Brian Donovan, and               0.58.0, 2026.
+                                                                                                                                                          18
+
+30 M. A. Rol, C. Dickel, S. Asaad, N. K. Langford, C. C. Bultink, R. Sagas-      51 Vinay Tripathi, Daria Kowsari, Kumar Saurav, Haimeng Zhang, Eli M.
+
+   tizabal, G. de Lange, X. Fu, S. R. de Jong, F. Luthi, W. Vlothuizen, and         Levenson-Falk, and Daniel A. Lidar. Benchmarking quantum gates and
+   M. Serrao Moreira. PycQED_py3 (v0.2), 2019.                                      circuits. Chemical Reviews, 125(12):5745–5775, 2025.
+31 qkitgroup and KIT PHI. Qkit: A Quantum Measurement Suite in Python.           52 Erik Lucero, Julian Kelly, Radoslaw C. Bialczak, Mike Lenander, Mat-
+
+   https://github.com/qkitgroup/qkit, 2024. Version 0.4.11.                         teo Mariantoni, Matthew Neeley, A. D. O’Connell, Daniel Sank, H. Wang,
+32 Labber. Labber. https://labber.org/, 2026. Accessed: 2026-05-31.                 Martin Weides, James Wenner, Tsuyoshi Yamamoto, A. N. Cleland, and
+33 R. La Rose. Overview and comparison of gate level quantum software               John M. Martinis. Reduced phase error through optimized control of a su-
+   platforms. Quantum, 3:130, 2019.                                                 perconducting qubit. Phys. Rev. A, 82:042339, Oct 2010.
+34 Frederic T. Chong, Diana Franklin, and Margaret Martonosi. Programming        53 J. M. Chow, L. DiCarlo, J. M. Gambetta, F. Motzoi, L. Frunzio, S. M.
+
+   languages and compiler design for realistic quantum hardware. Nature,            Girvin, and R. J. Schoelkopf. Optimized driving of superconducting artifi-
+   549:180, 2017.                                                                   cial atoms for improved single-qubit gates. Phys. Rev. A, 82:040305, Oct
+35 E. Collin, G. Ithier, A. Aassime, P. Joyez, D. Vion, and D. Esteve. Nmr-         2010.
+   like control of a quantum bit superconducting circuit. Phys. Rev. Lett.,      54 Zi-Jie Chen, Hongwei Huang, Lida Sun, Qing-Xuan Jie, Jie Zhou, Ziyue
+
+   93:157005, Oct 2004.                                                             Hua, Yifang Xu, Weiting Wang, Guang-Can Guo, Chang-Ling Zou, Luyan
+36 Jonathan A. Jones. Controlling nmr spin systems for quantum computation.         Sun, and Xu-Bo Zou. Robust and optimal control of open quantum systems.
+   Progress in Nuclear Magnetic Resonance Spectroscopy, 140-141:49–85,              Science Advances, 11(9):eadr0875, 2025.
+   2024.                                                                         55 Malcolm H. Levitt. Composite pulses. Progress in Nuclear Magnetic Res-
+37 C. A. Ryan, C. Negrevergne, M. Laforest, E. Knill, and R. Laflamme.              onance Spectroscopy, 18(2):61–122, 1986.
+   Liquid-state nuclear magnetic resonance as a testbed for developing quan-     56 William G. Alway and Jonathan A. Jones. Arbitrary precision compos-
+
+   tum control methods. Phys. Rev. A, 78:012328, Jul 2008.                          ite pulses for nmr quantum computing. Journal of Magnetic Resonance,
+38 F. Motzoi, J. M. Gambetta, P. Rebentrost, and F. K. Wilhelm. Simple pulses       189(1):114–120, 2007.
+   for elimination of leakage in weakly nonlinear qubits. Phys. Rev. Lett.,      57 C. A. Ryan, J. S. Hodges, and D. G. Cory. Robust decoupling techniques to
+
+   103:110501, 2009.                                                                extend quantum coherence in diamond. Phys. Rev. Lett., 105:200402, Nov
+39 J. M. Gambetta, F. Motzoi, S. T. Merkel, and F. K. Wilhelm. Analytic             2010.
+   control methods for high-fidelity unitary operations in a weakly nonlinear    58 Alexandre M. Souza, Roberto S. Sarthour, Ivan S. Oliveira, and Dieter
+
+   oscillator. Phys. Rev. A, 83:012308, 2011.                                       Suter. High-fidelity gate operations for quantum computing beyond de-
+40 Zijun Chen, Julian Kelly, Chris Quintana, R. Barends, B. Campbell,               phasing time limits. Phys. Rev. A, 92:062332, Dec 2015.
+   Yu Chen, B. Chiaro, A. Dunsworth, A. G. Fowler, E. Lucero, E. Jeffrey,        59 Alexandre M. Souza, Gonzalo A. Álvarez, and Dieter Suter. Experimental
+
+   A. Megrant, J. Mutus, M. Neeley, C. Neill, P. J. J. O’Malley, P. Roushan,        protection of quantum gates against decoherence and control errors. Phys.
+   D. Sank, A. Vainsencher, J. Wenner, T. C. White, A. N. Korotkov, and             Rev. A, 86:050301(R), Nov 2012.
+   John M. Martinis. Measuring and suppressing quantum state leakage in a        60 Alexandre M. Souza, Gonzalo A. Álvarez, and Dieter Suter. Robust dy-
+
+   superconducting qubit. Phys. Rev. Lett., 116:020501, Jan 2016.                   namical decoupling. Philosophical Transactions of the Royal Society A:
+41 Jay Gambetta, W. A. Braff, A. Wallraff, S. M. Girvin, and R. J. Schoelkopf.      Mathematical, Physical and Engineering Sciences, 370(1976):4748–4769,
+   Protocols for optimal readout of qubits using a continuous quantum nonde-        10 2012.
+   molition measurement. Phys. Rev. A, 76:012325, Jul 2007.                      61 Dieter Suter and Gonzalo A. Álvarez. Colloquium: Protecting quantum
+42 Colm A. Ryan, Blake R. Johnson, Jay M. Gambetta, Jerry M. Chow, Mar-             information against environmental noise. Rev. Mod. Phys., 88:041001, Oct
+   cus P. da Silva, Oliver E. Dial, and Thomas A. Ohki. Tomography via              2016.
+   correlation of noisy measurement records. Phys. Rev. A, 91:022118, Feb        62 Alexandre M. Souza. Process tomography of robust dynamical decoupling
+
+   2015.                                                                            with superconducting qubits. Quantum Information Processing, 20:237,
+43 Andreas Bengtsson, Alex Opremcak, Mostafa Khezri, Daniel Sank,                   2011.
+   Alexandre Bourassa, Kevin J. Satzinger, Sabrina Hong, Catherine Erick-        63 Bibek Pokharel, Namit Anand, Benjamin Fortman, and Daniel A. Lidar.
+
+   son, Brian J. Lester, Kevin C. Miao, Alexander N. Korotkov, Julian Kelly,        Demonstration of fidelity improvement using dynamical decoupling with
+   Zijun Chen, and Paul V. Klimov. Model-based optimization of supercon-            superconducting qubits. Phys. Rev. Lett., 121:220502, Nov 2018.
+   ducting qubit readout. Phys. Rev. Lett., 132:100603, Mar 2024.                64 Nic Ezzell, Bibek Pokharel, Lina Tewala, Gregory Quiroz, and Daniel A.
+44 Aniket Chatterjee, Jonathan Schwinger, and Yvonne Y. Gao. Enhanced               Lidar. Dynamical decoupling for superconducting qubits: A performance
+   qubit readout via reinforcement learning. Phys. Rev. Appl., 23:054057, May       survey. Phys. Rev. Appl., 20:064027, Dec 2023.
+   2025.                                                                         65 Alexandre M. Souza, Gonzalo A. Álvarez, and Dieter Suter. Robust dy-
+45 V. Stasino, P. Mastrovito, C. Cosenza, A. Levochkina, M. Esposito,               namical decoupling for quantum computing and quantum memory. Phys.
+   D. Montemurro, G. P. Pepe, A. Bruno, F. Tafuri, D. Massarotti, and H. G.         Rev. Lett., 106:240501, Jun 2011.
+   Ahmad. Implementation and readout of maximally entangled two-qubit            66 Bibek Pokharel and Daniel A. Lidar. Demonstration of algorithmic quan-
+
+   gates quantum circuits in a superconducting quantum processor. Journal of        tum speedup. Phys. Rev. Lett., 130:210602, May 2023.
+   Superconductivity and Novel Magnetism, 38:129, 2025.                          67 Vinay Tripathi, Huo Chen, Mostafa Khezri, Ka-Wa Yip, E.M. Levenson-
+46 C. C. Bultink, M. A. Rol, T. E. O’Brien, X. Fu, B. C. S. Dikken, C. Dickel,      Falk, and Daniel A. Lidar. Suppression of crosstalk in superconducting
+   R. F. L. Vermeulen, J. C. de Sterke, A. Bruno, R. N. Schouten, and L. Di-        qubits using dynamical decoupling. Phys. Rev. Appl., 18:024068, Aug
+   Carlo. Active resonator reset in the nonlinear dispersive regime of circuit      2022.
+   qed. Phys. Rev. Appl., 6:034008, Sep 2016.                                    68 Joel J. Wallman and Joseph Emerson. Noise tailoring for scalable quan-
+47 D. T. McClure, Hanhee Paik, L. S. Bishop, M. Steffen, Jerry M. Chow, and         tum computation via randomized compiling. Phys. Rev. A, 94:052325, Nov
+   Jay M. Gambetta. Rapid driven reset of a qubit readout resonator. Phys.          2016.
+   Rev. Appl., 5:011001, Jan 2016.                                               69 Youngseok Kim, Andrew Eddins, Sajant Anand, Ken Xuan Wei, Ewout
+48 J. Majer, J. M. Chow, J. M. Gambetta, Jens Koch, B. R. Johnson, J. A.            van den Berg, Sami Rosenblatt, Hasan Nayfeh, Yantao Wu, Michael P. Za-
+   Schreier, L. Frunzio, D. I. Schuster, A. A. Houck, A. Wallraff, A. Blais,        letel, Kristan Temme, and Abhinav Kandala. Evidence for the utility of
+   M. H. Devoret, S. M. Girvin, and R. J. Schoelkopf. Coupling supercon-            quantum computing before fault tolerance. Nature, 618(7965):500–505,
+   ducting qubits via a cavity bus. Nature, 449:443, 2007.                          2023.
+49 S. Filipp, M. Göppl, J. M. Fink, M. Baur, R. Bianchetti, L. Steffen, and      70 Ewout van den Berg, Zlatko K. Minev, and Kristan Temme. Model-free
+
+   A. Wallraff. Multimode mediated qubit-qubit coupling and dark-state sym-         readout-error mitigation for quantum expectation values. Phys. Rev. A,
+   metries in circuit quantum electrodynamics. Phys. Rev. A, 83:063827, Jun         105:032620, Mar 2022.
+   2011.                                                                         71 Masoud Mohseni, Artur Scherer, K. Grace Johnson, Oded Wertheim,
+50 Alexandre Blais, Jay Gambetta, A. Wallraff, D. I. Schuster, S. M. Girvin,        Matthew Otten, Namit Anand, Navid Anjum Aadit, Yuri Alexeev, Gi-
+   M. H. Devoret, and R. J. Schoelkopf. Quantum-information processing              lad Ben-Shach, Kirk M. Bresniker, Kerem Y. Camsari, Barbara Chapman,
+   with circuit quantum electrodynamics. Phys. Rev. A, 75:032329, Mar 2007.         Soumitra Chatterjee, Shuvro Chowdhury, Gebremedhin A. Dagnew, Tom
+                                                                                                                                                19
+
+Dvir, Aniello Esposito, Farah Fahim, Michael Ferguson, Marco Fiorentino,    Silva, John Sorebo, Panagiotis Spentzouris, Ziv Steiner, Boyan Torosov,
+Archit Gajjar, Katerina Gratsea, Gaurav Gyawali, Christian Heiter, Ali      Davide Venturelli, Robert J. Visser, Zak Webb, Xin Zhan, Yonatan Cohen,
+H. Z. Kavaki, Abdullah Khalid, Xiangzhou Kong, Bohdan Kulchytskyy,          Pooya Ronagh, Alan Ho, Raymond G. Beausoleil, and John M. Martinis.
+Elica Kyoseva, Ruoyu Li, P. Aaron Lott, Igor L. Markov, Robert F. McDer-    How to build a quantum supercomputer: Scaling from hundreds to millions
+mott, Lucas Morais, Giacomo Pedretti, Pooja Rao, Eleanor Rieffel, Allyson   of qubits. arXiv:2411.10406, 2026.
+

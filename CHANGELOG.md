@@ -22,6 +22,11 @@ All notable changes to this repository. Format follows [Keep a Changelog](https:
 ### Known, not changed
 - Ten expected invariants are false (Unicode NFC/NFD, the `々` iteration mark, blank KB text, attribution flag disagreement between two modules, and others). They are pinned as counterexamples in `tests/test_properties.py` and listed in `docs/INVARIANTS.md`. Fixing them changes what the V0 baseline returns, which is the owner's decision.
 
+### KB source pass (2026-12-24)
+- KB 22 → 24: `transmon` and `anharmonicity` (both established) added from the production KB, text unchanged, after their sources were read (Koch et al. 2007 and arXiv:2606.03815 whole; Krantz et al. 2019, body; TU Delft lecture notes ch. 4; IBM Qiskit textbook). Every entry passes the wiki gate in 7 locales; no test pin changed.
+- Held for the owner: `rabi_oscillation` (with `anharmonicity` it changes a pinned query ranking), `spectroscopy` and `t1_t2_coherence` (one statement each does not match the sources). Details: [`docs/KB-SOURCE-LOG.md`](docs/KB-SOURCE-LOG.md).
+- `docs/literature/souza-2026-characterizing-transmon-qubits.txt`: full text (CC BY 4.0, arXiv:2606.03815v1, unabridged); licence table updated.
+
 ### KB source pass (2026-12-22)
 - KB 20 → 22: `amplitude` and `collapse` (both established) added from the production KB, text unchanged. Their sources were read in full this time (Preskill Ph219 ch. 2; Watrous lessons 1, 2 and 8; three Stanford SEP entries; IBM; MIT OCW 8.04 lecture 6). Every entry passes the wiki gate in 7 locales; the pinned lists did not change.
 - For the owner: `magic_states` calls the cultivation experiment (arXiv:2512.13908) "not yet peer-reviewed". Crossref lists it in Science 394, 1007–1012 since 2026-11-26. Corrected the same day on the owner's instruction: the production KB text was changed first, then copied here in all 7 locales, with asOfDate 2026-12-22. Details: [`docs/KB-SOURCE-LOG.md`](docs/KB-SOURCE-LOG.md).

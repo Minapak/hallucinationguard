@@ -1,0 +1,414 @@
+{
+  "id": "transmon",
+  "certainty": "established",
+  "certaintyNote": "Definition + weak-anharmonicity physics cross-checked against Koch 2007 and Krantz et al., Appl. Phys. Rev. 6, 021318 (2019). arXiv 2026 refs existence-verified 2026-07-03. Extracted 2026-12-24 from the production KB, text unchanged; verifiedBy is the owner's earlier record and is not updated by this pass. Source cross-check 2026-12-24 (automated, sources opened that day; details in docs/KB-SOURCE-LOG.md): Koch et al. 2007 (arXiv:cond-mat/0703002v2, all 21 pages), Krantz et al. 2019 (arXiv:1904.06560v5, body pp. 1-55), Ciani, DiVincenzo and Terhal (TU Delft, arXiv:2312.05329v2) ch. 4 (pp. 55-80 of 142), the IBM Qiskit textbook page on transmon physics and arXiv:2606.03815v1 (19 pages) were read in full: a Josephson junction shunted by a large capacitor, unequal level spacing from the junction, higher levels that remain, insensitivity to charge noise, the origin of the name, and microwave-pulse gates are supported. Two statements are supported in part: the sources say the design gives up anharmonicity, not charge dispersion, to gain charge-noise insensitivity; and they give operating temperatures between about 9 and 20 mK, so 'roughly 15 mK' is within their range but is not a figure any of them states.",
+  "sourceRef": "Koch et al., Charge-insensitive qubit design derived from the Cooper pair box, Phys. Rev. A 76, 042319 (2007), doi:10.1103/PhysRevA.76.042319",
+  "etymology": {
+    "certainty": "established",
+    "sourceRef": "Koch et al., Charge-insensitive qubit design derived from the Cooper pair box, Phys. Rev. A 76, 042319 (2007), doi:10.1103/PhysRevA.76.042319",
+    "english": "A portmanteau coined by Koch et al. in their 2007 paper: short for 'TRANSMission-line shunted plasma oscillation qubit'. It happens to read like 'transistor + -on', but the 'trans' actually comes from 'transmission line'.",
+    "cjk": {
+      "hanja": null,
+      "breakdown": "트랜스몬 — 외래어(transmission line에서 딴 합성어), 한자 표기 없음",
+      "kpsOfficial": null,
+      "ja": "トランズモン（トランスモン）",
+      "zh": "Transmon 量子比特（통상 영문 원어 사용）"
+    },
+    "translations": {
+      "en": "'Transmon' was coined by Jens Koch and colleagues in their 2007 paper. It is squeezed out of a much longer mouthful: 'TRANSMission-line shunted plasma oscillation qubit'. The word happens to look like 'transistor' plus the physics suffix '-on', but that is a coincidence — the 'trans' truly comes from 'transmission line', the little wire structure attached to the qubit.",
+      "ko": "'트랜스몬'은 2007년 옌스 코흐(Koch) 연구팀 논문에서 만들어진 말이에요. 'TRANSMission-line shunted plasma oscillation qubit'(전송선로를 단 플라스마 진동 큐비트)이라는 긴 이름을 꾹 눌러 줄인 것이죠. transistor(트랜지스터)+입자 접미사 -on처럼 보이지만 그건 우연이고, trans는 정말로 큐비트에 붙인 작은 전송선로(transmission line)에서 왔답니다. 한국어도 외래어 그대로 '트랜스몬'이라고 써요.",
+      "ja": "「トランズモン」は2007年、イェンス・コッホ（Koch）らの論文で作られた言葉です。「TRANSMission-line shunted plasma oscillation qubit（伝送線路を付けたプラズマ振動量子ビット）」という長い名前をぎゅっと縮めたものです。「トランジスタ＋粒子の接尾辞 -on」のように見えますが、それは偶然で、trans は本当に量子ビットに付けた伝送線路（transmission line）から来ています。",
+      "zh-Hans": "“Transmon”是延斯·科赫（Koch）等人在2007年的论文中造出的词，由一长串名字压缩而来：“TRANSMission-line shunted plasma oscillation qubit”（接了传输线的等离子体振荡量子比特）。它看上去像“晶体管（transistor）+ 粒子后缀 -on”，但那只是巧合——trans 确确实实来自“传输线”（transmission line），也就是接在量子比特上的那段小导线。中文文献通常直接使用英文原词。",
+      "de": "'Transmon' wurde 2007 von Jens Koch und Kollegen in ihrem Fachartikel geprägt. Es ist aus einem viel längeren Ungetüm zusammengepresst: 'TRANSMission-line shunted plasma oscillation qubit'. Das Wort sieht zufällig aus wie 'Transistor' plus der Physik-Endung '-on', aber das ist Zufall — das 'trans' stammt wirklich von der 'transmission line', der kleinen Leitungsstruktur am Qubit.",
+      "fr": "« Transmon » a été forgé par Jens Koch et ses collègues dans leur article de 2007. C'est la compression d'un nom bien plus long : « TRANSMission-line shunted plasma oscillation qubit ». Le mot ressemble par hasard à « transistor » plus le suffixe physique « -on », mais c'est une coïncidence — le « trans » vient vraiment de « transmission line », la petite ligne de transmission attachée au qubit.",
+      "es": "'Transmon' fue acuñado por Jens Koch y sus colegas en su artículo de 2007. Está comprimido de un nombre mucho más largo: 'TRANSMission-line shunted plasma oscillation qubit'. La palabra parece 'transistor' más el sufijo físico '-on', pero es casualidad — el 'trans' viene de verdad de 'transmission line', la pequeña línea de transmisión unida al qubit."
+    }
+  },
+  "category": "hardware",
+  "difficultyLevel": 3,
+  "prerequisites": [
+    "qubit",
+    "superposition"
+  ],
+  "translations": {
+    "en": {
+      "title": "Transmon",
+      "shortDefinition": "The transmon is a superconducting qubit — a lithographically fabricated artificial atom whose Josephson junction makes it a weakly anharmonic, charge-noise-insensitive multi-level system.",
+      "detailedExplanation": "The transmon is a superconducting qubit: a solid-state 'artificial atom' fabricated lithographically from a Josephson junction shunted by a large capacitor. Cooled to roughly 15 millikelvin — about 180 times colder than the 2.7 K cosmic microwave background — the circuit exhibits quantized energy levels. The Josephson junction's nonlinearity makes those levels unequally spaced, turning the circuit into a weakly anharmonic oscillator whose two lowest levels {|0⟩, |1⟩} serve as the computational subspace. Crucially, the transmon is not a true two-level system: levels |2⟩ and above always exist, which is why leakage matters. Introduced at Yale in 2007 (Koch et al.), the design deliberately trades charge dispersion for coherence, making the qubit insensitive to charge noise. Gates are executed as shaped microwave pulses lasting tens of nanoseconds (~40 ns), and the qubit's coupling to its environment is characterized by relaxation (T1) and dephasing (T2) times that differ between qubits and drift from day to day.",
+      "analogies": [
+        "A transmon is like a three-story apartment building where everyone has agreed to use only floors 1 and 2 (|0⟩ and |1⟩). Floor 3 (|2⟩) is always there — and if you press the elevator button too hard, the elevator sometimes stops there, ruining the computation. The building has more floors; we simply promise not to visit them.",
+        "The name 'transmon' is an acronym coined at Yale in 2007: transmission-line shunted plasma oscillation qubit. 'Superconductivity' itself comes from Latin super- 'beyond' + conducere 'to lead together' — conduction surpassed, electricity flowing forever with zero resistance.",
+        "The chip is like an extraordinarily sensitive cooking pot: footsteps in the next room are enough to change the flavor. So it cooks in the quietest, coldest kitchen there is — a 15 mK dilution refrigerator, which makes the coldest spot in the universe a laboratory on Earth."
+      ],
+      "commonMisconceptions": [
+        "A transmon qubit is NOT a true two-level system — the textbook Bloch-sphere picture hides levels |2⟩ and above, which is exactly where leakage errors live.",
+        "T1 and T2 are NOT fixed constants of a device — they differ between qubits on the same chip and drift from day to day, so yesterday's optimal control pulse may not be optimal today."
+      ],
+      "keyTakeaways": [
+        "Transmons operate at about 15 mK — roughly 180 times colder than the 2.7 K background temperature of outer space.",
+        "The Josephson junction's nonlinearity breaks the equal level spacing of a harmonic oscillator, defining the computational subspace {|0⟩, |1⟩} — but higher levels never disappear.",
+        "The 2007 Yale design (Koch et al.) trades charge dispersion for charge-noise insensitivity; gates are shaped microwave pulses of tens of nanoseconds (~40 ns), and T1/T2 must be re-measured regularly."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "A transmon chip operates at about 15 mK. How does this compare to the 2.7 K cosmic microwave background of outer space?",
+          "questionType": "multipleChoice",
+          "options": [
+            "About the same temperature",
+            "About 18 times colder",
+            "About 180 times colder",
+            "About 1,800 times colder"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "2.7 K divided by 0.015 K is 180 — the dilution refrigerator holding the chip is about 180 times colder than the background of space.",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "Which circuit element gives the transmon its unequal energy-level spacing?",
+          "questionType": "multipleChoice",
+          "options": [
+            "The large shunt capacitor",
+            "The Josephson junction",
+            "A linear inductor",
+            "The microwave drive line"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "The Josephson junction is the only nonlinear element; its nonlinearity breaks the harmonic oscillator's equal spacing, making a usable qubit possible. The shunt capacitor is linear — it reduces charge sensitivity but adds no anharmonicity.",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "ko": {
+      "title": "트랜스몬",
+      "shortDefinition": "트랜스몬은 초전도 큐비트입니다 — 조셉슨 접합 덕분에 약비조화적이고 전하 잡음에 둔감한 다준위 시스템이 된, 리소그래피로 제작된 인공 원자입니다.",
+      "detailedExplanation": "트랜스몬은 초전도 큐비트입니다. 조셉슨 접합에 대형 병렬 커패시터를 붙여 리소그래피로 제작한 고체 상태 '인공 원자'로, 약 15 밀리켈빈 — 우주 마이크로파 배경(2.7 K)보다 약 180배 낮은 온도 — 까지 냉각되면 양자화된 에너지 준위를 갖습니다. 조셉슨 접합의 비선형성이 준위 간격을 어긋나게 만들어 회로를 약비조화 진동자로 바꾸고, 가장 낮은 두 준위 {|0⟩, |1⟩}가 계산 부분공간이 됩니다. 중요한 것은 트랜스몬이 진짜 2준위 시스템이 아니라는 점입니다 — |2⟩ 이상의 준위가 항상 존재하며, 이것이 누설이 문제가 되는 이유입니다. 2007년 예일대에서 제안된 이 설계(Koch et al.)는 전하 분산을 의도적으로 희생하여 전하 잡음에 둔감한 큐비트를 만들었습니다. 게이트는 수십 나노초(~40 ns) 길이의 성형된 마이크로파 펄스로 실행되며, 환경과의 결합은 큐비트마다 다르고 날마다 요동하는 T1(에너지 이완)·T2(위상 결맞음) 시간으로 특성화됩니다.",
+      "analogies": [
+        "트랜스몬은 모두가 1층(|0⟩)과 2층(|1⟩)만 쓰기로 약속한 3층 아파트와 같습니다. 3층(|2⟩)은 언제나 그 자리에 있고, 엘리베이터 버튼을 너무 세게 누르면 가끔 3층에 서버립니다 — 계산이 망가진 상태죠. 건물에는 층이 더 있지만, 우리는 가지 않기로 약속했을 뿐입니다.",
+        "초전도(超傳導)는 '넘을 초(超) + 전할 전(傳) + 이끌 도(導)' — 전도를 뛰어넘어 저항 0으로 전기가 영원히 흐르는 상태라는 뜻입니다. '트랜스몬'이라는 이름 자체는 2007년 예일대에서 만든 transmission-line shunted plasma oscillation qubit의 준말입니다.",
+        "칩은 세상에서 가장 예민한 냄비와 같습니다. 옆방의 발소리만으로도 맛이 변할 정도라서, 세상에서 가장 조용하고 가장 추운 부엌 — 15 mK 희석 냉동기 — 안에서 요리합니다. 우주에서 가장 추운 곳이 사실은 지구의 실험실인 셈입니다."
+      ],
+      "commonMisconceptions": [
+        "트랜스몬 큐비트는 진짜 2준위 시스템이 아닙니다 — 교과서의 블로흐 구 그림은 |2⟩ 이상의 준위를 숨기고 있으며, 누설 에러가 사는 곳이 바로 거기입니다.",
+        "T1과 T2는 고정된 상수가 아닙니다 — 같은 칩의 큐비트끼리도 다르고 같은 큐비트도 날마다 요동하므로, 어제의 최적 제어 펄스가 오늘은 최적이 아닐 수 있습니다."
+      ],
+      "keyTakeaways": [
+        "트랜스몬은 약 15 mK에서 동작합니다 — 우주 배경 온도 2.7 K보다 약 180배 낮습니다.",
+        "조셉슨 접합의 비선형성이 조화 진동자의 균등한 준위 간격을 깨뜨려 계산 부분공간 {|0⟩, |1⟩}을 정의합니다 — 하지만 상위 준위는 결코 사라지지 않습니다.",
+        "2007년 예일대 설계(Koch et al.)는 전하 분산을 희생해 전하 잡음 둔감성을 얻었습니다. 게이트는 수십 나노초(~40 ns)의 성형 마이크로파 펄스이며, T1/T2는 주기적으로 다시 측정해야 합니다."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "트랜스몬 칩은 약 15 mK에서 동작합니다. 우주의 마이크로파 배경 온도 2.7 K과 비교하면 어느 정도입니까?",
+          "questionType": "multipleChoice",
+          "options": [
+            "거의 같은 온도",
+            "약 18배 낮음",
+            "약 180배 낮음",
+            "약 1,800배 낮음"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "2.7 K ÷ 0.015 K = 180 — 칩이 들어 있는 희석 냉동기는 우주 배경보다 약 180배 차갑습니다.",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "트랜스몬의 에너지 준위 간격을 불균등하게 만드는 회로 소자는 무엇입니까?",
+          "questionType": "multipleChoice",
+          "options": [
+            "대형 병렬 커패시터",
+            "조셉슨 접합",
+            "선형 인덕터",
+            "마이크로파 구동선"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "조셉슨 접합은 유일한 비선형 소자입니다. 그 비선형성이 조화 진동자의 균등한 간격을 깨뜨려 사용 가능한 큐비트를 만듭니다. 병렬 커패시터는 선형 소자로, 전하 민감도는 줄이지만 비조화성을 더하지는 않습니다.",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "ja": {
+      "title": "トランズモン",
+      "shortDefinition": "トランズモンは超伝導量子ビットです — ジョセフソン接合により弱非調和で電荷ノイズに鈍感な多準位系となった、リソグラフィで作製される人工原子です。",
+      "detailedExplanation": "トランズモンは超伝導量子ビットです。ジョセフソン接合に大きな並列キャパシタを組み合わせ、リソグラフィで作製された固体の「人工原子」であり、約15ミリケルビン — 宇宙マイクロ波背景放射（2.7 K）より約180倍も低い温度 — まで冷却されると量子化されたエネルギー準位を持ちます。ジョセフソン接合の非線形性が準位間隔を不均等にして回路を弱非調和振動子に変え、最も低い2つの準位 {|0⟩, |1⟩} が計算部分空間となります。重要なのは、トランズモンが真の2準位系ではないことです — |2⟩以上の準位が常に存在し、これがリーケージ（漏洩）が問題となる理由です。2007年にイェール大学で提案されたこの設計（Koch et al.）は、電荷分散を意図的に犠牲にして電荷ノイズに鈍感な量子ビットを実現しました。ゲートは数十ナノ秒（約40 ns）の整形マイクロ波パルスとして実行され、環境との結合は量子ビットごとに異なり日々変動するT1（エネルギー緩和）・T2（位相コヒーレンス）時間で特徴づけられます。",
+      "analogies": [
+        "トランズモンは、みんなが1階（|0⟩）と2階（|1⟩）だけを使うと約束した3階建てのアパートのようなものです。3階（|2⟩）は常にそこにあり、エレベーターのボタンを強く押しすぎると、たまに3階に止まってしまいます — 計算が壊れた状態です。建物にはもっと上の階もありますが、行かないと約束しているだけなのです。",
+        "超伝導の「超」は「超える」、「伝導」は「伝え導く」— 抵抗ゼロで電気が永遠に流れる「伝導を超えた」状態を意味します。「トランズモン」という名前自体は、2007年にイェール大学で作られた transmission-line shunted plasma oscillation qubit の略語です。",
+        "チップは極めて敏感な鍋のようなものです。隣の部屋の足音だけで味が変わってしまうほどなので、世界で最も静かで最も寒い台所 — 15 mK の希釈冷凍機 — の中で調理します。宇宙で最も寒い場所は、実は地球上の実験室の中なのです。"
+      ],
+      "commonMisconceptions": [
+        "トランズモン量子ビットは真の2準位系ではありません — 教科書のブロッホ球の図は|2⟩以上の準位を隠しており、リーケージエラーが住んでいるのはまさにそこです。",
+        "T1とT2はデバイスの固定定数ではありません — 同じチップ上の量子ビット同士でも異なり、同じ量子ビットでも日々変動するため、昨日の最適な制御パルスが今日も最適とは限りません。"
+      ],
+      "keyTakeaways": [
+        "トランズモンは約15 mKで動作します — 宇宙の背景温度2.7 Kより約180倍も低温です。",
+        "ジョセフソン接合の非線形性が調和振動子の均等な準位間隔を破り、計算部分空間 {|0⟩, |1⟩} を定義します — しかし上位準位は決して消えません。",
+        "2007年のイェール大学の設計（Koch et al.）は電荷分散を犠牲にして電荷ノイズ鈍感性を獲得しました。ゲートは数十ナノ秒（約40 ns）の整形マイクロ波パルスであり、T1/T2は定期的に測り直す必要があります。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "トランズモンチップは約15 mKで動作します。宇宙のマイクロ波背景温度2.7 Kと比べるとどの程度ですか？",
+          "questionType": "multipleChoice",
+          "options": [
+            "ほぼ同じ温度",
+            "約18倍低温",
+            "約180倍低温",
+            "約1,800倍低温"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "2.7 K ÷ 0.015 K = 180 — チップを収める希釈冷凍機は宇宙背景より約180倍も冷たいのです。",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "トランズモンのエネルギー準位間隔を不均等にしている回路素子はどれですか？",
+          "questionType": "multipleChoice",
+          "options": [
+            "大きな並列キャパシタ",
+            "ジョセフソン接合",
+            "線形インダクタ",
+            "マイクロ波駆動線"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "ジョセフソン接合は唯一の非線形素子です。その非線形性が調和振動子の均等な間隔を破り、使える量子ビットを可能にします。並列キャパシタは線形素子で、電荷感度を下げますが非調和性は加えません。",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "zh-Hans": {
+      "title": "Transmon 量子比特",
+      "shortDefinition": "Transmon是一种超导量子比特 — 通过光刻工艺制成的人造原子，约瑟夫森结使它成为弱非谐、对电荷噪声不敏感的多能级系统。",
+      "detailedExplanation": "Transmon是一种超导量子比特：由约瑟夫森结与大并联电容通过光刻工艺制成的固态'人造原子'。冷却到约15毫开 — 比宇宙微波背景（2.7 K）低约180倍 — 后，电路呈现量子化的能级。约瑟夫森结的非线性使能级间距不再相等，把电路变成弱非谐振子，其最低的两个能级 {|0⟩, |1⟩} 构成计算子空间。关键在于，transmon并不是真正的二能级系统：|2⟩及更高能级始终存在，这正是泄漏问题的根源。该设计于2007年由耶鲁大学提出（Koch等人），刻意牺牲电荷色散来换取对电荷噪声的不敏感性。门操作通过持续数十纳秒（约40 ns）的整形微波脉冲执行，量子比特与环境的耦合由T1（能量弛豫）和T2（相位相干）时间表征 — 这些时间在同一芯片的不同量子比特之间各不相同，而且逐日漂移。",
+      "analogies": [
+        "Transmon就像一栋三层公寓楼，大家约好只使用1层（|0⟩）和2层（|1⟩）。3层（|2⟩）一直都在 — 如果电梯按钮按得太重，电梯有时会停在3层，计算就毁了。楼里还有更高的楼层，我们只是承诺不去而已。",
+        "超导的'超'是超越，'导'是传导 —— 意为'超越传导'：电流以零电阻永远流动的状态。'transmon'这个名字本身是2007年耶鲁大学创造的缩写：transmission-line shunted plasma oscillation qubit（传输线并联等离子体振荡量子比特）。",
+        "芯片就像一口极其敏感的锅：隔壁房间的脚步声都足以改变味道。所以它在世界上最安静、最寒冷的厨房里烹饪 — 15 mK的稀释制冷机。宇宙中最冷的地方，其实是地球上的实验室。"
+      ],
+      "commonMisconceptions": [
+        "Transmon量子比特并不是真正的二能级系统 — 教科书的布洛赫球图景隐藏了|2⟩及更高能级，而泄漏错误恰恰住在那里。",
+        "T1和T2不是器件的固定常数 — 同一芯片上的量子比特之间各不相同，同一个量子比特也逐日漂移，所以昨天的最优控制脉冲今天未必最优。"
+      ],
+      "keyTakeaways": [
+        "Transmon工作在约15 mK — 比外太空2.7 K的背景温度低约180倍。",
+        "约瑟夫森结的非线性打破了谐振子等间距的能级结构，定义了计算子空间 {|0⟩, |1⟩} — 但更高能级永远不会消失。",
+        "2007年耶鲁大学的设计（Koch等人）以电荷色散换取对电荷噪声的不敏感性；门操作是持续数十纳秒（约40 ns）的整形微波脉冲，T1/T2需要定期重新测量。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Transmon芯片工作在约15 mK。与外太空2.7 K的宇宙微波背景温度相比如何？",
+          "questionType": "multipleChoice",
+          "options": [
+            "温度大致相同",
+            "低约18倍",
+            "低约180倍",
+            "低约1,800倍"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "2.7 K ÷ 0.015 K = 180 — 容纳芯片的稀释制冷机比太空背景冷约180倍。",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "哪个电路元件使transmon的能级间距不相等？",
+          "questionType": "multipleChoice",
+          "options": [
+            "大并联电容",
+            "约瑟夫森结",
+            "线性电感",
+            "微波驱动线"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "约瑟夫森结是唯一的非线性元件；它的非线性打破了谐振子的等间距结构，才使量子比特成为可能。并联电容是线性的 — 它降低电荷敏感性，但不提供非谐性。",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "de": {
+      "title": "Transmon",
+      "shortDefinition": "Das Transmon ist ein supraleitendes Qubit — ein lithographisch gefertigtes künstliches Atom, das durch seinen Josephson-Kontakt zu einem schwach anharmonischen, ladungsrauschunempfindlichen Mehr-Niveau-System wird.",
+      "detailedExplanation": "Das Transmon ist ein supraleitendes Qubit: ein lithographisch gefertigtes 'künstliches Atom' aus einem Josephson-Kontakt mit großem parallelem Kondensator. Auf etwa 15 Millikelvin gekühlt — rund 180-mal kälter als der kosmische Mikrowellenhintergrund von 2,7 K — zeigt der Schaltkreis quantisierte Energieniveaus. Die Nichtlinearität des Josephson-Kontakts macht die Niveauabstände ungleich und verwandelt den Schaltkreis in einen schwach anharmonischen Oszillator, dessen zwei unterste Niveaus {|0⟩, |1⟩} den Rechenunterraum bilden. Entscheidend: Das Transmon ist kein echtes Zwei-Niveau-System — die Niveaus |2⟩ und höher existieren immer, weshalb Leckage relevant ist. Das 2007 in Yale vorgestellte Design (Koch et al.) opfert bewusst Ladungsdispersion, um das Qubit unempfindlich gegen Ladungsrauschen zu machen. Gatter werden als geformte Mikrowellenpulse von einigen zehn Nanosekunden (~40 ns) ausgeführt; die Kopplung an die Umgebung wird durch Relaxations- (T1) und Dephasierungszeiten (T2) charakterisiert, die von Qubit zu Qubit variieren und von Tag zu Tag driften.",
+      "analogies": [
+        "Ein Transmon ist wie ein dreistöckiges Wohnhaus, in dem alle vereinbart haben, nur Etage 1 und 2 (|0⟩ und |1⟩) zu benutzen. Etage 3 (|2⟩) ist immer da — und drückt man den Aufzugknopf zu fest, hält der Aufzug manchmal dort und die Rechnung ist ruiniert. Das Haus hat mehr Etagen; wir versprechen nur, sie nicht zu betreten.",
+        "Der Name 'Transmon' ist ein 2007 in Yale geprägtes Akronym: transmission-line shunted plasma oscillation qubit. 'Supraleitung' selbst kommt vom lateinischen super- 'über hinaus' + conducere 'zusammenführen' — die Leitung übertroffen, Strom fließt ewig ohne Widerstand.",
+        "Der Chip ist wie ein außerordentlich empfindlicher Kochtopf: Schon Schritte im Nebenzimmer verändern den Geschmack. Deshalb kocht er in der stillsten, kältesten Küche überhaupt — einem 15-mK-Verdünnungskryostaten, der den kältesten Ort des Universums in ein Labor auf der Erde verlegt."
+      ],
+      "commonMisconceptions": [
+        "Ein Transmon-Qubit ist KEIN echtes Zwei-Niveau-System — das Bloch-Kugel-Bild der Lehrbücher verbirgt die Niveaus |2⟩ und höher, und genau dort wohnen die Leckagefehler.",
+        "T1 und T2 sind KEINE festen Gerätekonstanten — sie unterscheiden sich zwischen Qubits auf demselben Chip und driften von Tag zu Tag; der gestern optimale Kontrollpuls muss heute nicht mehr optimal sein."
+      ],
+      "keyTakeaways": [
+        "Transmons arbeiten bei etwa 15 mK — rund 180-mal kälter als die 2,7 K Hintergrundtemperatur des Weltraums.",
+        "Die Nichtlinearität des Josephson-Kontakts bricht die gleichmäßigen Niveauabstände des harmonischen Oszillators und definiert den Rechenunterraum {|0⟩, |1⟩} — doch die höheren Niveaus verschwinden nie.",
+        "Das Yale-Design von 2007 (Koch et al.) tauscht Ladungsdispersion gegen Ladungsrausch-Unempfindlichkeit; Gatter sind geformte Mikrowellenpulse von einigen zehn Nanosekunden (~40 ns), und T1/T2 müssen regelmäßig neu vermessen werden."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Ein Transmon-Chip arbeitet bei etwa 15 mK. Wie verhält sich das zum kosmischen Mikrowellenhintergrund des Weltraums von 2,7 K?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Etwa gleiche Temperatur",
+            "Etwa 18-mal kälter",
+            "Etwa 180-mal kälter",
+            "Etwa 1.800-mal kälter"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "2,7 K geteilt durch 0,015 K ergibt 180 — der Verdünnungskryostat mit dem Chip ist etwa 180-mal kälter als der Hintergrund des Weltraums.",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "Welches Schaltungselement verleiht dem Transmon seine ungleichen Energieniveau-Abstände?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Der große Parallelkondensator",
+            "Der Josephson-Kontakt",
+            "Eine lineare Induktivität",
+            "Die Mikrowellen-Steuerleitung"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Der Josephson-Kontakt ist das einzige nichtlineare Element; seine Nichtlinearität bricht die gleichmäßigen Abstände des harmonischen Oszillators und macht ein brauchbares Qubit erst möglich. Der Parallelkondensator ist linear — er senkt die Ladungsempfindlichkeit, fügt aber keine Anharmonizität hinzu.",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "fr": {
+      "title": "Transmon",
+      "shortDefinition": "Le transmon est un qubit supraconducteur — un atome artificiel fabriqué par lithographie, dont la jonction Josephson fait un système multi-niveaux faiblement anharmonique et insensible au bruit de charge.",
+      "detailedExplanation": "Le transmon est un qubit supraconducteur : un « atome artificiel » à l'état solide, fabriqué par lithographie à partir d'une jonction Josephson shuntée par un grand condensateur. Refroidi à environ 15 millikelvins — près de 180 fois plus froid que le fond diffus cosmologique à 2,7 K — le circuit présente des niveaux d'énergie quantifiés. La non-linéarité de la jonction Josephson rend les espacements de niveaux inégaux, transformant le circuit en oscillateur faiblement anharmonique dont les deux niveaux les plus bas {|0⟩, |1⟩} forment le sous-espace de calcul. Point crucial : le transmon n'est pas un vrai système à deux niveaux — les niveaux |2⟩ et supérieurs existent toujours, d'où l'importance des fuites. Introduit à Yale en 2007 (Koch et al.), ce design sacrifie délibérément la dispersion de charge pour rendre le qubit insensible au bruit de charge. Les portes sont exécutées sous forme d'impulsions micro-ondes façonnées de quelques dizaines de nanosecondes (~40 ns), et le couplage à l'environnement est caractérisé par les temps T1 (relaxation) et T2 (déphasage), qui varient d'un qubit à l'autre et dérivent de jour en jour.",
+      "analogies": [
+        "Un transmon est comme un immeuble de trois étages où tout le monde a convenu de n'utiliser que les étages 1 et 2 (|0⟩ et |1⟩). L'étage 3 (|2⟩) est toujours là — et si l'on appuie trop fort sur le bouton de l'ascenseur, celui-ci s'y arrête parfois, ruinant le calcul. L'immeuble a d'autres étages ; nous promettons simplement de ne pas y aller.",
+        "Le nom « transmon » est un acronyme forgé à Yale en 2007 : transmission-line shunted plasma oscillation qubit. « Supraconductivité » vient du latin super- « au-delà » + conducere « conduire ensemble » — la conduction dépassée, l'électricité coulant à jamais sans résistance.",
+        "La puce est comme une marmite extraordinairement sensible : des pas dans la pièce voisine suffisent à en changer le goût. Elle cuisine donc dans la cuisine la plus silencieuse et la plus froide qui soit — un réfrigérateur à dilution à 15 mK, qui fait de l'endroit le plus froid de l'univers un laboratoire sur Terre."
+      ],
+      "commonMisconceptions": [
+        "Un qubit transmon n'est PAS un vrai système à deux niveaux — l'image de la sphère de Bloch des manuels cache les niveaux |2⟩ et supérieurs, et c'est exactement là que vivent les erreurs de fuite.",
+        "T1 et T2 ne sont PAS des constantes fixes du dispositif — ils diffèrent entre qubits d'une même puce et dérivent de jour en jour ; l'impulsion de contrôle optimale d'hier peut ne plus l'être aujourd'hui."
+      ],
+      "keyTakeaways": [
+        "Les transmons fonctionnent à environ 15 mK — près de 180 fois plus froid que la température de fond de l'espace, 2,7 K.",
+        "La non-linéarité de la jonction Josephson brise l'espacement égal des niveaux de l'oscillateur harmonique et définit le sous-espace de calcul {|0⟩, |1⟩} — mais les niveaux supérieurs ne disparaissent jamais.",
+        "Le design de Yale de 2007 (Koch et al.) échange la dispersion de charge contre l'insensibilité au bruit de charge ; les portes sont des impulsions micro-ondes façonnées de quelques dizaines de nanosecondes (~40 ns), et T1/T2 doivent être remesurés régulièrement."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Une puce transmon fonctionne à environ 15 mK. Comment cela se compare-t-il au fond diffus cosmologique de l'espace, à 2,7 K ?",
+          "questionType": "multipleChoice",
+          "options": [
+            "À peu près la même température",
+            "Environ 18 fois plus froid",
+            "Environ 180 fois plus froid",
+            "Environ 1 800 fois plus froid"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "2,7 K divisé par 0,015 K donne 180 — le réfrigérateur à dilution qui abrite la puce est environ 180 fois plus froid que le fond de l'espace.",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "Quel élément de circuit donne au transmon ses espacements de niveaux d'énergie inégaux ?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Le grand condensateur shunt",
+            "La jonction Josephson",
+            "Une inductance linéaire",
+            "La ligne de commande micro-onde"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "La jonction Josephson est le seul élément non linéaire ; sa non-linéarité brise l'espacement égal de l'oscillateur harmonique et rend possible un qubit utilisable. Le condensateur shunt est linéaire — il réduit la sensibilité de charge mais n'ajoute aucune anharmonicité.",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "es": {
+      "title": "Transmón",
+      "shortDefinition": "El transmón es un cúbit superconductor — un átomo artificial fabricado por litografía cuya unión Josephson lo convierte en un sistema multinivel débilmente anarmónico e insensible al ruido de carga.",
+      "detailedExplanation": "El transmón es un cúbit superconductor: un 'átomo artificial' de estado sólido fabricado por litografía a partir de una unión Josephson con un gran condensador en paralelo. Enfriado a unos 15 milikelvin — alrededor de 180 veces más frío que el fondo cósmico de microondas de 2,7 K — el circuito exhibe niveles de energía cuantizados. La no linealidad de la unión Josephson hace que los espaciados entre niveles sean desiguales, convirtiendo el circuito en un oscilador débilmente anarmónico cuyos dos niveles más bajos {|0⟩, |1⟩} forman el subespacio computacional. Un punto crucial: el transmón no es un verdadero sistema de dos niveles — los niveles |2⟩ y superiores siempre existen, y por eso importa la fuga. Presentado en Yale en 2007 (Koch et al.), el diseño sacrifica deliberadamente la dispersión de carga para hacer el cúbit insensible al ruido de carga. Las puertas se ejecutan como pulsos de microondas moldeados de decenas de nanosegundos (~40 ns), y el acoplamiento con el entorno se caracteriza por los tiempos T1 (relajación) y T2 (desfase), que varían entre cúbits y derivan día a día.",
+      "analogies": [
+        "Un transmón es como un edificio de tres pisos donde todos acordaron usar solo los pisos 1 y 2 (|0⟩ y |1⟩). El piso 3 (|2⟩) siempre está ahí — y si aprietas el botón del ascensor demasiado fuerte, a veces el ascensor se detiene allí y arruina el cálculo. El edificio tiene más pisos; simplemente prometemos no visitarlos.",
+        "El nombre 'transmón' es un acrónimo acuñado en Yale en 2007: transmission-line shunted plasma oscillation qubit. 'Superconductividad' viene del latín super- 'más allá' + conducere 'conducir juntos' — la conducción superada, electricidad que fluye para siempre con resistencia cero.",
+        "El chip es como una olla extraordinariamente sensible: unos pasos en la habitación de al lado bastan para cambiar el sabor. Por eso cocina en la cocina más silenciosa y fría que existe — un refrigerador de dilución a 15 mK, que convierte el lugar más frío del universo en un laboratorio en la Tierra."
+      ],
+      "commonMisconceptions": [
+        "Un cúbit transmón NO es un verdadero sistema de dos niveles — la imagen de la esfera de Bloch de los libros de texto oculta los niveles |2⟩ y superiores, y ahí es exactamente donde viven los errores de fuga.",
+        "T1 y T2 NO son constantes fijas del dispositivo — difieren entre cúbits del mismo chip y derivan día a día, así que el pulso de control óptimo de ayer puede no serlo hoy."
+      ],
+      "keyTakeaways": [
+        "Los transmones operan a unos 15 mK — aproximadamente 180 veces más frío que la temperatura de fondo del espacio, 2,7 K.",
+        "La no linealidad de la unión Josephson rompe el espaciado igual de niveles del oscilador armónico y define el subespacio computacional {|0⟩, |1⟩} — pero los niveles superiores nunca desaparecen.",
+        "El diseño de Yale de 2007 (Koch et al.) intercambia dispersión de carga por insensibilidad al ruido de carga; las puertas son pulsos de microondas moldeados de decenas de nanosegundos (~40 ns), y T1/T2 deben remedirse con regularidad."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Un chip transmón opera a unos 15 mK. ¿Cómo se compara con el fondo cósmico de microondas del espacio, a 2,7 K?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Aproximadamente la misma temperatura",
+            "Unas 18 veces más frío",
+            "Unas 180 veces más frío",
+            "Unas 1.800 veces más frío"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "2,7 K dividido entre 0,015 K da 180 — el refrigerador de dilución que aloja el chip es unas 180 veces más frío que el fondo del espacio.",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "¿Qué elemento del circuito da al transmón sus espaciados desiguales entre niveles de energía?",
+          "questionType": "multipleChoice",
+          "options": [
+            "El gran condensador en paralelo",
+            "La unión Josephson",
+            "Un inductor lineal",
+            "La línea de excitación de microondas"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "La unión Josephson es el único elemento no lineal; su no linealidad rompe el espaciado igual del oscilador armónico y hace posible un cúbit utilizable. El condensador en paralelo es lineal — reduce la sensibilidad a la carga pero no añade anarmonicidad.",
+          "difficultyLevel": 3
+        }
+      ]
+    }
+  },
+  "relatedFormulas": [
+    {
+      "latex": "H(t) = H_0 + \\varepsilon(t)\\,H_c",
+      "plainTextDescription": {
+        "en": "Time-dependent Hamiltonian of a driven transmon: the static circuit plus a control drive — the shape of the pulse envelope ε(t) determines which gate is realized",
+        "ko": "구동되는 트랜스몬의 시간 의존 해밀토니안: 정적 회로 항에 제어 구동을 더한 것 — 펄스 포락선 ε(t)의 모양이 어떤 게이트가 실현되는지를 결정합니다"
+      },
+      "variables": [
+        {
+          "symbol": "H₀",
+          "meaning": {
+            "en": "Static (drift) Hamiltonian of the transmon — the properties of the qubit when left alone",
+            "ko": "트랜스몬의 정적(드리프트) 해밀토니안 — 가만히 두었을 때의 큐비트 성질"
+          }
+        },
+        {
+          "symbol": "ε(t)",
+          "meaning": {
+            "en": "Control pulse envelope — the microwave waveform we shape, lasting tens of nanoseconds",
+            "ko": "제어 펄스 포락선 — 우리가 조각하는 수십 나노초 길이의 마이크로파 파형"
+          }
+        },
+        {
+          "symbol": "H_c",
+          "meaning": {
+            "en": "Control operator coupling the drive to the qubit",
+            "ko": "구동을 큐비트에 결합시키는 제어 연산자"
+          }
+        }
+      ]
+    }
+  ],
+  "visualizationType": null,
+  "verifiedBy": {
+    "verifierName": "Eunmin Park",
+    "verifierCredentials": "IEEE Member, Quantum Computing Educator",
+    "verificationDate": "2026-07-10",
+    "reviewedSources": [
+      "GradPulse Deep-Dive Part 1 — 'Gates are actually waveforms: the four layers of the quantum stack' (SwiftQuantum, 2026-07-02)",
+      "GradPulse Deep-Dive Part 2 — 'Fast leaks, slow dies' (SwiftQuantum, 2026-07-02)",
+      "Koch et al., Phys. Rev. A 76, 042319 (2007)",
+      "Krantz et al., Applied Physics Reviews 6, 021318 (2019)"
+    ],
+    "confidenceLevel": "emerging"
+  },
+  "lastReviewed": "2026-07-03",
+  "citationReferences": [
+    "Koch, J., Yu, T. M., Gambetta, J., Houck, A. A., Schuster, D. I., Majer, J., Blais, A., Devoret, M. H., Girvin, S. M., & Schoelkopf, R. J. (2007). Charge-insensitive qubit design derived from the Cooper pair box. Physical Review A 76, 042319.",
+    "Krantz, P., Kjaergaard, M., Yan, F., Orlando, T. P., Gustavsson, S., & Oliver, W. D. (2019). A Quantum Engineer's Guide to Superconducting Qubits. Applied Physics Reviews 6, 021318 (MIT Open Access)."
+  ]
+}

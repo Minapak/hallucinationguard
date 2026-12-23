@@ -179,3 +179,59 @@ On the owner's instruction the production text was corrected and the entry was c
   was not read; arXiv v1 was read in full. The article's reference list still cites the proposal as arXiv.
 - Translations: a second automated review found no wrong fact and proposed wording fixes in 6 locales,
   which were applied. No native speaker has reviewed them (ROADMAP M3).
+
+## 2026-12-24
+
+KB entries: 22 → 24. Every one of the 24 passes the wiki gate in all 7 locales (unverified queue 0).
+The pinned scorer matrices, the pinned concatenation list and the pinned query ranking did not change.
+No pass was run on 2026-12-23 (no section in this log and no commit).
+
+### Added (2)
+
+| Entry | Grade | Cross-check result | Sources opened and read |
+|---|---|---|---|
+| `transmon` | established | Supported: one Josephson junction shunted by a large capacitor (Krantz p. 5; Koch p. 3), unequal levels from the junction's nonlinearity, levels above \|1⟩ that "physically exist" (Krantz p. 6), charge dispersion falling exponentially with E_J/E_C (Koch eq. 2.5), the name "transmission-line shunted plasma oscillation qubit" (Koch p. 1), gates by microwave pulses, T1 that differs between qubits and changes over hours (Bland Table 1, Fig. 1). A 40 ns gate is within the sources (Krantz: CPHASE 30–60 ns; Bland: 40 ns pulse). 2.7 K / 0.015 K = 180 (NASA WMAP page: 2.725 K, passage only). Partly (1): "trades charge dispersion for coherence". The sources say what is given up is anharmonicity (Koch p. 5: the gain "has to be paid by a loss in anharmonicity"). Partly (2): "roughly 15 millikelvin". The sources give about 9 to 20 mK; none states 15. The analogy that calls the refrigerator the coldest spot in the universe was not checked. | Koch et al. 2007, arXiv:cond-mat/0703002v2 (all 21 pages); Krantz et al. 2019, arXiv:1904.06560v5 (body, pp. 1–55 of 67; the rest is the reference list); Ciani, DiVincenzo, Terhal, TU Delft, arXiv:2312.05329v2 ch. 4 (pages read 26 of 142); IBM Qiskit textbook *Introduction to Transmon Physics*; Souza et al., arXiv:2606.03815v1 (19 pages); Bland et al., arXiv:2503.14798v1 (21 pages) |
+| `anharmonicity` | established | Supported: α = ω12 − ω01, negative for a transmon (Koch eqs. 2.10, 2.12; Krantz p. 6; Delft eq. 4.39), quartic term of the potential, an evenly spaced oscillator cannot be used as a qubit because a resonant drive climbs the ladder (Delft p. 62), short pulses overlap the 1→2 transition (Krantz p. 30). 200–300 MHz supported (Krantz p. 30, Souza p. 2, Delft p. 62); Krantz p. 6 gives 100–300 MHz as a design range. About 5 % is arithmetic (250 MHz / 5 GHz). "Sole spectral handle" was not found in those words. | the same, without Bland. Patra and Raina, arXiv:2604.21565, cited by the entry, was not opened |
+
+The journal versions of Koch (Phys. Rev. A 76, 042319) and Krantz (Appl. Phys. Rev. 6, 021318) were
+confirmed as Crossref records; the arXiv versions were read.
+
+### Held / needs owner
+
+| Entry | Why |
+|---|---|
+| `rabi_oscillation` | The sources support it (Krantz pp. 28–29, Souza pp. 9 and 14, IBM Qiskit textbook *Calibrating qubits using Qiskit Pulse*), and it passes the wiki gate in all 7 locales. Added together with `anharmonicity`, it makes `tests/test_kb_wiki.py` fail: for "what does measurement do to a qubit" the top page becomes `superposition` instead of `qubit`. Each of the two passes without the other (all 8 combinations of today's three entries were run). The pin was not changed. `anharmonicity` was kept because its primary source was read in full; Rabi 1937 (Phys. Rev. 51, 652) was confirmed as a Crossref record only. The formula sin²(Ωt/2) follows from Krantz eqs. 62 and 93, and no source writes it as an equation. |
+| `spectroscopy` | It says qubit spectroscopy "is the first experiment in every calibration sequence". Souza et al. (pp. 6–8) first optimise the amplifier, then find the readout resonator, and only then the qubit. The IBM notebook does start with the qubit frequency. Its `sourceRef`, Krantz et al., contains neither that statement nor the 4–8 GHz range (Krantz: 3–6 GHz, typically 5 GHz); Souza and the Delft notes do give 4–8 GHz. The JWST part was not checked. |
+| `t1_t2_coherence` | It says "2025 lab records approaching 1 ms". Bland et al., Nature 647, 343–348 (published 2025-11-05), report T1 up to 1.68 ms, with a time average of 1.0 ms in the best qubit (read in the arXiv version of March 2025). |
+
+Still held, production files unchanged since: `post_quantum_migration`, `logical_qubit`, `basis_state`.
+
+### Pending full read (1)
+
+| Entry | What is missing |
+|---|---|
+| `quantum_stack_layers` | Passes the wiki gate in all 7 locales. Its `sourceRef`, Krantz et al., was read today and supports the parts (gates as unitaries, pulses, CZ = diag(1, 1, 1, −1), gate times), but it does not describe a four-layer stack. OpenQASM 3 (arXiv:2104.14722, CC BY 4.0, pages read 0 of 60) and a teaching source on the stack have to be read first. |
+
+`quantum_stack_layers` and `spectroscopy` are the remaining foundations candidates, so today's two
+additions are hardware entries.
+
+### Newer literature found, citation only
+
+Nothing below is in an entry. Status is as seen on 2026-12-24.
+
+| Item | Status | What it states | How it was read |
+|---|---|---|---|
+| Bland et al., "Millisecond lifetimes and coherence times in 2D transmon qubits", Nature 647, 343–348 (2025), doi:10.1038/s41586-025-09687-4 | peer reviewed (Crossref record; the journal version was not opened) | Tantalum on high-resistivity silicon: T1 up to 1.68 ± 0.10 ms; 45 qubits with mean time-averaged Q of 9.7e6; single-qubit gate error (6.4 ± 0.3)e-5 at 40 ns; T1 varies in time (mean span 36 %) | arXiv:2503.14798v1 in full (21 pages); its title differs from the journal title |
+| Souza et al., "A Tutorial for Characterizing Transmon Qubits", arXiv:2606.03815v1 (2026) | preprint | Order of work for a tunable transmon chip: amplifier, resonator, flux sweet spot and qubit frequency, Rabi, anharmonicity, readout, coupling, errors | in full (19 pages), stored in [literature/souza-2026-characterizing-transmon-qubits.txt](literature/souza-2026-characterizing-transmon-qubits.txt) |
+| Bahrami et al., "High-fidelity single qubit gates enabled by high-coherence transmons in the charge sensitive regime", arXiv:2612.10217v1 (2026-12-07) | preprint | T1 up to 4.58 ms and Hahn echo time up to 4.60 ms at 1.3 GHz; single-qubit gate error down to 1.24e-5. The authors deliberately move away from the deep charge-insensitive regime | abstract only |
+| "High-fidelity two-qubit gates with transmon qubits using bipolar flux pulses and tunable couplers", Phys. Rev. Applied 26 (2026), doi:10.1103/ghq6-pyjw | peer reviewed | not read; its numbers are not quoted | Crossref record only |
+| IBM Kookaburra (dated sentence in `qldpc_codes`) | roadmap page opened | ibm.com/roadmaps/quantum still names Kookaburra under 2026 and Starling for 2029, so the entry is not contradicted. A trade article (postquantum.com, 2026-11-13) says IBM's updated development roadmap no longer names it; that roadmap was not opened. No delivery announcement was found. The entry's asOfDate is 2026-07-10 | IBM page whole; article in part; search summary |
+| Magic state cultivation proposal, arXiv:2409.17595 (dated sentence in `magic_states`) | preprint | still v1 without a journal reference on arXiv; the entry is not contradicted | arXiv abstract page |
+| FIPS 206 (FN-DSA) and HQC (dated sentence in `ml_kem`) | not published | CSRC (page updated 2026-12-14): standardization of Falcon and HQC is under way; the entry is not contradicted | passage of the CSRC project page |
+
+### Not opened
+
+Rabi 1937 and the journal versions of Koch, Krantz and Bland (Crossref records only). Patra and Raina,
+arXiv:2604.21565. The other chapters of the TU Delft notes (116 of 142 pages). Harvard, Stanford, Caltech
+and MIT OpenCourseWare: no course page was opened today; Krantz et al. is by MIT authors but is a review
+article. No IBM Quantum Learning lesson on transmons was found; the older Qiskit textbook was used.

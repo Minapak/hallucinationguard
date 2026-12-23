@@ -1,0 +1,386 @@
+{
+  "id": "anharmonicity",
+  "certainty": "established",
+  "certaintyNote": "omega_12 = omega_01 + alpha, |alpha|/2pi ~ 200-300 MHz per Krantz 2019 SII and Patra & Raina arXiv:2604.21565 (verified on arXiv 2026-07-03). Extracted 2026-12-24 from the production KB, text unchanged; verifiedBy is the owner's earlier record and is not updated by this pass. Source cross-check 2026-12-24 (automated, sources opened that day; details in docs/KB-SOURCE-LOG.md): Koch et al. 2007 (arXiv:cond-mat/0703002v2, all 21 pages), Krantz et al. 2019 (arXiv:1904.06560v5, body pp. 1-55), Ciani, DiVincenzo and Terhal (TU Delft, arXiv:2312.05329v2) ch. 4 (pp. 55-80 of 142), the IBM Qiskit textbook page on transmon physics and arXiv:2606.03815v1 (19 pages) were read in full: the definition, the negative sign for the transmon, the quartic term, why an evenly spaced oscillator cannot be driven as a qubit, and leakage from short pulses are supported. The range 200-300 MHz is supported; Krantz also gives 100-300 MHz as a design range (p. 6). 'Sole spectral handle' was not found in those words. Patra and Raina (arXiv:2604.21565), cited by the entry, was not opened, and no verdict rests on it.",
+  "sourceRef": "Koch et al., Phys. Rev. A 76, 042319 (2007), doi:10.1103/PhysRevA.76.042319",
+  "category": "hardware",
+  "difficultyLevel": 4,
+  "prerequisites": [
+    "transmon"
+  ],
+  "translations": {
+    "en": {
+      "title": "Anharmonicity",
+      "shortDefinition": "Anharmonicity is the deviation of an oscillator's energy-level spacings from equality; in a transmon, α = ω12 − ω01 < 0 is the only spectral handle that separates the qubit transition from higher levels.",
+      "detailedExplanation": "Anharmonicity is the deviation of an oscillator's energy-level spacings from perfect equality. A harmonic oscillator, with identical spacing between all levels, cannot serve as a qubit: any resonant drive that excites 0→1 also drives 1→2, 2→3 and beyond, marching population up the entire ladder with no way to isolate two states. In a transmon, the Josephson junction's nonlinearity — a quartic correction to the potential — breaks this degeneracy, so the 1→2 transition frequency ω12 sits below the 0→1 frequency ω01 by the anharmonicity α: ω12 = ω01 + α with α < 0. Typical magnitudes are |α|/2π ≈ 200–300 MHz, only about 5% of the ~5 GHz qubit frequency — hence 'weakly' anharmonic. That small 5% offset is the sole spectral handle that lets control pulses address the computational subspace {|0⟩, |1⟩} while avoiding |2⟩. Because the offset is so small, short pulses with wide spectra inevitably brush the 1→2 transition, which is why the fight against leakage never truly ends.",
+      "analogies": [
+        "Imagine a ladder whose rungs are almost — but not exactly — evenly spaced: the step from floor 1 to floor 2 differs from the step from floor 2 to floor 3 by just 5%. That tiny difference is our only hope. It lets us knock in a way that opens only the 1→2 door and leaves the 2→3 door shut. If every step were identical, no knock could ever tell them apart.",
+        "'Anharmonicity' comes from Greek an- 'without' + harmonia 'joint, harmony' — a word that originally meant a carpenter's joint before it meant musical concord. An anharmonic ladder is one whose rungs no longer join at equal intervals — and for a qubit, that broken joinery is a feature, not a flaw."
+      ],
+      "commonMisconceptions": [
+        "Anharmonicity is NOT an imperfection to be engineered away — it is the very feature that makes a multi-level circuit usable as a qubit; a perfectly harmonic oscillator could never be one, since a resonant drive would climb its entire ladder.",
+        "The transmon's anharmonicity is NOT large — at roughly 5% of the qubit frequency it is weak by deliberate design (anharmonicity was traded for charge-noise insensitivity), which is why leakage must be actively managed rather than assumed away."
+      ],
+      "keyTakeaways": [
+        "ω12 = ω01 + α with α < 0: the 1→2 step of the transmon ladder is lower than the 0→1 step by the anharmonicity α.",
+        "Typical magnitude |α|/2π ≈ 200–300 MHz — only about 5% of the ~5 GHz qubit frequency, which is what 'weakly anharmonic' means.",
+        "Anharmonicity is the sole reason a computational subspace {|0⟩, |1⟩} can be selected at all — and its smallness is the reason pulse shaping matters."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Why can a harmonic oscillator not be used as a qubit?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Its energy levels are too far apart to drive",
+            "Its equal level spacing means any resonant drive also excites every higher transition, climbing the whole ladder",
+            "It has only two energy levels",
+            "It cannot be cooled to millikelvin temperatures"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "With identical spacing, the frequency that drives 0→1 also drives 1→2, 2→3 and so on — resonant driving pushes population up the entire ladder, so there is no way to isolate {|0⟩, |1⟩}. The transmon's anharmonicity α provides exactly that distinguishability.",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "A transmon has qubit frequency ω01/2π ≈ 5 GHz and anharmonicity |α|/2π ≈ 250 MHz. Roughly what fraction of the qubit frequency is the anharmonicity?",
+          "questionType": "multipleChoice",
+          "options": [
+            "About 0.5%",
+            "About 5%",
+            "About 20%",
+            "About 50%"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "250 MHz / 5 GHz = 0.05, i.e. about 5%. This small ratio is what the word 'weakly' in 'weakly anharmonic' means — and why leakage into |2⟩ remains a constant concern.",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "ko": {
+      "title": "비조화성",
+      "shortDefinition": "비조화성은 진동자의 에너지 준위 간격이 균등함에서 벗어난 정도입니다. 트랜스몬에서 α = ω12 − ω01 < 0은 큐비트 전이를 상위 준위와 구분해 주는 유일한 스펙트럼적 근거입니다.",
+      "detailedExplanation": "비조화성은 진동자의 에너지 준위 간격이 완전한 균등함에서 벗어난 정도입니다. 모든 준위 간격이 동일한 조화 진동자는 큐비트가 될 수 없습니다. 0→1을 여기시키는 공진 구동이 1→2, 2→3까지 똑같이 구동하여 상태를 사다리 위로 계속 밀어 올리므로, 두 상태만 골라 쓸 방법이 없기 때문입니다. 트랜스몬에서는 조셉슨 접합의 비선형성 — 포텐셜의 4차 보정항 — 이 이 겹침을 깨뜨려, 1→2 전이 주파수 ω12가 0→1 주파수 ω01보다 비조화성 α만큼 낮아집니다: ω12 = ω01 + α, α < 0. 전형적인 크기는 |α|/2π ≈ 200–300 MHz로, 약 5 GHz인 큐비트 주파수의 겨우 5% 수준입니다 — '약(weakly)비조화'라는 말의 의미가 바로 이것입니다. 이 작은 5%의 어긋남이 제어 펄스가 |2⟩를 피하면서 계산 부분공간 {|0⟩, |1⟩}만을 다룰 수 있게 하는 유일한 스펙트럼적 손잡이입니다. 어긋남이 이토록 작기 때문에, 스펙트럼이 넓은 짧은 펄스는 필연적으로 1→2 전이를 스치게 되고, 누설과의 전쟁이 끝나지 않는 이유가 여기에 있습니다.",
+      "analogies": [
+        "계단 높이가 거의 — 그러나 정확히는 아니게 — 균등한 사다리를 상상해 보세요. 1층→2층 계단과 2층→3층 계단의 높이가 겨우 5% 다릅니다. 그 작은 차이가 우리의 유일한 희망입니다. 덕분에 1→2 문만 열리고 2→3 문은 닫힌 채로 두는 노크가 가능해집니다. 모든 계단이 똑같았다면 어떤 노크도 둘을 구분할 수 없었을 것입니다.",
+        "비조화성(非調和性)은 '아닐 비(非) + 고를 조(調) + 화할 화(和)' — 음악 용어 조화(調和)의 부정으로, 준위 간격이 화음처럼 균등하지 않다는 뜻입니다. 영어 anharmonicity의 harmonia는 그리스어로 원래 목수의 '이음매'를 가리키던 말이었습니다 — 큐비트에게는 그 어긋난 이음매가 결함이 아니라 존재 조건입니다."
+      ],
+      "commonMisconceptions": [
+        "비조화성은 제거해야 할 결함이 아닙니다 — 다준위 회로를 큐비트로 쓸 수 있게 만드는 바로 그 성질입니다. 완전한 조화 진동자는 공진 구동이 사다리 전체를 타고 오르기 때문에 결코 큐비트가 될 수 없습니다.",
+        "트랜스몬의 비조화성은 크지 않습니다 — 큐비트 주파수의 약 5%에 불과한 '약한' 값이며, 이는 전하 잡음 둔감성과 맞바꾼 의도적 설계입니다. 그래서 누설은 저절로 사라지는 것이 아니라 능동적으로 관리해야 합니다."
+      ],
+      "keyTakeaways": [
+        "ω12 = ω01 + α, α < 0: 트랜스몬 사다리의 1→2 계단은 0→1 계단보다 비조화성 α만큼 낮습니다.",
+        "전형적 크기는 |α|/2π ≈ 200–300 MHz — 약 5 GHz 큐비트 주파수의 겨우 5%로, '약비조화'라는 말의 뜻이 바로 이것입니다.",
+        "비조화성은 계산 부분공간 {|0⟩, |1⟩}을 선택할 수 있게 하는 유일한 근거이며, 그 값이 작다는 사실이 펄스 성형이 중요한 이유입니다."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "조화 진동자는 왜 큐비트로 쓸 수 없습니까?",
+          "questionType": "multipleChoice",
+          "options": [
+            "에너지 준위가 너무 멀어서 구동할 수 없기 때문에",
+            "준위 간격이 모두 같아서 공진 구동이 모든 상위 전이까지 여기시켜 사다리 전체를 타고 오르기 때문에",
+            "에너지 준위가 두 개뿐이기 때문에",
+            "밀리켈빈 온도까지 냉각할 수 없기 때문에"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "간격이 동일하면 0→1을 부르는 주파수가 1→2, 2→3도 똑같이 부릅니다 — 공진 구동이 상태를 사다리 위로 계속 밀어 올리므로 {|0⟩, |1⟩}만 골라 쓸 방법이 없습니다. 트랜스몬의 비조화성 α가 바로 그 '구분 가능성'을 제공합니다.",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "어떤 트랜스몬의 큐비트 주파수가 ω01/2π ≈ 5 GHz이고 비조화성이 |α|/2π ≈ 250 MHz입니다. 비조화성은 큐비트 주파수의 대략 몇 %입니까?",
+          "questionType": "multipleChoice",
+          "options": [
+            "약 0.5%",
+            "약 5%",
+            "약 20%",
+            "약 50%"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "250 MHz / 5 GHz = 0.05, 즉 약 5%입니다. 이 작은 비율이 '약비조화'의 '약(weakly)'이 뜻하는 바이며, |2⟩로의 누설이 끊임없는 걱정거리로 남는 이유입니다.",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "ja": {
+      "title": "非調和性",
+      "shortDefinition": "非調和性とは、振動子のエネルギー準位間隔が均等からずれている度合いです。トランズモンでは α = ω12 − ω01 < 0 が、量子ビット遷移を上位準位から区別する唯一のスペクトル的な手がかりです。",
+      "detailedExplanation": "非調和性とは、振動子のエネルギー準位間隔が完全な均等からずれている度合いです。すべての準位間隔が同一な調和振動子は量子ビットになれません。0→1を励起する共鳴駆動が1→2、2→3も同様に駆動し、状態をはしご全体に押し上げてしまうため、2つの状態だけを分離する方法がないからです。トランズモンでは、ジョセフソン接合の非線形性 — ポテンシャルの4次補正項 — がこの縮退を破り、1→2遷移周波数ω12が0→1周波数ω01より非調和性αの分だけ低くなります：ω12 = ω01 + α、α < 0。典型的な大きさは |α|/2π ≈ 200–300 MHz で、約5 GHzの量子ビット周波数のわずか5%程度 — これが「弱（weakly）非調和」という言葉の意味です。この小さな5%のずれこそが、制御パルスが|2⟩を避けながら計算部分空間 {|0⟩, |1⟩} だけを扱えるようにする唯一のスペクトル的な手がかりです。ずれがこれほど小さいため、スペクトルの広い短いパルスは必然的に1→2遷移に触れてしまい、リーケージとの戦いが終わらない理由がここにあります。",
+      "analogies": [
+        "段の高さがほとんど — しかし正確には — 均等でないはしごを想像してください。1階→2階の段と2階→3階の段の高さがわずか5%だけ違うのです。その小さな違いが私たちの唯一の希望です。おかげで、1→2のドアだけを開けて2→3のドアを閉じたままにするノックが可能になります。すべての段が同じだったら、どんなノックも両者を区別できなかったでしょう。",
+        "非調和性は「非（〜でない）＋調和（ととのい和すること）」— 音楽用語の調和の否定で、準位間隔が和音のように均等ではないという意味です。英語の anharmonicity の harmonia はギリシャ語で、もともと大工の「継ぎ目」を指す言葉でした — 量子ビットにとって、そのずれた継ぎ目は欠陥ではなく存在条件なのです。"
+      ],
+      "commonMisconceptions": [
+        "非調和性は取り除くべき欠陥ではありません — 多準位回路を量子ビットとして使えるようにする、まさにその性質です。完全な調和振動子は共鳴駆動がはしご全体を登ってしまうため、決して量子ビットにはなれません。",
+        "トランズモンの非調和性は大きくありません — 量子ビット周波数の約5%にすぎない「弱い」値であり、これは電荷ノイズ鈍感性と引き換えにした意図的な設計です。だからこそリーケージは自然に消えるものではなく、能動的に管理しなければなりません。"
+      ],
+      "keyTakeaways": [
+        "ω12 = ω01 + α、α < 0：トランズモンのはしごの1→2の段は、0→1の段より非調和性αの分だけ低くなっています。",
+        "典型的な大きさは |α|/2π ≈ 200–300 MHz — 約5 GHzの量子ビット周波数のわずか5%で、これが「弱非調和」の意味です。",
+        "非調和性は計算部分空間 {|0⟩, |1⟩} を選び出せる唯一の根拠であり、その値が小さいことこそパルス整形が重要である理由です。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "調和振動子はなぜ量子ビットとして使えないのですか？",
+          "questionType": "multipleChoice",
+          "options": [
+            "エネルギー準位が離れすぎていて駆動できないから",
+            "準位間隔がすべて同じで、共鳴駆動があらゆる上位遷移も励起し、はしご全体を登ってしまうから",
+            "エネルギー準位が2つしかないから",
+            "ミリケルビン温度まで冷却できないから"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "間隔が同一なら、0→1を呼ぶ周波数が1→2、2→3も同様に呼びます — 共鳴駆動が状態をはしご全体に押し上げるため、{|0⟩, |1⟩} だけを選ぶ方法がありません。トランズモンの非調和性αがまさにその「区別可能性」を与えます。",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "あるトランズモンの量子ビット周波数が ω01/2π ≈ 5 GHz、非調和性が |α|/2π ≈ 250 MHz です。非調和性は量子ビット周波数のおよそ何%ですか？",
+          "questionType": "multipleChoice",
+          "options": [
+            "約0.5%",
+            "約5%",
+            "約20%",
+            "約50%"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "250 MHz / 5 GHz = 0.05、つまり約5%です。この小さな比率が「弱非調和」の「弱（weakly）」の意味であり、|2⟩へのリーケージが絶えず懸念であり続ける理由です。",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "zh-Hans": {
+      "title": "非谐性",
+      "shortDefinition": "非谐性是振子能级间距偏离均等的程度；在transmon中，α = ω12 − ω01 < 0 是把量子比特跃迁与更高能级区分开来的唯一频谱依据。",
+      "detailedExplanation": "非谐性是振子能级间距偏离完全均等的程度。所有能级间距相同的谐振子无法充当量子比特：激发0→1的共振驱动同样会驱动1→2、2→3等跃迁，把布居沿整个梯子向上推，无法只分离出两个态。在transmon中，约瑟夫森结的非线性 — 势能的四次修正项 — 打破了这种简并，使1→2跃迁频率ω12比0→1频率ω01低一个非谐性α：ω12 = ω01 + α，α < 0。典型大小为 |α|/2π ≈ 200–300 MHz，仅约为~5 GHz量子比特频率的5% — 这正是'弱非谐'一词的含义。这小小的5%偏移，是控制脉冲能够只作用于计算子空间 {|0⟩, |1⟩} 而避开|2⟩的唯一频谱依据。正因为偏移如此之小，频谱较宽的短脉冲不可避免地会擦到1→2跃迁 — 这就是与泄漏的战争永远不会真正结束的原因。",
+      "analogies": [
+        "想象一架梯子，梯级几乎 — 但不完全 — 均匀：从1层到2层的台阶与从2层到3层的台阶只差5%。这个微小的差别是我们唯一的希望。它让我们能够用一种只打开1→2那扇门、而让2→3那扇门保持关闭的敲门方式。如果每级台阶都一模一样，任何敲门声都无法区分它们。",
+        "非谐性由'非（不）＋谐（和谐、调和）'构成 —— 是音乐术语'和谐'的否定，意指能级间距不像和声那样均匀。英语 anharmonicity 中的 harmonia 源自希腊语，本义是木匠的'接缝' —— 对量子比特而言，这条错开的接缝不是缺陷，而是存在的条件。"
+      ],
+      "commonMisconceptions": [
+        "非谐性不是需要消除的缺陷 — 它恰恰是让多能级电路能够充当量子比特的那个性质；完全谐性的振子永远成不了量子比特，因为共振驱动会爬完它的整个梯子。",
+        "Transmon的非谐性并不大 — 约为量子比特频率的5%，是刻意设计的'弱'值（用非谐性换取了对电荷噪声的不敏感性），所以泄漏必须主动管理，而不能假设它不存在。"
+      ],
+      "keyTakeaways": [
+        "ω12 = ω01 + α，α < 0：transmon梯子的1→2台阶比0→1台阶低一个非谐性α。",
+        "典型大小 |α|/2π ≈ 200–300 MHz — 仅约为~5 GHz量子比特频率的5%，这正是'弱非谐'的含义。",
+        "非谐性是能够选出计算子空间 {|0⟩, |1⟩} 的唯一依据，而它的微小正是脉冲整形如此重要的原因。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "为什么谐振子不能用作量子比特？",
+          "questionType": "multipleChoice",
+          "options": [
+            "它的能级相距太远，无法驱动",
+            "它的能级间距全部相同，任何共振驱动也会激发所有更高的跃迁，爬完整个梯子",
+            "它只有两个能级",
+            "它无法冷却到毫开温度"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "间距相同时，驱动0→1的频率同样驱动1→2、2→3等 — 共振驱动把布居沿整个梯子向上推，因此无法只分离出 {|0⟩, |1⟩}。Transmon的非谐性α恰恰提供了这种'可区分性'。",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "某transmon的量子比特频率为 ω01/2π ≈ 5 GHz，非谐性为 |α|/2π ≈ 250 MHz。非谐性大约是量子比特频率的百分之几？",
+          "questionType": "multipleChoice",
+          "options": [
+            "约0.5%",
+            "约5%",
+            "约20%",
+            "约50%"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "250 MHz / 5 GHz = 0.05，即约5%。这个小比例就是'弱非谐'中'弱'的含义 — 也是向|2⟩的泄漏始终令人担忧的原因。",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "de": {
+      "title": "Anharmonizität",
+      "shortDefinition": "Anharmonizität ist die Abweichung der Energieniveau-Abstände eines Oszillators von der Gleichheit; im Transmon ist α = ω12 − ω01 < 0 der einzige spektrale Anhaltspunkt, der den Qubit-Übergang von höheren Niveaus trennt.",
+      "detailedExplanation": "Anharmonizität ist die Abweichung der Energieniveau-Abstände eines Oszillators von perfekter Gleichheit. Ein harmonischer Oszillator mit identischen Abständen zwischen allen Niveaus kann kein Qubit sein: Jeder resonante Antrieb, der 0→1 anregt, treibt auch 1→2, 2→3 und darüber hinaus — die Population marschiert die ganze Leiter hinauf, und zwei Zustände lassen sich nicht isolieren. Im Transmon bricht die Nichtlinearität des Josephson-Kontakts — eine quartische Korrektur des Potentials — diese Entartung: Die 1→2-Übergangsfrequenz ω12 liegt um die Anharmonizität α unter der 0→1-Frequenz ω01, also ω12 = ω01 + α mit α < 0. Typische Größen sind |α|/2π ≈ 200–300 MHz, nur etwa 5% der ~5 GHz Qubit-Frequenz — daher 'schwach' anharmonisch. Dieser kleine 5%-Versatz ist der einzige spektrale Anhaltspunkt, der Kontrollpulse den Rechenunterraum {|0⟩, |1⟩} adressieren lässt, ohne |2⟩ anzuregen. Weil der Versatz so klein ist, streifen kurze Pulse mit breiten Spektren unweigerlich den 1→2-Übergang — der Kampf gegen Leckage endet deshalb nie wirklich.",
+      "analogies": [
+        "Stellen Sie sich eine Leiter vor, deren Sprossen fast — aber nicht exakt — gleichmäßig verteilt sind: Die Stufe von Etage 1 zu 2 unterscheidet sich von der Stufe von Etage 2 zu 3 um nur 5%. Dieser winzige Unterschied ist unsere einzige Hoffnung. Er erlaubt ein Klopfen, das nur die 1→2-Tür öffnet und die 2→3-Tür geschlossen lässt. Wären alle Stufen identisch, könnte kein Klopfen sie je unterscheiden.",
+        "'Anharmonizität' stammt vom griechischen an- 'ohne' + harmonia 'Fuge, Harmonie' — ein Wort, das ursprünglich die Fuge des Zimmermanns bezeichnete, bevor es musikalischen Einklang bedeutete. Eine anharmonische Leiter ist eine, deren Sprossen nicht mehr in gleichen Abständen zusammengefügt sind — und für ein Qubit ist diese gebrochene Fügung kein Makel, sondern ein Merkmal."
+      ],
+      "commonMisconceptions": [
+        "Anharmonizität ist KEINE Unvollkommenheit, die man wegkonstruieren sollte — sie ist genau die Eigenschaft, die einen Mehr-Niveau-Schaltkreis als Qubit nutzbar macht; ein perfekt harmonischer Oszillator könnte nie eines sein, da ein resonanter Antrieb seine ganze Leiter erklimmen würde.",
+        "Die Anharmonizität des Transmons ist NICHT groß — mit rund 5% der Qubit-Frequenz ist sie durch bewusstes Design schwach (Anharmonizität wurde gegen Ladungsrausch-Unempfindlichkeit eingetauscht), weshalb Leckage aktiv gemanagt und nicht ignoriert werden muss."
+      ],
+      "keyTakeaways": [
+        "ω12 = ω01 + α mit α < 0: Die 1→2-Stufe der Transmon-Leiter liegt um die Anharmonizität α unter der 0→1-Stufe.",
+        "Typische Größe |α|/2π ≈ 200–300 MHz — nur etwa 5% der ~5 GHz Qubit-Frequenz; genau das bedeutet 'schwach anharmonisch'.",
+        "Anharmonizität ist der einzige Grund, warum sich überhaupt ein Rechenunterraum {|0⟩, |1⟩} auswählen lässt — und ihre Kleinheit ist der Grund, warum Pulsformung wichtig ist."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Warum kann ein harmonischer Oszillator nicht als Qubit verwendet werden?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Seine Energieniveaus liegen zu weit auseinander, um sie anzutreiben",
+            "Seine gleichen Niveauabstände bedeuten, dass jeder resonante Antrieb auch alle höheren Übergänge anregt und die ganze Leiter erklimmt",
+            "Er hat nur zwei Energieniveaus",
+            "Er kann nicht auf Millikelvin-Temperaturen gekühlt werden"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Bei identischen Abständen ruft die Frequenz, die 0→1 antreibt, ebenso 1→2, 2→3 und so weiter — resonantes Antreiben schiebt die Population die ganze Leiter hinauf, sodass sich {|0⟩, |1⟩} nicht isolieren lässt. Die Anharmonizität α des Transmons liefert genau diese Unterscheidbarkeit.",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "Ein Transmon hat die Qubit-Frequenz ω01/2π ≈ 5 GHz und die Anharmonizität |α|/2π ≈ 250 MHz. Welcher Bruchteil der Qubit-Frequenz ist die Anharmonizität ungefähr?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Etwa 0,5%",
+            "Etwa 5%",
+            "Etwa 20%",
+            "Etwa 50%"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "250 MHz / 5 GHz = 0,05, also etwa 5%. Dieses kleine Verhältnis ist die Bedeutung von 'schwach' in 'schwach anharmonisch' — und der Grund, warum Leckage nach |2⟩ eine ständige Sorge bleibt.",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "fr": {
+      "title": "Anharmonicité",
+      "shortDefinition": "L'anharmonicité est l'écart des espacements de niveaux d'énergie d'un oscillateur par rapport à l'égalité ; dans un transmon, α = ω12 − ω01 < 0 est la seule prise spectrale qui sépare la transition du qubit des niveaux supérieurs.",
+      "detailedExplanation": "L'anharmonicité est l'écart des espacements de niveaux d'énergie d'un oscillateur par rapport à une égalité parfaite. Un oscillateur harmonique, dont tous les niveaux sont également espacés, ne peut pas servir de qubit : tout pilotage résonant qui excite 0→1 excite aussi 1→2, 2→3 et au-delà, faisant grimper la population le long de toute l'échelle sans aucun moyen d'isoler deux états. Dans un transmon, la non-linéarité de la jonction Josephson — une correction quartique du potentiel — brise cette dégénérescence : la fréquence de transition 1→2, ω12, se situe en dessous de la fréquence 0→1, ω01, d'une quantité α appelée anharmonicité : ω12 = ω01 + α avec α < 0. Les grandeurs typiques sont |α|/2π ≈ 200–300 MHz, soit environ 5% seulement de la fréquence de qubit de ~5 GHz — d'où « faiblement » anharmonique. Ce petit décalage de 5% est la seule prise spectrale qui permet aux impulsions de contrôle d'adresser le sous-espace de calcul {|0⟩, |1⟩} tout en évitant |2⟩. Parce que ce décalage est si petit, les impulsions courtes au spectre large frôlent inévitablement la transition 1→2 — c'est pourquoi la guerre contre les fuites ne s'achève jamais vraiment.",
+      "analogies": [
+        "Imaginez une échelle dont les barreaux sont presque — mais pas exactement — régulièrement espacés : la marche de l'étage 1 à l'étage 2 diffère de celle de l'étage 2 à l'étage 3 de 5% seulement. Cette infime différence est notre seul espoir. Elle permet de frapper d'une manière qui n'ouvre que la porte 1→2 en laissant la porte 2→3 fermée. Si toutes les marches étaient identiques, aucun coup frappé ne pourrait jamais les distinguer.",
+        "« Anharmonicité » vient du grec an- « sans » + harmonia « joint, harmonie » — un mot qui désignait à l'origine le joint du charpentier avant de signifier l'accord musical. Une échelle anharmonique est une échelle dont les barreaux ne s'assemblent plus à intervalles égaux — et pour un qubit, cet assemblage rompu n'est pas un défaut, c'est une qualité."
+      ],
+      "commonMisconceptions": [
+        "L'anharmonicité n'est PAS une imperfection à éliminer — c'est précisément la propriété qui rend un circuit multi-niveaux utilisable comme qubit ; un oscillateur parfaitement harmonique ne pourrait jamais en être un, car un pilotage résonant grimperait toute son échelle.",
+        "L'anharmonicité du transmon n'est PAS grande — à environ 5% de la fréquence du qubit, elle est faible par choix délibéré (l'anharmonicité a été échangée contre l'insensibilité au bruit de charge), raison pour laquelle les fuites doivent être gérées activement plutôt qu'ignorées."
+      ],
+      "keyTakeaways": [
+        "ω12 = ω01 + α avec α < 0 : la marche 1→2 de l'échelle du transmon est plus basse que la marche 0→1 de la valeur de l'anharmonicité α.",
+        "Grandeur typique |α|/2π ≈ 200–300 MHz — environ 5% seulement de la fréquence de qubit de ~5 GHz ; c'est exactement le sens de « faiblement anharmonique ».",
+        "L'anharmonicité est l'unique raison pour laquelle un sous-espace de calcul {|0⟩, |1⟩} peut être sélectionné — et sa petitesse est la raison pour laquelle le façonnage d'impulsions compte."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Pourquoi un oscillateur harmonique ne peut-il pas servir de qubit ?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Ses niveaux d'énergie sont trop éloignés pour être pilotés",
+            "Son espacement égal des niveaux signifie que tout pilotage résonant excite aussi toutes les transitions supérieures, grimpant toute l'échelle",
+            "Il n'a que deux niveaux d'énergie",
+            "Il ne peut pas être refroidi à des températures de millikelvins"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Avec des espacements identiques, la fréquence qui pilote 0→1 pilote aussi 1→2, 2→3, etc. — le pilotage résonant pousse la population le long de toute l'échelle, donc il est impossible d'isoler {|0⟩, |1⟩}. L'anharmonicité α du transmon fournit exactement cette distinguabilité.",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "Un transmon a une fréquence de qubit ω01/2π ≈ 5 GHz et une anharmonicité |α|/2π ≈ 250 MHz. Quelle fraction de la fréquence du qubit l'anharmonicité représente-t-elle environ ?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Environ 0,5%",
+            "Environ 5%",
+            "Environ 20%",
+            "Environ 50%"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "250 MHz / 5 GHz = 0,05, soit environ 5%. Ce petit rapport est le sens de « faiblement » dans « faiblement anharmonique » — et la raison pour laquelle la fuite vers |2⟩ reste une préoccupation constante.",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "es": {
+      "title": "Anarmonicidad",
+      "shortDefinition": "La anarmonicidad es la desviación de los espaciados entre niveles de energía de un oscilador respecto a la igualdad; en un transmón, α = ω12 − ω01 < 0 es el único asidero espectral que separa la transición del cúbit de los niveles superiores.",
+      "detailedExplanation": "La anarmonicidad es la desviación de los espaciados entre niveles de energía de un oscilador respecto a una igualdad perfecta. Un oscilador armónico, con espaciado idéntico entre todos los niveles, no puede servir como cúbit: cualquier excitación resonante que impulse 0→1 también impulsa 1→2, 2→3 y más allá, haciendo subir la población por toda la escalera sin forma alguna de aislar dos estados. En un transmón, la no linealidad de la unión Josephson — una corrección cuártica del potencial — rompe esta degeneración: la frecuencia de la transición 1→2, ω12, queda por debajo de la frecuencia 0→1, ω01, en una cantidad α llamada anarmonicidad: ω12 = ω01 + α con α < 0. Las magnitudes típicas son |α|/2π ≈ 200–300 MHz, solo alrededor del 5% de la frecuencia del cúbit de ~5 GHz — de ahí 'débilmente' anarmónico. Ese pequeño desplazamiento del 5% es el único asidero espectral que permite a los pulsos de control dirigirse al subespacio computacional {|0⟩, |1⟩} evitando |2⟩. Como el desplazamiento es tan pequeño, los pulsos cortos de espectro ancho rozan inevitablemente la transición 1→2 — por eso la guerra contra la fuga nunca termina de verdad.",
+      "analogies": [
+        "Imagina una escalera cuyos peldaños están casi — pero no exactamente — espaciados por igual: el escalón del piso 1 al 2 difiere del escalón del piso 2 al 3 en apenas un 5%. Esa diminuta diferencia es nuestra única esperanza. Nos permite llamar a la puerta de una manera que abre solo la puerta 1→2 y deja cerrada la puerta 2→3. Si todos los escalones fueran idénticos, ningún golpe podría distinguirlos jamás.",
+        "'Anarmonicidad' viene del griego an- 'sin' + harmonia 'juntura, armonía' — una palabra que originalmente designaba la juntura del carpintero antes de significar concordancia musical. Una escalera anarmónica es aquella cuyos peldaños ya no encajan a intervalos iguales — y para un cúbit, esa juntura rota no es un defecto, sino una virtud."
+      ],
+      "commonMisconceptions": [
+        "La anarmonicidad NO es una imperfección que haya que eliminar — es precisamente la propiedad que hace utilizable como cúbit un circuito multinivel; un oscilador perfectamente armónico jamás podría serlo, porque una excitación resonante subiría por toda su escalera.",
+        "La anarmonicidad del transmón NO es grande — con aproximadamente el 5% de la frecuencia del cúbit, es débil por diseño deliberado (se intercambió anarmonicidad por insensibilidad al ruido de carga), y por eso la fuga debe gestionarse activamente en lugar de darse por inexistente."
+      ],
+      "keyTakeaways": [
+        "ω12 = ω01 + α con α < 0: el escalón 1→2 de la escalera del transmón está por debajo del escalón 0→1 en la anarmonicidad α.",
+        "Magnitud típica |α|/2π ≈ 200–300 MHz — solo alrededor del 5% de la frecuencia del cúbit de ~5 GHz; eso es exactamente lo que significa 'débilmente anarmónico'.",
+        "La anarmonicidad es la única razón por la que puede seleccionarse un subespacio computacional {|0⟩, |1⟩} — y su pequeñez es la razón por la que importa el moldeado de pulsos."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "¿Por qué un oscilador armónico no puede usarse como cúbit?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Sus niveles de energía están demasiado separados para excitarlos",
+            "Su espaciado igual entre niveles significa que cualquier excitación resonante también excita todas las transiciones superiores, subiendo por toda la escalera",
+            "Solo tiene dos niveles de energía",
+            "No puede enfriarse a temperaturas de milikelvin"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Con espaciados idénticos, la frecuencia que impulsa 0→1 también impulsa 1→2, 2→3, etc. — la excitación resonante empuja la población por toda la escalera, así que no hay forma de aislar {|0⟩, |1⟩}. La anarmonicidad α del transmón proporciona exactamente esa distinguibilidad.",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "Un transmón tiene frecuencia de cúbit ω01/2π ≈ 5 GHz y anarmonicidad |α|/2π ≈ 250 MHz. ¿Aproximadamente qué fracción de la frecuencia del cúbit es la anarmonicidad?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Alrededor del 0,5%",
+            "Alrededor del 5%",
+            "Alrededor del 20%",
+            "Alrededor del 50%"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "250 MHz / 5 GHz = 0,05, es decir, alrededor del 5%. Esta pequeña proporción es lo que significa 'débilmente' en 'débilmente anarmónico' — y la razón por la que la fuga hacia |2⟩ sigue siendo una preocupación constante.",
+          "difficultyLevel": 3
+        }
+      ]
+    }
+  },
+  "relatedFormulas": [
+    {
+      "latex": "\\omega_{12} = \\omega_{01} + \\alpha, \\quad \\alpha < 0, \\quad |\\alpha|/2\\pi \\approx 200\\text{--}300\\ \\mathrm{MHz}",
+      "plainTextDescription": {
+        "en": "The 1→2 transition of the transmon ladder sits below the 0→1 transition by the anharmonicity α — the ladder's steps are unequal by roughly 200–300 MHz, only ~5% of the ~5 GHz qubit frequency",
+        "ko": "트랜스몬 사다리의 1→2 전이는 0→1 전이보다 비조화성 α만큼 낮습니다 — 사다리 계단이 약 200–300 MHz만큼 어긋나 있으며, 이는 약 5 GHz 큐비트 주파수의 겨우 5% 수준입니다"
+      },
+      "variables": [
+        {
+          "symbol": "ω01",
+          "meaning": {
+            "en": "Angular frequency of the 0→1 (qubit) transition, typically ~2π × 5 GHz",
+            "ko": "0→1(큐비트) 전이의 각주파수, 전형적으로 ~2π × 5 GHz"
+          }
+        },
+        {
+          "symbol": "ω12",
+          "meaning": {
+            "en": "Angular frequency of the 1→2 transition — the doorway to leakage",
+            "ko": "1→2 전이의 각주파수 — 누설로 통하는 문"
+          }
+        },
+        {
+          "symbol": "α",
+          "meaning": {
+            "en": "Anharmonicity — negative for a transmon, with |α|/2π ≈ 200–300 MHz",
+            "ko": "비조화성 — 트랜스몬에서는 음수이며 |α|/2π ≈ 200–300 MHz"
+          }
+        }
+      ]
+    }
+  ],
+  "visualizationType": null,
+  "verifiedBy": {
+    "verifierName": "Eunmin Park",
+    "verifierCredentials": "IEEE Member, Quantum Computing Educator",
+    "verificationDate": "2026-07-10",
+    "reviewedSources": [
+      "GradPulse Deep-Dive Part 2 — 'Fast leaks, slow dies' (SwiftQuantum, 2026-07-02), Concept 1: the transmon ladder",
+      "GradPulse Deep-Dive Part 2, easy version — 'The soup-bowl relay' (SwiftQuantum, 2026-07-02)",
+      "Patra & Raina, arXiv:2604.21565 (2026), Section 1",
+      "Krantz et al., Applied Physics Reviews 6, 021318 (2019), Section II.A"
+    ],
+    "confidenceLevel": "emerging"
+  },
+  "lastReviewed": "2026-07-03",
+  "citationReferences": [
+    "Krantz, P., Kjaergaard, M., Yan, F., Orlando, T. P., Gustavsson, S., & Oliver, W. D. (2019). A Quantum Engineer's Guide to Superconducting Qubits. Applied Physics Reviews 6, 021318 (MIT Open Access).",
+    "Patra, S., & Raina, A. (2026). Pulse Shaping for Superconducting Qubits. arXiv:2604.21565.",
+    "Koch, J., et al. (2007). Charge-insensitive qubit design derived from the Cooper pair box. Physical Review A 76, 042319."
+  ]
+}

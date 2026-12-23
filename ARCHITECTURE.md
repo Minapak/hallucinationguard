@@ -18,7 +18,7 @@ hallucinationguard/
 │   ├── samples/hgm_misconceptions_3.json # 3 synthetic misconception items (schema v3.1, HGM01-03):
 │   │                                  #   spinning coin / "simply both 0 and 1" / hidden definite value
 │   │                                  #   — authored wrong answers, NOT part of HG120
-│   └── kb-examples/*.json             # 22 verified KB concepts: certainty grade, DOI sourceRef,
+│   └── kb-examples/*.json             # 24 verified KB concepts: certainty grade, DOI sourceRef,
 │                                      #   7-locale translations, verifier record
 ├── reference/score_v0.py              # the production V0 baseline scorer (single file, stdlib only)
 ├── reference/dimensions_v1.py         # separate-dimension report: correctness · attribution ·
