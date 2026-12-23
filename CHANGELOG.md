@@ -25,6 +25,7 @@ All notable changes to this repository. Format follows [Keep a Changelog](https:
 ### KB source pass (2026-12-24)
 - KB 22 → 24: `transmon` and `anharmonicity` (both established) added from the production KB, text unchanged, after their sources were read (Koch et al. 2007 and arXiv:2606.03815 whole; Krantz et al. 2019, body; TU Delft lecture notes ch. 4; IBM Qiskit textbook). Every entry passes the wiki gate in 7 locales; no test pin changed.
 - Held for the owner: `rabi_oscillation` (with `anharmonicity` it changes a pinned query ranking), `spectroscopy` and `t1_t2_coherence` (one statement each does not match the sources). Details: [`docs/KB-SOURCE-LOG.md`](docs/KB-SOURCE-LOG.md).
+- Same day, on the owner's instruction: the two sentences in `spectroscopy` and `t1_t2_coherence` were corrected in the production KB. Both stay out of this repository because each changes the pinned query ranking.
 - `docs/literature/souza-2026-characterizing-transmon-qubits.txt`: full text (CC BY 4.0, arXiv:2606.03815v1, unabridged); licence table updated.
 
 ### KB source pass (2026-12-22)

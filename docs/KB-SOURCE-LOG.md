@@ -235,3 +235,17 @@ Rabi 1937 and the journal versions of Koch, Krantz and Bland (Crossref records o
 arXiv:2604.21565. The other chapters of the TU Delft notes (116 of 142 pages). Harvard, Stanford, Caltech
 and MIT OpenCourseWare: no course page was opened today; Krantz et al. is by MIT authors but is a review
 article. No IBM Quantum Learning lesson on transmons was found; the older Qiskit textbook was used.
+
+### Update, same day: `spectroscopy` and `t1_t2_coherence` corrected in the product KB
+
+On the owner's instruction the two sentences listed under "Held / needs owner" were corrected in the
+production text in 7 languages (grade, `sourceRef` and `verifiedBy` unchanged).
+
+- `spectroscopy` now says that qubit spectroscopy is an early calibration step, done after the readout
+  resonator is found. The same claim was corrected in the analogy, a takeaway, a question and the
+  `certaintyNote`, which had credited it to Krantz et al.
+- `t1_t2_coherence` now says that one lab device reached up to 1.68 ms in 2025 (Bland et al.).
+- Neither entry was added here. Both pass the wiki gate in all 7 locales, but each of them alone, on top
+  of the 24 entries, fails the same pinned query ranking as `rabi_oscillation`. The pin was not changed.
+  Three candidates now wait on it, so whether to keep it as it is is a decision for the owner.
+- The corrected translations were not reviewed by a native speaker (ROADMAP M3).
