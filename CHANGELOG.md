@@ -22,6 +22,11 @@ All notable changes to this repository. Format follows [Keep a Changelog](https:
 ### Known, not changed
 - Ten expected invariants are false (Unicode NFC/NFD, the `々` iteration mark, blank KB text, attribution flag disagreement between two modules, and others). They are pinned as counterexamples in `tests/test_properties.py` and listed in `docs/INVARIANTS.md`. Fixing them changes what the V0 baseline returns, which is the owner's decision.
 
+### KB source pass (2026-12-26)
+- KB 24 → 25: `transpilation` (timebound, asOfDate 2026-07-10) added from the production KB, text unchanged, after its sources were read in full (SABRE, OpenQASM 3, MERA, a TU Munich compilation chapter, IBM and IQM documentation). Every entry passes the wiki gate in 7 locales; no test pin changed.
+- Held for the owner: `qasm_qir` (it says OpenQASM 2.0 cannot express measurement-driven branching; the OpenQASM 3 paper, its own source, says OpenQASM 2 has `if` statements and shows such a circuit), and `quantum_stack_layers` (changes the pinned query ranking). Details: [`docs/KB-SOURCE-LOG.md`](docs/KB-SOURCE-LOG.md).
+- `docs/literature/cross-2022-openqasm-3.txt` and `docs/literature/zhong-2026-mera.txt`: full texts (CC BY 4.0, unabridged); licence table updated.
+
 ### KB source pass (2026-12-24)
 - KB 22 → 24: `transmon` and `anharmonicity` (both established) added from the production KB, text unchanged, after their sources were read (Koch et al. 2007 and arXiv:2606.03815 whole; Krantz et al. 2019, body; TU Delft lecture notes ch. 4; IBM Qiskit textbook). Every entry passes the wiki gate in 7 locales; no test pin changed.
 - Held for the owner: `rabi_oscillation` (with `anharmonicity` it changes a pinned query ranking), `spectroscopy` and `t1_t2_coherence` (one statement each does not match the sources). Details: [`docs/KB-SOURCE-LOG.md`](docs/KB-SOURCE-LOG.md).

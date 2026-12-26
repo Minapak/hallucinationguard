@@ -1,0 +1,754 @@
+Vendored full text (plain-text extraction, pdftotext -layout, nothing cut, summarized or rewritten). Zhong, Zhang, Ren, Zhu, Niu, Liang,
+"MERA: A Mid-Circuit-Measurement Error-Aware Compilation Framework for Quantum Circuits." arXiv:2511.10921v2. https://arxiv.org/abs/2511.10921
+Status: accepted at ICCAD 2026 according to the arXiv page and the paper; its DOI, 10.1145/3831252.3833959, had no Crossref record on 2026-12-26.
+Licence: CC BY 4.0 (licence link on the arXiv abstract page and in the paper, checked 2026-12-26). Fetched and read in full 2026-12-26 (9 pages; the reference list is included here).
+Not included: the figures as images. Equations, tables and layout are garbled by text extraction; the PDF is authoritative.
+What this repo takes from it: nothing in code. It is a cross-check source in docs/KB-SOURCE-LOG.md (2026-12-26) for `transpilation`.
+
+                                               MERA: A Mid-Circuit-Measurement Error-Aware Compilation
+                                                           Framework for Quantum Circuits
+                                                                Ming Zhong                                              Zhemin Zhang                                   Xiangyu Ren
+                                                    mzhong25@cse.cuhk.edu.hk                                   hisenzhang01@gmail.com                           xiyu.ren@outlook.com
+                                                The Chinese University of Hong Kong                       The Chinese University of Hong Kong             The Chinese University of Hong Kong
+                                                      Hong Kong SAR, China                                      Hong Kong SAR, China                            Hong Kong SAR, China
+
+                                                             Chenghong Zhu                                                 Siyuan Niu                                 Zhiding Liang∗
+                                                 zhu854@connect.hkust-gz.edu.cn                                     siyuan.niu@ucf.edu                          zliang@cse.cuhk.edu.hk
+
+
+
+
+arXiv:2511.10921v2 [quant-ph] 23 Oct 2026
+                                                The Hong Kong University of Science                             University of Central Florida               The Chinese University of Hong
+                                                   and Technology (Guangzhou)                                      Orlando, Florida, USA                     Kong; State Key Laboratory of
+                                                  Guangzhou, Guangdong, China                                                                              Quantum Information Technologies
+                                                                                                                                                                 and Materials (CUHK)
+                                                                                                                                                                Hong Kong SAR, China
+
+                                            Abstract                                                                                ACM Reference Format:
+                                            Mid-circuit measurement (MCM) enables qubit reuse and dynamic                           Ming Zhong, Zhemin Zhang, Xiangyu Ren, Chenghong Zhu, Siyuan Niu,
+                                                                                                                                    and Zhiding Liang. 2026. MERA: A Mid-Circuit-Measurement Error-Aware
+                                            control in quantum processors, underpinning resource-efficient al-
+                                                                                                                                    Compilation Framework for Quantum Circuits. In IEEE/ACM International
+                                            gorithms and quantum error correction. However, MCM introduces                          Conference on Computer-Aided Design (ICCAD ’26), November 08–12, 2026,
+                                            non-negligible errors, including measurement-induced crosstalk,                         San Jose, CA, USA. ACM, New York, NY, USA, 9 pages. https://doi.org/10.
+                                            idling-qubit decoherence, and reset infidelity. Additionally, MCM                       1145/3831252.3833959
+                                            error rates vary across qubits within the same processor, with some
+                                            exhibiting substantially higher errors. Existing compilers, including
+                                            Qiskit-compiler and QR-Map, ignore MCM error variations, leading                        1   Introduction
+                                            to fidelity loss in circuits with frequent MCM operations.                              Quantum computing is regarded as a promising paradigm for solv-
+                                               In this paper, we present MERA, an MCM-error-aware quantum                           ing classically intractable problems [4, 7, 10]. However, current
+                                            compilation framework that integrates MCM error modeling into                           quantum hardware remains in the Noisy Intermediate-Scale Quan-
+                                            the layout, routing, and scheduling stages. We first use the light-                     tum (NISQ) era, where limited qubit counts and multiple noise
+                                            weight profiling method to capture a per-qubit MCM error distribu-                      sources hinder reliable quantum computation [18, 25]. To allevi-
+                                            tion that remains stable for over 24 hours. The distribution guides                     ate qubit scarcity, modern superconducting processors such as
+                                            MERA in applying MCM-error-aware layout and routing, while                              IBM [14] and Google quantum processors [8] incorporate mid-
+                                            MERA further incorporates context-aware dynamic decoupling to                           circuit measurement (MCM) operations, enabling dynamic circuits
+                                            improve fidelity. In evaluation, MERA delivers 24.94% – 80.48% av-                      where qubits can be measured, reset, and reused during computa-
+                                            erage fidelity gains over the Qiskit-compiler (optimization level 3)                    tion. Unlike static circuits, dynamic circuits perform conditional
+                                            across different groups in selected benchmarks without additional                       operations based on MCM outcomes, improving resource efficiency
+                                            SWAP overhead. It also boosts the fidelity of QR-Map-generated                          and supporting error correction without increasing qubit count.
+                                            circuits by 29.26% on average (up to 122.58%), demonstrating its                        MCM also serves as an important enabler for fault-tolerant quan-
+                                            effectiveness for circuits with frequent MCM operations.                                tum error correction, where stabilizer measurements and ancilla
+                                                                                                                                    resets are repeatedly performed. Moreover, MCM-based conditional
+                                            CCS Concepts                                                                            control and qubit recycling have been proposed to facilitate dis-
+                                                                                                                                    tributed quantum computing. Several studies have leveraged MCM
+                                            • Hardware → Quantum computation.
+                                                                                                                                    mechanisms, including qubit reset, to enable qubit reuse and im-
+                                                                                                                                    prove resource efficiency in quantum computation [3, 12, 17]. A
+                                            Keywords                                                                                typical example is the Bernstein–Vazirani (BV) circuit [2] in Fig. 1a,
+                                            Quantum Compilation, Middle-Circuit Measurement                                         where two MCM stages allow a four-qubit circuit to run on only
+                                                                                                                                    two qubits, greatly reducing qubit demand. Another representative
+                                            ∗ Corresponding Author.                                                                 use is in Repeat-Until-Success (RUS) circuits in Fig. 1b, which itera-
+                                                                                                                                    tively execute probabilistic subroutines until a success condition is
+                                                                                                                                    met, and are widely used in quantum machine learning [24, 28].
+                                                                                                                                       NISQ superconducting processors exhibit non-negligible MCM
+                                            This work is licensed under a Creative Commons Attribution 4.0 International License.   errors. Here, an MCM error means that after performing a measure-
+                                            ICCAD ’26, San Jose, CA, USA                                                            ment and then a conditioned reset, the post-reset state is incorrect.
+                                            © 2026 Copyright held by the owner/author(s).
+                                            ACM ISBN 979-8-4007-2873-0/2026/11                                                      These MCM errors arise from several factors, including readout
+                                            https://doi.org/10.1145/3831252.3833959                                                 errors, measurement-induced crosstalk, and reset infidelity [11].
+ICCAD ’26, November 08–12, 2026, San Jose, CA, USA                                               M. Zhong, Z. Zhang, X. Ren, C. Zhu, S. Niu, and Z. Liang
+
+
+q1    H              H        |0⟩                                            (v2.1.2, optimization level 3) serves as the baseline, and QR-
+q2                                     H         H   |0⟩                     Map [17], the SOTA qubit-reuse compiler, is included for com-
+q3                                                          H     H          parison. Evaluation results show that MERA improves circuit
+q4    X    H                                                                 fidelity by 24.94% – 80.48% on average over the Qiskit-compiler
+                                                                             without adding additional SWAP overhead. By post-processing
+  (a) A qubit-reuse circuit for Bernstein-Vazirani (BV) algorithm.
+                                                                             circuits generated by QR-Map, MERA further enhances fidelity
+q1     H                         RUS                   RX       RZ
+                                                                             by 29.26% on average, confirming MERA’s effectiveness.
+q2    RX                                   |0⟩         RX       RZ
+q3    RY                                               RX       RZ         2 Background
+q4    RZ                                               RX       RZ         2.1 Middle-circuit Measurement
+  (b) A 4-qubit circuit with repeat-until-success (RUS) operation.         Mid-circuit measurement (MCM) performs measurements dur-
+Figure 1: Representative circuits containing MCM operations.               ing circuit execution rather than only at the end of the circuit,
+                                                                           enabling conditional resets based on intermediate outcomes. By
+Moreover, unlike neutral-atom qubits, superconducting qubits are           collapsing and re-initializing qubit states, MCM reduces circuit
+artificial in nature, leading to significant device-level variation even   entropy and underpins fault-tolerant quantum computing and dy-
+within a single chip, such as coherence times, frequency detuning          namic circuits with qubit reuse [11]. After measurement, a qubit can
+ranges, and other device-level characteristics. Owing to this inher-       be reset to a known state (typically |0⟩) and reassigned to serve as
+ent ‘heterogeneity’ in superconducting processors, we further              another logical qubit, thereby improving hardware utilization [3].
+investigate the qubit-specific variation of MCM errors. As shown in           In Fig. 1a, a 4-qubit BV circuit is optimized via MCM–based
+Fig. 2a, profiling on the 127-qubit IBM Eagle processor shows MCM          qubit reuse. By measuring and resetting 𝑞 1 after each two-qubit
+error rates ranging from 0.05% to 42.58% (average 3.42%). Similarly,       gate with 𝑞 4 , the same qubit is reused three times, eliminating 𝑞 2
+results from the 156-qubit IBM Heron processor in Fig. 2b show a           and 𝑞 3 and reducing qubit count. Nevertheless, effective qubit reuse
+range of 0% to 14.04% (average 1.19%). This variability occurs both        relies on high-fidelity MCM operations; otherwise, frequent MCMs
+across qubits within a device and across different devices; since          can significantly degrade overall circuit fidelity.
+MCM operations underpin qubit reuse and RUS circuits, mapping
+MCM qubits to high-error locations can markedly reduce fidelity.           2.2    Error sources of MCM
+Yet mainstream compilers such as Qiskit-compiler [13] and state-of-        Errors introduced by MCM can be attributed to several sources. First,
+art (SOTA) qubit-reuse compilers like CaQR [12] and QR-Map [17]            measurement-induced crosstalk can disturb neighboring qubits.
+ignore MCM errors and such outstanding heterogeneity among                 Second, during the long measurement window, unmeasured qubits
+superconducting qubits, motivating a compilation framework that            remain idle and accumulate decoherence errors. Third, the mea-
+models MCM error heterogeneity to improve reliability.                     surement process itself can yield readout errors, misreporting qubit
+   In this paper, we first profile MCM errors on real superconduct-        states [11]. For reset operations within MCM, the process involves
+ing processors using a simple yet effective method, obtaining a            driving the qubit from |1⟩ to |0⟩ through a bit-flip transition. Reset
+per-qubit error distribution that remains stable for at least 24 hours     errors primarily stem from failures in this transition, where the
+according to our temporal analysis. We then propose MERA, an               qubit is not successfully restored to the expected ground state.
+MCM-error-aware compiler that incorporates MCM-error mod-                     Our experiments reveal substantial variation in MCM errors
+eling into the layout and routing stages, enabling MCM-error-              across physical qubits on 127- and 156-qubit IBM devices: while
+aware qubit mapping and SWAP insertion. During scheduling, it              some qubits exhibit near-perfect fidelity (MCM error < 0.1%), others
+applies as-late-as-possible (ALAP) scheduling and performs context-        show much higher MCM error rates up to 42.58%, underscoring the
+aware dynamic decoupling (CADD) [1] to mitigate decoherence                need for MCM-error-aware layout and compilation strategies.
+and measurement-induced crosstalk introduced by MCM opera-                    Moreover, prior work shows that the fidelity of reset operations
+tions, thereby further improving fidelity. While this work focuses         strongly depends on the qubit’s pre-reset state: the greater the pre-
+on superconducting platforms where qubit ‘heterogeneity’ is most           reset state overlaps with |1⟩, the lower the post-reset fidelity, and
+evident, MERA could be extended to other qubit technologies by             vice versa. Applying a second reset pulse typically improves fidelity,
+integrating their hardware-specific characteristics.                       while additional repetitions yield diminishing returns, with the
+   To summarize, this work makes the following contributions:              optimal number of pulses varying across qubits. Concurrent resets
+• An MCM-error-aware compiler named MERA integrates MCM                    contribute negligibly to total error, indicating that reset infidelity
+  error modeling into layout, routing, and scheduling. We first per-       is mainly dominated by qubit-specific imperfections [3]. However,
+  form a lightweight profiling to capture a per-qubit MCM error            the limitation of this prior work [3] is that it attributes MCM errors
+  distribution that persists for over 24 hours, avoiding frequent re-      entirely to reset errors, while neglecting the influence of readout,
+  profiling. MERA leverages this error distribution together with          crosstalk, and decoherence errors within MCM.
+  CADD to mitigate MCM induced errors, thereby effectively re-
+  ducing fidelity loss in circuits involving MCM operations.               2.3    Motivation
+• Comprehensive evaluation on 29 benchmark circuits, includ-               MCM is particularly essential in scalable algorithms involving er-
+  ing 8 RUS benchmarks, 19 qubit-reuse benchmarks, and 2 QASM-             ror correction and distributed quantum computing emphasized by
+  Bench benchmarks with MCM operations [20]. The Qiskit-compiler           qubits reuse. However, MCM introduces errors from MCM-induced
+MERA : A Mid-Circuit-Measurement Error-Aware Compilation Framework for Quantum Circuits                                                                                                                                                                                       ICCAD ’26, November 08–12, 2026, San Jose, CA, USA
+
+
+             0.4             Avg: 3.42%                                                                                                                                                                                                              Avg: 1.19%
+                                                                                                                                                                                                                                                     Min: 0.00%
+
+
+                                                                                                                                                                                                                             MCM Error
+                             Min: 0.05%
+
+
+ MCM Error
+             0.3                                                                                                                                                                                                                         0.10
+                             Max: 42.58%                                                                                                                                                                                                             Max: 14.04%
+             0.2
+                                                                                                                                                                                                                                         0.05
+             0.1
+
+             0.0                                                                                                                                                                                                                         0.00
+                                                                                                                                                                                                                                                  q0
+                                                                                                                                                                      q100   q104   q108   q112   q116   q120   q124
+                                  q12   q16   q20   q24   q28   q32   q36   q40   q44   q48   q52   q56   q60   q64   q68   q72   q76   q80   q84   q88   q92   q96
+                   q0   q4   q8
+                                                                                                                                                                                                                                                  q4
+                                                                                                                                                                                                                                                  q8
+                                                                                                                                                                                                                                                 q12
+                                                                                                                                                                                                                                                 q16
+                                                                                                                                                                                                                                                 q20
+                                                                                                                                                                                                                                                 q24
+                                                                                                                                                                                                                                                 q28
+                                                                                                                                                                                                                                                 q32
+                                                                                                                                                                                                                                                 q36
+                                                                                                                                                                                                                                                 q40
+                                                                                                                                                                                                                                                 q44
+                                                                                                                                                                                                                                                 q48
+                                                                                                                                                                                                                                                 q52
+                                                                                                                                                                                                                                                 q56
+                                                                                                                                                                                                                                                 q60
+                                                                                                                                                                                                                                                 q64
+                                                                                                                                                                                                                                                 q68
+                                                                                                                                                                                                                                                 q72
+                                                                                                                                                                                                                                                 q76
+                                                                                                                                                                                                                                                 q80
+                                                                                                                                                                                                                                                 q84
+                                                                                                                                                                                                                                                 q88
+                                                                                                                                                                                                                                                 q92
+                                                                                                                                                                                                                                                 q96
+                                                                                                                                                                                                                                                q100
+                                                                                                                                                                                                                                                q104
+                                                                                                                                                                                                                                                q108
+                                                                                                                                                                                                                                                q112
+                                                                                                                                                                                                                                                q116
+                                                                                                                                                                                                                                                q120
+                                                                                                                                                                                                                                                q124
+                                                                                                                                                                                                                                                q128
+                                                                                                                                                                                                                                                q132
+                                                                                                                                                                                                                                                q136
+                                                                                                                                                                                                                                                q140
+                                                                                                                                                                                                                                                q144
+                                                                                                                                                                                                                                                q148
+                                                                                                                                                                                                                                                q152
+                                                                                                Physical Qubit                                                                                                                                                                     Physical Qubit
+
+                                               (a) The IBM Eagle quantum processor.                                                                                                                                                                            (b) The IBM Heron quantum processor.
+                                                                Figure 2: MCM error distributions for two quantum processors (IBM Eagle and Heron).
+
+         q126                                                                                                                                                                                                                            q155
+                                                                                                                                                                                                     0.4
+         q105                                                                                                                                                                                                                            q129
+                                                                                                                                                                                                                                                                                                                          0.15
+                                                                                                                                                                                                     0.3
+
+
+                                                                                                                                                                                                                 MCM Error                                                                                                       MCM Error
+             q84                                                                                                                                                                                                                         q103
+
+ Qubit                                                                                                                                                                                                                        Qubit
+             q63                                                                                                                                                                                                                          q77                                                                             0.10
+                                                                                                                                                                                                     0.2
+             q42                                                                                                                                                                                                                          q51
+                                                                                                                                                                                                     0.1                                                                                                                  0.05
+             q21                                                                                                                                                                                                                          q25
+              q0                                                                                                                                                                                                                           q0                                                                             0.00
+                   0h        3h     6h         9h         12h     15h        18h        21h     24h 27h                30h        33h         36h     39h       42h          45h       48h                                                      0h   3h   6h   9h   12h 15h 18h 21h 24h 27h 30h 33h 36h 39h 42h 45h 48h
+                                                                                                Time                                                                                                                                                                                Time
+
+                                               (a) The IBM Eagle quantum processor.                                                                                                                                                                            (b) The IBM Heron quantum processor.
+                                               Figure 3: Temporal stability of MCM errors in two quantum processors (IBM Eagle and Heron).
+
+
+crosstalk, decoherence, readout error, and reset infidelity (leakage                                                                                                                                                                      suitable for scenarios and applications that demand persistently
+included). Based on our experiments on real superconducting pro-                                                                                                                                                                          fine-grained error characterization and explicit crosstalk isolation.
+cessors, the IBM devices, we observe significant heterogeneity in
+MCM errors across qubits due to device-level characteristics. This                                                                                                                                                                        3.2         Profiling Results
+observation highlights the need for an MCM-error-aware compiler.
+                                                                                                                                                                                                                                          We perform full-device MCM error profilings on the 127-qubit
+Existing works [3, 12, 17] on reset-aware compilation mainly opti-
+                                                                                                                                                                                                                                          IBM Eagle and 156-qubit IBM Heron processors to obtain the per-
+mize qubit reuse but overlook spatial MCM error variations. Blindly
+                                                                                                                                                                                                                                          qubit MCM error distribution. Fig. 2 presents the profiling results,
+mapping high-intensity MCM operations to high-error qubits can
+                                                                                                                                                                                                                                          where the orange line denotes the average MCM error of each
+severely degrade fidelity and reliability. Our work address the gap
+                                                                                                                                                                                                                                          qubit. On the Eagle processor (Fig. 2a), MCM errors range from
+by analyzing MCM error and integrating the awareness and miti-
+                                                                                                                                                                                                                                          0.05% to 42.58%, with a mean of 3.42%, revealing substantial spatial
+gation of different parts of MCM errors into layout, routing, and
+                                                                                                                                                                                                                                          variability. Several qubits (e.g., 105 and 115) exhibit notably higher
+scheduling to enhance the robustness of quantum compilation.
+                                                                                                                                                                                                                                          errors, likely due to less frequent calibration or stronger coupling
+                                                                                                                                                                                                                                          to readout resonators. A similar pattern appears on the 156-qubit
+3 MCM Error Profiling
+                                                                                                                                                                                                                                          Heron processor (Fig. 2b), where errors span 0% to 14.04% with
+3.1 Profiling Approach                                                                                                                                                                                                                    an average of 1.19%. As a newer generation, Heron benefits from
+To evaluate MCM errors on large superconducting processors with                                                                                                                                                                           improved flux-line calibration and reduced 𝑍𝑍 crosstalk via tunable
+minimal execution overhead, we design a simple, device-agnostic                                                                                                                                                                           couplers, resulting in lower overall MCM errors. Nevertheless, the
+profiling approach that applies the following operation sequence                                                                                                                                                                          per-qubit variance remains significant and cannot be ignored.
+to all qubits in parallel, thereby directly profiling each qubit’s post-
+MCM (with reset) success probability 𝑃 (Measurement = |0⟩):                                                                                                                                                                               3.3         Temporal Stability of MCM Errors
+                        𝑋 𝐺𝑎𝑡𝑒                                  𝑀𝐶𝑀 𝑤𝑖𝑡ℎ 𝑅𝑒𝑠𝑒𝑡                                                                                                                                                            To evaluate the temporal stability of MCM errors, we repeatedly
+             |0⟩ −−−−−−→ |1⟩ −−−−−−−−−−−−−−→ Measurement ⇒ 𝑃 (|0⟩)
+                                                                                                                                                                                                                                          profiled the IBM Eagle and Heron processors for 48 hours at 0.5-
+   Specifically, each qubit is first initialized to the |1⟩ using an X gate,                                                                                                                                                              hour intervals and visualized the results as time-series heatmaps
+then middle-circuit-measured, reset, and finally measured at the                                                                                                                                                                          (Fig. 3). Inspection of the profiling log confirmed that the profiling
+end. The experiment is repeated 1,024 shots using Qiskit’s Session                                                                                                                                                                        intervals remained essentially 0.5 hours and were not affected by
+API to enable large-scale parallel profiling and ensure consistent                                                                                                                                                                        long-running jobs from other users.
+sampling across all qubits. Prior results [3] (discussed in Sec. 2.2)                                                                                                                                                                         As shown in Fig. 3a, certain qubits (e.g., 𝑞 74 , 𝑞 106 ) consistently
+show that the concurrent (parallel) reset does not induce cross-qubit                                                                                                                                                                     exhibit high MCM error rates, while others (e.g., 𝑞 47 –𝑞 64 ) remain
+interference and therefore does not affect our profiling results.                                                                                                                                                                         low, demonstrating strong heterogeneity. From hour 9 onward, the
+   While the existing MCM error profiling method (QIRB [11]) pro-                                                                                                                                                                         overall distribution remains largely stable for over 24 hours, with
+vides precise MCM error rates and can isolate crosstalk-induced                                                                                                                                                                           only minor fluctuations (e.g., at 𝑞 43 ), and the qubits showing these
+errors, its application to large-scale quantum devices incurs substan-                                                                                                                                                                    changes already had elevated errors at hour 9. Thus, a single pro-
+tial experimental cost. In contrast, our profiling method efficiently                                                                                                                                                                     filing run provides a reliable MCM error distribution for at least
+profiles per-qubit MCM error distributions with far lower cost.                                                                                                                                                                           24 hours, avoiding frequent re-profiling. A similar trend appears
+Since MERA does not require highly precise or frequently updated                                                                                                                                                                          in Fig. 3b: over the 0–27 hour period, the Heron processor’s MCM
+MCM errors, minor daily fluctuations are tolerable and have negli-                                                                                                                                                                        error distribution remains stable and is consistently lower than Ea-
+gible impact on compilation quality. Consequently, QIRB is more                                                                                                                                                                           gle’s, consistent with the profiling results in Fig. 2. These temporal
+ICCAD ’26, November 08–12, 2026, San Jose, CA, USA                                              M. Zhong, Z. Zhang, X. Ren, C. Zhu, S. Niu, and Z. Liang
+
+
+results confirm that MCM errors on superconducting processors               In the layout stage (Fig. 4(b)), MERA defines a cost function
+remain sufficiently stable for 24 hours or longer, highlighting the      that incorporates MCM errors along with distance, two-qubit (2Q),
+value of MCM-error-aware compilation to improve the fidelity of          single-qubit (1Q), and readout (RO) errors to guide layout candi-
+circuits with frequent MCM operations. Certainly, a shorter profil-      date generation and selection. During routing (Fig. 4(c)), MERA
+ing interval, such as 4–7 hours, enables more aggressive tracking        employs a two-level ranking strategy that jointly considers routing
+of MCM drift, but requires more frequent profiling.                      distance and MCM errors to guide SWAP insertion. This design pri-
+                                                                         oritizes routing decisions that both reduce interaction distance and
+3.4     Device Variation on MCM Errors                                   avoid mapping MCM-intensive logical qubits to high-error physical
+The profiling results in the previous sections reveal three important    qubits. For scheduling (Fig. 4(d)), MERA applies ALAP scheduling
+characteristics of MCM errors on current quantum devices. Espe-          followed by CADD to improve fidelity of circuits.
+cially, the superconducting quantum device are artificial qubits,
+device variation could appear on different hardware parameters
+                                                                         4.2    Layout Stage
+like T1, T2, frequency detuning, and many others, in this section,
+we are majorly investigating on MCM error variation among qubits.        4.2.1 Logical Graph Analysis. As shown in Fig. 4(b), MERA first
+                                                                         analyzes the input circuit and constructs a logical interaction graph
+• First, MCM error rates vary significantly across devices. As shown     𝐺 = (𝑉 , 𝐸), where each logical qubit 𝑞𝑖 ∈ 𝑉 is a node and each two-
+  in Fig. 2, the IBM Eagle processor has MCM errors ranging from         qubit gate defines an edge (𝑞𝑖 , 𝑞 𝑗 ) ∈ 𝐸. From the circuit schedule,
+  0.05% to 42.58% with an average of 3.42%, while the newer IBM          we also extract the MCM operation intensity (the number of MCM
+  Heron processor reduces this range to 0% – 14.04% with an av-          operations) 𝑀𝐶𝑀_𝐼𝑛𝑡 (𝑞𝑖 ) of each qubit 𝑞𝑖 .
+  erage of 1.19%. This difference reflects device-level variations
+                                                                                 𝑀𝐶𝑀_𝐶𝑜𝑠𝑡 (𝑞𝑖 , 𝑝 𝑗 ) = 𝑀𝐶𝑀_𝐼𝑛𝑡 (𝑞𝑖 ) × 𝐸𝑟𝑟 MCM (𝑝 𝑗 )              (1)
+  caused by hardware calibration quality, coupling architecture,
+  and improvements in readout and reset mechanisms. And it also             Additionally, we model the MCM error cost (𝑀𝐶𝑀_𝐶𝑜𝑠𝑡) for
+  highlights the need to profile the target device and incorporate       each logical–physical mapping using Eq. (1). When a logical qubit
+  its MCM error distribution into compilation.                           𝑞𝑖 is mapped to a physical qubit 𝑝 𝑗 , its cost is defined as the product
+• Second, even within the same quantum processor, MCM error              of its MCM-operation intensity 𝑀𝐶𝑀_𝐼𝑛𝑡 (𝑞𝑖 ) and the empirical
+  rates differ significantly across physical qubits. Our profiling re-   MCM error rate 𝐸𝑟𝑟 MCM (𝑝 𝑗 ). The total circuit-level MCM cost is
+  sults in Fig. 2 show that some qubits consistently exhibit much        the sum of these per-qubit MCM costs, linking how frequently each
+  higher MCM error rates than others. This spatial heterogeneity         logical qubit performs MCM to the reliability of its mapped physical
+  implies that blindly mapping MCM-intensive logical qubits to ar-       qubit. This MCM cost design encourages MCM-intensive logical
+  bitrary physical qubits may lead to severe fidelity degradation. In    qubits to be placed on physical qubits with lower MCM error.
+  particular, when circuits contain frequent MCM operations such
+  as qubit reuse or repeat-until-success (RUS) structures, mapping       4.2.2 MCM Error Normalization and Seed Selection. In this step,
+  these operations to high-error physical qubits can significantly       MERA selects 𝑁𝑆𝑒𝑒𝑑 physical qubits as seeds for subsequent layout
+  amplify the overall execution error.                                   generation. Instead of selecting layout seeds randomly, MERA ranks
+• Third, despite the spatial heterogeneity, MCM error distributions      physical qubits using a normalized composite score that captures
+  exhibit strong temporal stability. As demonstrated in Fig. 3, the      error characteristics, including MCM error, two-qubit gate error,
+  relative error levels of physical qubits remain largely consistent     single-qubit gate error, readout error, and structural connectivity.
+  over a period exceeding 24 hours, with only minor fluctuations.                                (
+                                                                                                  𝜏     ,        𝐸𝑟𝑟 MCM (𝑝) ≤ 𝜏MCM
+  This temporal stability suggests that the MCM error distribu-                  g MCM (𝑝) = MCM
+                                                                                 𝐸𝑟𝑟                                                       (2)
+  tion obtained from a single profiling run can serve as a reliable                                𝐸𝑟𝑟 MCM (𝑝), 𝐸𝑟𝑟 MCM (𝑝) > 𝜏MCM
+  reference for compilation during that time window.                        Specifically, MERA first normalizes the MCM error rates of all
+   These observations highlight the need to incorporate qubit-level      physical qubits using the threshold 𝜏MCM in Eq. (2). When a qubit’s
+MCM error information into compilation. Since MCM errors vary            MCM error rate falls below this threshold, its contribution to fidelity
+across devices and qubits but remain stable over a sufficiently long     loss remains nearly unchanged after MCM error normalization.
+time window, it is feasible and beneficial to design an MCM-error-       Without normalization, the compiler may overemphasize tiny dif-
+aware compiler. Such a compiler can map MCM-intensive logi-              ferences in low-error regions and underweight other factors such as
+cal qubits to lower-error physical qubits while balancing other          distance. MCM error normalization suppresses these sub-threshold
+hardware constraints, thereby improving the reliability of dynamic       variations and restores a balanced weighting among all hardware
+quantum circuits.                                                        noise sources in the cost function.
+                                                                            Fig. 5 illustrates this effect on a heavy-hex architecture, showing
+4 MERA: An MCM-Error-Aware Compiler                                      only part of the coupling map for brevity. For the same input circuit,
+                                                                         the top layout maps the MCM qubit 𝑞 2 to a well-connected physical
+4.1 Overview of MERA                                                     qubit with a 2% MCM error rate after normalization, while the
+Fig. 4 summarizes the workflow of MERA. Given a quantum cir-             bottom layout (without normalization) maps it to a less connected
+cuit and the profiled MCM error distribution of the target device        qubit with a lower 1% error rate. Despite the smaller MCM error,
+(Fig. 4(a)), MERA’s compilation process goes through three stages:       the latter requires three additional SWAPs, increasing overhead
+layout, routing, and scheduling.                                         and reducing fidelity. This highlights the importance of MCM error
+MERA : A Mid-Circuit-Measurement Error-Aware Compilation Framework for Quantum Circuits                                                                               ICCAD ’26, November 08–12, 2026, San Jose, CA, USA
+
+
+q1 H                                     ...                                                       MCM Qubit                         q1       q2    q3      q4                    As-Late-As-Possible Scheduling
+                                                      q1       q2        q3        q4
+q2 H                      |0⟩            ...                        Logical Graph Analysis
+                                                                                                    2Q Gates
+                                                                                                                                                    Insert SWAP
+                                                                                                                                                                               q1 H         X     X              ...
+
+q3 H                                     ...           10.0%    4.0%      2.0%      8.0%           5.0%       2.0%            Two-Level Hierarchical Routing Ranking
+                                                                                                                                                      q2 on higher             q2 H                 |0⟩              ...
+q4 H                                     ...          Error Normalization (p6); Seed Selection (p3)                          SWAP q2, q3              MCM error qubit
+ Input Circuit with MCM Operations                    ① Candidate                  q1        q2     q3       q4
+                                                        Generation                                                                  q1       q3    q2       q4                 q3               H                    ...
+                                                                                                  ...
+ p1      p2       p3       p4    p5     p6             ② Variant
+                                                                                   q2        q1         q4   q3
+                                                        Expansion                                                                                        q2 on lower
+ 10.0%   4.0%     2.0%    8.0%   5.0%   1.0%                                                                                 SWAP q3, q4                 MCM error qubit
+                                                                                                                                                                               q4               H                    ...
+                                                                q1        q2            q3              q4
+                                                                                                                                    q1       q2    q4       q3
+                                                               Cost-Guided Layout Selection                                                                                      Context-Aware Dynamic Decoupling
+    Profiled MCM Error Distribution
+         (a) Input for MERA                                         (b) Layout Stage                                                      (c) Routing Stage                             (d) Scheduling Stage
+     Figure 4: The workflow of MERA. More MCMs (on 𝑞 2 ), and single- and two-qubit gates (on 𝑞 1 – 𝑞 4 ) are omitted for brevity.
+
+
+q1 H
+                         RUS
+                                                                    q1        q2        q3                                        and the 2Q/1Q/readout error rates (¯      𝑒2𝑄/¯
+                                                                                                                                                                                𝑒1𝑄/¯𝑒𝑅𝑂) of each logi-
+q2 H                       |0⟩                             SWAP = 0 q4                   Normalized                               cal–physical pair (𝑞𝑖 , 𝑝 𝑗 ) in 𝐿𝑀 , weighted to form a composite
+q3 H                                                                                    q3          q1        q2      q4          cost function. Here, 𝑁 2Q/1Q/RO 𝑝 𝑗 (𝐿𝑀 ) denotes the number of corre-
+q4 H                                                       SWAP = 3                 Not Normalized                                sponding 2Q/1Q/readout operations executed on physical qubit 𝑝 𝑗
+1.0%                     2.0%    3.0%          5.0%        7.0%           10.0%                          15.0%       20.0%
+                                                                                                                                  under the layout mapping 𝐿𝑀 .
+Figure 5: Layouts with and without MCM error normalization.                                                                          During the BFS expansion for layout candidate generation, let
+The 1.0% – 20.0% range in the error map is nonlinearly scaled                                                                     𝐼 denote the current partial mapping and (𝑞𝑢 , 𝑝 𝑣 ) the next logi-
+to highlight subtle differences in color contrast.                                                                                cal–physical qubit pair to be mapped. Eq. (5) then evaluates the
+                                                                                                                                  incremental cost of extending the current mapping 𝐼 by (𝑞𝑢 , 𝑝 𝑣 ) by
+                                                                                                                                  applying Eq. (4), guiding the BFS expansion for layout generation.
+normalization for balancing reliability and connectivity.                                                                                 Δ𝐶 ((𝑞𝑢 , 𝑝 𝑣 ) | 𝐼 ) = 𝐶𝑜𝑠𝑡 Layout (𝐼 ∪ (𝑞𝑢 , 𝑝 𝑣 )) − 𝐶𝑜𝑠𝑡 Layout (𝐼 )   (5)
+                                                             
+                   g MCM (𝑝) + 𝛽 1 − 𝑒¯2𝑄 (𝑝) + 𝛾 1 − 𝑒¯1𝑄 (𝑝)
+ 𝑆𝑐𝑜𝑟𝑒 (𝑝) = 𝛼 1 − 𝐸𝑟𝑟                                                                                                               The BFS expansion terminates once all logical qubits are mapped
+                             
+             + 𝛿 1 − 𝑒¯𝑅𝑂 (𝑝) + 𝜖 𝐶𝑜𝑛𝑛(𝑝)                      (3)                                                                to distinct physical qubits, or when no lower-cost neighbor within
+                                                                                                                                  the 2-hop radius can further reduce the incremental cost Δ𝐶. If
+   After MCM error normalization, MERA ranks all physical qubits
+                                                                                                                                  termination occurs before full coverage, MERA optionally performs
+using Eq. (3) and selects the top 𝑁 Seed as layout seeds. 𝑁 Seed is deter-
+                                                                                                                                  a single shortest-path bridging step to connect the remaining un-
+mined by the number of qubits in the circuit, thereby dynamically
+                                                                                                                                  mapped qubits to the partial layout, ensuring a fully connected
+adjusting the number of layout seeds according to the circuit scale.
+                                                                                                                                  and valid mapping. After generating initial candidate mappings,
+The scoring function combines connectivity 𝐶𝑜𝑛𝑛(𝑝) (in-degree)
+                                                                                                                                  MERA increases layout diversity by generating intra-candidate
+with weighted MCM, two-qubit, single-qubit, and readout error
+                                                                                                                                  variants, i.e., reassigning logical–physical pairs within the same
+       𝑒 2𝑄 /1𝑄 /𝑅𝑂 ) to form a unified score, prioritizing qubits that
+rates (¯
+                                                                                                                                  selected physical set. For each candidate, variants are created us-
+offer both low error and high connectivity. For example, in Fig. 4(a),
+                                                                                                                                  ing two reordering rules: (1) MCM-error-aware reordering: assign
+qubit 𝑝 6 with a 1.0% MCM error is normalized to 2.0% in Fig. 4(b)
+                                                                                                                                  logical qubits with higher MCM intensity to physical qubits with
+and 𝑝 3 is selected as the seed due to its better connectivity.
+                                                                                                                                  lower MCM error; (2) Connectivity-aware reordering: assign logical
+                                                                                                                                  qubits with higher two-qubit participation to physical qubits with
+4.2.3 Layout Candidate Generation and Expansion. From each seed,                                                                  higher connectivity centrality in the hardware coupling graph.
+MERA performs a breadth-first (BFS) expansion over the hardware                                                                      This variant generation broadens the local search around each
+coupling graph, exploring candidate physical qubits within 1–2                                                                    BFS expansion, improving robustness against local minima and
+hops (i.e., direct and second-layer neighbors). Each candidate place-                                                             increasing the likelihood of finding a layout with lower cost.
+ment is evaluated using a layout cost function (Eq. (4)) that incor-
+                                                                                                                                  4.2.4 Cost-Guided Layout Selection. For all generated layout can-
+porates a distance-aware look-ahead (LA) heuristic together with
+                                                                                                                                  didates, MERA computes the global layout cost again using Eq. (4)
+hardware error metrics. The look-ahead component estimates the
+                                                                                                                                  and selects the layout with the lowest cost as the final layout.
+interaction distance of upcoming two-qubit gates within several
+future layers, avoiding short-sighted layout decisions.
+                                                        ∑︁                                                                        4.3         Routing Stage
+     𝐶𝑜𝑠𝑡 Layout (𝐿𝑀 ) = 𝑤 dist LA(𝐿𝑀 , 𝑙𝑜𝑜𝑘_𝑎ℎ𝑒𝑎𝑑) +                                                                             In the routing stage, MERA adopts a distance-guided SWAP in-
+                                                                 (𝑞𝑖 ,𝑝 𝑗 ) ∈𝐿𝑀
+                h                                                                                                                 sertion strategy enhanced with a two-level hierarchical ranking
+                                                         2Q
+                 𝑤 MCM 𝑀𝐶𝑀_𝐶𝑜𝑠𝑡 (𝑞𝑖 , 𝑝 𝑗 ) + 𝑤 2𝑄 𝑁𝑝 𝑗 (𝐿𝑀 ) 𝑒¯2𝑄 (𝑝 𝑗 )+                                                        mechanism to balance routing efficiency and MCM reliability.
+                          1Q
+                                                                              i                                                      The routing algorithm generates candidate SWAP operations
+                    𝑤 1𝑄 𝑁𝑝 𝑗 (𝐿𝑀 ) 𝑒¯1𝑄 (𝑝 𝑗 ) + 𝑤 𝑅𝑂 𝑁𝑝RO (𝐿𝑀 ) 𝑒¯𝑅𝑂 (𝑝 𝑗 )                                          (4)
+                                                          𝑗                                                                       from coupling edges adjacent to the currently interacting qubits,
+    In Eq. (4), 𝐿𝑀 denotes the current logical-to-physical qubit map-                                                             preserving locality in the hardware topology. When no candidate
+ping, and the 𝐿𝐴 function represents the look-ahead distance heuris-                                                              yields a shorter logical-to-physical distance, the routing algorithm
+tic, where 𝑙𝑜𝑜𝑘_𝑎ℎ𝑒𝑎𝑑 specifies the number of future layers consid-                                                               falls back to the previous candidate set to maintain routing progress
+ered. We extend this cost function by incorporating MCM errors                                                                    and prevent stalling.
+ICCAD ’26, November 08–12, 2026, San Jose, CA, USA                                                                   M. Zhong, Z. Zhang, X. Ren, C. Zhu, S. Niu, and Z. Liang
+
+
+Table 1: Parameter settings for the implementation of MERA.                                   Baselines. We use the Qiskit-compiler (v2.1.2) as a baseline, which
+     Notation                        Description                           Values             does not model MCM errors. Two Qiskit settings are evaluated:
+       𝜏𝑀𝐶𝑀         Threshold of MCM error rate in Eq. (2).                   2%              Qiskit -O3 (optimization level 3) and Qiskit -WM (worst MCM er-
+   [𝛼, 𝛽, 𝛾, 𝛿, 𝜖]  Weights for scoring the seed qubit in Eq. (3). [0.25,0.25,0.1,0.2,0.2]
+    𝑙𝑜𝑜𝑘_𝑎ℎ𝑒𝑎𝑑      Number of look ahead layers in Eq. (4).                    6
+                                                                                              ror mapping), which constrains the layout to a contiguous physical
+𝑤𝑑𝑖𝑠𝑡 /𝑀𝐶𝑀/2𝑄/1𝑄/𝑅𝑂 Weights for the cost function in Eq. (4).       [0.45,0.2,0.2,0.05,0.1]   subgraph with the highest cumulative MCM cost (MCM-intensity
+        Δ𝑠𝑤𝑎𝑝       Threshold for inserting swaps used in Sec. 4.3.         0.008             × MCM-error in Eq. (1)) from the measured MCM distribution. We
+                                                                                              also include QR-Map [17], a SOTA qubit-reuse compiler, to assess
+   Next, MERA employs a two-level hierarchical ranking strategy                               fidelity gains when using MERA to post-process its outputs.
+to evaluate and prioritize SWAP candidates, as shown in Fig. 4(c).                            Evaluation Platforms. We conduct the evaluations in Sec. 5.2
+                                                                                              and 5.3 using a simulator that replicates the 127-qubit IBM Eagle
+• Level-1 Distance Cost. The primary ranking metric evaluates
+                                                                                              coupling map and incorporates all noises, including MCM error
+  the reduction in interaction distance for both current and near-
+                                                                                              rates, extracted from the calibration data in Sec. 3. The simulator is
+  future 2Q gates within a limited look-ahead window. Specifically,
+                                                                                              implemented with Qiskit’s AerSimulator in "statevector" mode to
+  MERA computes a weighted distance cost based on the current
+                                                                                              support dynamic circuits, with 𝐶𝑋 as the native two-qubit gate. For
+  2Q interaction and a 𝑙𝑜𝑜𝑘_𝑎ℎ𝑒𝑎𝑑 window of upcoming 2Q gates.
+                                                                                              real-device evaluation (Sec. 5.4), we use the 127-qubit IBM Eagle
+  The accumulated distance serves as the primary ranking metric,
+                                                                                              and 156-qubit IBM Heron processors.
+  favoring candidates that reduce near-term routing overhead.
+                                                                                              Benchmarks. We select 29 benchmarks for evaluation, including
+• Level-2 MCM Error. For candidates whose Level-1 scores lie
+                                                                                              8 RUS benchmarks with qubit counts from 4 to 18 in steps of 2. A
+  within the Δswap range, MERA further ranks SWAPs by the prod-
+                                                                                              4-qubit RUS benchmark used in our evaluation is shown in Fig. 1b.
+  uct of the post-swap physical qubit’s MCM error rate and the log-
+                                                                                              All 8 RUS benchmarks are designed to place 2Q gates on adjacent
+  ical qubit’s remaining MCM intensity after routing. The lowest-
+                                                                                              qubits (e.g., 𝑞 1 –𝑞 2 , 𝑞 3 –𝑞 4 , ...) before and after the RUS segment,
+  product candidate is selected, preventing high-intensity logical
+                                                                                              ensuring no SWAPs are needed under proper layouts, therefore
+  qubits from mapping to high-error physical qubits.
+                                                                                              making MCM-induced fidelity loss directly observable by isolating
+    As shown in Fig. 4(c), qubit 𝑞 2 with more MCM operations must                            SWAPs. Additionally, our evaluation includes 8 qubit-reuse circuits
+interact with 𝑞 4 via a 2Q gate. A SWAP can be inserted between                               from existing work [3], 2 benchmarks with MCMs from QASM-
+𝑞 2 – 𝑞 3 or 𝑞 3 – 𝑞 4 . The latter is selected because it prevents the                       Bench [20], and 11 qubit-reuse circuits generated by QR-Map [17].
+MCM-intensive qubit 𝑞 2 from being relocated to a physical qubit                              Evaluation Metrics. For each benchmark, we run 1,024 shots per
+with higher MCM error rates. Additional MCM operations on 𝑞 2                                 iteration and repeat each benchmark for five iterations. For RUS
+are omitted for brevity but explained in the caption of Fig. 4.                               circuits, we define the Attempts metric as the total number of
+                                                                                              MCM operations required for the circuit to reach success across
+4.4      Scheduling Stage                                                                     all 5 × 1,024 shots (for RUS circuits only); lower values of At-
+After routing, MERA applies an as-late-as-possible (ALAP) sched-                              tempts indicate higher MCM success rates. For all benchmarks, the
+uler to compact gate execution and explicitly expose idle intervals.                          average execution fidelity (Fidelity) is measured using Hellinger
+A Context-Aware Dynamic Decoupling (CADD) module then in-                                     fidelity [16]. We also adopt two metrics from prior work [3, 12, 17]
+serts decoupling pulses only within these ALAP-generated delay                                – the average number of inserted SWAPs (SWAP) and the average
+windows to suppress decoherence.                                                              critical path length (Path) – to quantify execution overhead.
+   Unlike conventional DD, CADD adapts its pulse placement to
+circuit context, including MCM timing and qubit-dependent noise,
+thereby avoiding MCM windows and minimizing interference with
+subsequent gates. By coordinating pulse timing across coupled
+                                                                                              5.2    Comparison with Qiskit-Compiler
+qubits, CADD also mitigates the 𝑍𝑍 crosstalk that dominates during                            RUS Benchmarks. As shown in Fig. 6b, MERA with CADD con-
+MCM operations [11]. As illustrated in Fig. 4(d), ALAP creates a                              sistently outperforms Qiskit -O3 and Qiskit -WM across all eight
+delay window on 𝑞 1 during the MCM on 𝑞 2 , while 𝑞 3 and 𝑞 4 are                             RUS benchmarks, achieving fidelity improvements of 6.90%–65.52%
+shifted rightward so that their final 1Q and 2Q gates align with                              (average 24.94%) over Qiskit -O3, while requiring fewer attempts
+the end of the MCM window. Consequently, CADD inserts 𝑋 –𝑋                                    (Fig. 6a) and introducing neither extra SWAPs nor longer critical
+sequences only on 𝑞 1 , with no need for DD on 𝑞 3 or 𝑞 4 . By combining                      paths. Even without CADD, MERA still delivers an average fidelity
+ALAP scheduling with CADD, MERA provides fine-grained noise                                   gain of 22.81%, underscoring the effectiveness of MCM-aware lay-
+suppression tailored to MCM-induced idle behavior.                                            out and routing. Under Qiskit’s worst MCM error layout (-WM),
+                                                                                              attempts increase sharply and fidelity collapses, highlighting the
+5 Evaluation                                                                                  strong impact of MCM errors on RUS circuits.
+                                                                                              Qubit-Reuse and QASMBench Benchmarks. Table 2 presents
+5.1 Evaluation Setup                                                                          results on eight qubit-reuse circuits and two QASMBench bench-
+Implementations. We implemented MERA on Qiskit v2.1.2. The                                    marks. MERA, with and without CADD, achieves average fidelity
+parameter settings described in Sec. 4 are listed in Table 1. These                           improvements of 80.48% and 75.13% over Qiskit -O3, respectively,
+parameter values were determined through grid-search tuning over                              and consistently surpasses Qiskit -WM across all cases without
+the benchmarks in Fig. 6 and Table 2, balancing compilation over-                             adding SWAPs. In the Shor5 benchmark, where only two MCM
+head and fidelity improvement on selected benchmarks.                                         operations occur, MERA shows no improvement over Qiskit -O3,
+ MERA : A Mid-Circuit-Measurement Error-Aware Compilation Framework for Quantum Circuits                                                                ICCAD ’26, November 08–12, 2026, San Jose, CA, USA
+
+
+                       MERA -w CADD           MERA -w/o CADD        Qiskit -O3        Qiskit -WM                            1.0   MERA -w CADD       MERA -w/o CADD       Qiskit -O3        Qiskit -WM
+           9,000                                                                                         8,943
+                                                                                                                                                                                                         0.71 0.70
+
+
+   Attempts
+                                                                                                     7,948
+                                                                                                                 Fidelity
+                                                                                                                                                                                                                0.58
+           8,000                                                                                   7,790                    0.5
+                                                                                                 7,675
+                                                                                                                                                                                                                 0.06
+           7,000                                                                                                             0
+                      4        6          8        10       12        14         16        18           Avg.                      4       6      8        10      12        14         16        18          Avg.
+                                                           Qubits                                                                                                Qubits
+                    (a) Comparison of the Attempts metric. Lower is better.                                                  (b) Comparison of the Avg. Fidelity metric. Higher is better.
+ Figure 6: Evaluation results of eight RUS benchmarks. Note that the average critical depth (Path = 28) and average number of
+ inserted SWAP gates (SWAP = 0) are identical for MERA and Qiskit under different options, and thus omitted for brevity.
+
+                           MERA -w CADD                 MERA -w/o CADD                QR-Map                                MERA achieves fidelity improvements of 122.58% (with CADD) and
+           1.0
+                                                                                                  0.52                      103.23% (without CADD). Two larger benchmarks (QAOA 20–10 and
+Fidelity
+                                                                                                 0.48
+           0.5                                                                                  0.37                        QRAM 20–13) are included to assess scalability, though their fideli-
+                                                                                                                            ties remain low due to their larger qubit counts. Overall, MERA
+              0
+                   RD-32    4MOD5     XOR_5       BV_10   SYM_9       MUL_13      QRAM           Avg.                       achieves average improvements of 29.26% with CADD and 23.42%
+                                                   Benchmarks
+                                                                                                                            without CADD over QR-Map. These results underscore the effec-
+                            (a) The IBM Eagle quantum processor.
+                                                                                                                            tiveness of MCM-error-aware layout and routing in improving the
+                           MERA -w CADD                 MERA -w/o CADD                QR-Map
+                                                                                                                            reliability of qubit-reuse circuits. Importantly, MERA is orthogonal
+           1.0
+                                                                                                                            to existing compilation frameworks, including distributed, quan-
+Fidelity
+                                                                                              0.42
+                                                                                             0.40
+           0.5                                                                               0.39                           tum error correction, and qubit-reuse compilers, and can serve
+                                                                                                                            as an add-on module to further improve fidelity in any compiler
+              0
+                   RD-32    4MOD5     XOR_5       BV_10   SYM_9       MUL_13      QRAM           Avg.                       workflow involving MCM operations. Notably, the compilation run-
+                                                   Benchmarks
+                            (b) The IBM Heron quantum processor.
+                                                                                                                            time of MERA ranges from 0.12 to 0.77 seconds on 11 benchmarks.
+                                                                                                                            Although this introduces modest runtime overhead, the resulting
+              Figure 7: Evaluation of benchmarks on real devices.
+                                                                                                                            fidelity improvements make the trade-off worthwhile.
+Table 2: Evaluation results of qubit-reuse and QASMBench
+benchmarks. In the "Qubits" column, 𝑚 − 𝑛 denotes circuits
+with 𝑚 logical qubits mapped to 𝑛 physical qubits after reuse.                                                              5.4       Real-Device Evaluation
+             MERA -w CADD MERA -w/o CADD               Qiskit -O3        Qiskit -WM                                         To evaluate the scalability of MERA, we conducted real-device
+ Bench Qubits
+             Path SWAP Fidelity Path SWAP Fidelity Path SWAP Fidelity Path SWAP Fidelity                                    experiments on the 127-qubit IBM Eagle and 156-qubit IBM Heron
+         4-2  20    0    0.95 20       0    0.93    20    0     0.69 20      0     0.34
+   BV    7-2  38    0    0.89 38       0    0.88    38    0     0.53 38      0     0.13
+                                                                                                                            processors using 7 benchmark circuits adopted in the real-device
+        10-2 63     0    0.86 63       0    0.83    63    0     0.42 63      0     0.04                                     evaluation in QR-Map [17]. As shown in Fig. 7a, MERA achieves an
+        20-2 100 0       0.68 100 0         0.66 100 0          0.26 100 0        0.001                                     average fidelity improvement of 40.55% over QR-Map with CADD
+        50-2 250 0       0.36 250 0         0.33 250 0          0.11 250 0         0.00
+         3-2  24    0    0.96 24       0    0.95    24    0     0.75 24      0     0.45                                     and 39.73% without CADD across all benchmarks on Eagle. This
+   H–
+ Ladder 5-2   40    0    0.93 40       0    0.91    40    0     0.61 40      0     0.22                                     fidelity gain demonstrates the scalability and effectiveness of MERA.
+         7-2  56    0    0.88 56       0    0.87    56    0     0.50 56      0     0.10
+  IPEA    2   37    0    0.91 37       0    0.91    37    0     0.61 37      0     0.26                                     On the Heron processor (Fig. 7b), MERA also outperforms QR-Map
+  Shor    5   89    7    0.98 89       7    0.98    89    7     0.98 89      7     0.90                                     on all benchmarks, but the gains are noticeably smaller (averaging
+                                                                                                                            7.69% with CADD and 2.56% without CADD). The smaller gain
+                     Table 3: Fidelity comparison with QR-Map.                                                              arises from Heron’s substantially lower MCM error rates compared
+                 MERA -w CADD MERA -w/o CADD               QR-Map                                                           to Eagle (as shown in Fig. 2), leaving limited room for MCM-aware
+      Bench Qubits
+                Path SWAP Fidelity Path SWAP Fidelity Path SWAP Fidelity                                                    layout and routing to further improve fidelity.
+           10-6 79    18    0.56    79   18    0.55    79   18    0.53
+    QAOA
+          20-10 145 61      8e-5 145 61        8e-5 145 61        5e-5
+  QAOA-L2 10-7 139 25       0.57 139 25        0.52 139 25        0.50
+  QAOA-L3 10-9 167 49       0.51 167 49        0.49 167 49        0.48                                                      5.5       Sensitivity Analysis
+    RD-32   4-3  41    3    0.95    41    3    0.93    41    3    0.84                                                      We conduct a sensitivity analysis on three parameters listed in
+   4MOD5    5-3  31    4    0.94    31    4    0.91    31    4    0.86
+   XOR_5    6-2  10    0    0.93    10    0    0.92    10    0    0.75
+                                                                                                                            Table 1, namely Δ𝑠𝑤𝑎𝑝 , 𝑙𝑜𝑜𝑘𝑎ℎ𝑒𝑎𝑑 , and 𝜏𝑀𝐶𝑀 . The other two groups
+    BV_10  10-2 63     0    0.86    63    0    0.84    63    0    0.67                                                      of parameters are evaluated with ablation studies in Sec. 5.6.
+   SYM_9   12-5 392 72      0.69 392 72        0.63 392 72        0.31                                                         To evaluate parameter robustness, we select three circuits: RUS_10,
+  MUL_13 13-7 129 32        0.61 129 32        0.60 129 32        0.50                                                      BV_10, and SYM_9, covering RUS, qubit reuse without SWAP inser-
+   QRAM 20-13 395 180       0.21 395 180       0.18 395 180       0.18
+                                                                                                                            tion, and qubit reuse with SWAP insertion, respectively. For each
+                                                                                                                            parameter (Δ𝑠𝑤𝑎𝑝 , 𝑙𝑜𝑜𝑘𝑎ℎ𝑒𝑎𝑑 , and 𝜏𝑀𝐶𝑀 ), we test five values cen-
+ indicating that its benefits are more pronounced for circuits with                                                         tered around the default setting in Table 1, including two smaller
+ higher MCM intensity, such as RUS and qubit-reuse circuits.                                                                and two larger values, and analyze the resulting fidelity variations.
+                                                                                                                               As shown in Fig. 8(a), both RUS_10 and BV_10 do not require
+ 5.3               Improvements over QR-Map                                                                                 SWAP insertion during the routing stage. Therefore, their fidelities
+We use MERA to post-process 11 qubit-reuse circuits originally gen-                                                         remain unchanged as Δ𝑠𝑤𝑎𝑝 varies. In contrast, for the SYM_9 cir-
+erated by QR-Map. As shown in Table 3, for the SYM_9 benchmark,                                                             cuit, the fidelity varies only within the range of 0.64 – 0.69 without
+ ICCAD ’26, November 08–12, 2026, San Jose, CA, USA                                                                                            M. Zhong, Z. Zhang, X. Ren, C. Zhu, S. Niu, and Z. Liang
+
+
+           0.88                                                                    0.88                                                               0.88
+
+
+Fidelity   0.74                                                         Fidelity   0.74                                                    Fidelity   0.74
+
+                                        SYM_9       BV_10      RUS_10                                            SYM_9    BV_10   RUS_10                                     SYM_9   BV_10    RUS_10
+           0.60                                                                    0.60                                                               0.60
+                    0.004       0.006     0.008      0.010     0.012                         2             4        6       8      10                        0.010   0.015   0.020    0.025    0.030
+                                         Δswap                                                                 look_ahead                                                     τMCM
+                                  (a) Δ𝑠𝑤𝑎𝑝                                                          (b) 𝑙𝑜𝑜𝑘_𝑎ℎ𝑒𝑎𝑑                                                     (c) 𝜏𝑀𝐶𝑀
+                                 Figure 8: Sensitivity analysis of three parameters (Δ𝑠𝑤𝑎𝑝 , 𝑙𝑜𝑜𝑘𝑎ℎ𝑒𝑎𝑑 , and 𝜏𝑀𝐶𝑀 ) listed in Table 1.
+
+                      Default           Uniform Seed Weights            Uniform Layout Weights
+           1.0
+                                                                                                     0.74
+                                                                                                                   SYM_9 and MUL_13. Under the Uniform Layout Weights configu-
+                                                                                                    0.73
+                                                                                                                   ration, the distance term receives much less emphasis, which leads
+Fidelity
+                                                                                                   0.66
+           0.5
+                                                                                                                   to more SWAP insertions and consequently reduces circuit fidelity.
+             0
+                                                                                                                      On average, the Default Setting improves fidelity of selected
+                  RD-32     4MOD5 XOR_5     BV_10     SYM_9 MUL_13 QRAM                   RUS_10    Avg.           benchmarks by approximately 0.01 compared with Uniform Seed
+                                                    Benchmarks
+                                                                                                                   Weights, and by 0.08 compared with Uniform Layout Weights.
+     Figure 9: Ablation study of the weights setting in Table 1.
+                                                                                                                    5.7    Discussion
+ significant fluctuations. This result indicates that MERA exhibits                                                 Evaluation shows that MERA effectively improves benchmark fi-
+ low sensitivity to the value of Δ𝑠𝑤𝑎𝑝 within the tested range.                                                     delity by mitigating MCM-induced crosstalk, decoherence, readout
+    For 𝑙𝑜𝑜𝑘𝑎ℎ𝑒𝑎𝑑 , Fig. 8(b) shows that the fidelities of RUS_10 and                                               error, and qubit-dependent reset infidelity. However, our current
+ BV_10 remain unchanged, as this parameter mainly affects future-                                                   MCM-error model considers only |1⟩ → |0⟩ reset transitions; prac-
+ interaction prediction during SWAP insertion. For SYM_9, fidelity                                                  tical resets also suffer from leakage to higher energy levels, which
+ improves when 𝑙𝑜𝑜𝑘𝑎ℎ𝑒𝑎𝑑 increases from 2 to 6, then stabilizes,                                                    should be addressed through hardware mechanisms rather than the
+ with only a slight drop of about 0.01 at 10. Since larger values                                                   compiler [23]. Likewise, MERA treats readout error only as a cost
+ introduce higher compilation overhead, we set 𝑙𝑜𝑜𝑘𝑎ℎ𝑒𝑎𝑑 = 6 to                                                     term, whereas additional mitigation can be achieved via hardware-
+ balance performance and time cost.                                                                                 or protocol-level methods [19, 31, 32]. Future work should integrate
+    Finally, Fig. 8(c) shows the impact of 𝜏𝑀𝐶𝑀 . Increasing 𝜏𝑀𝐶𝑀 from                                              hardware leakage suppression, MERA, and dedicated readout-error
+ 0.01 to 0.015 noticeably improves fidelity across all three circuits,                                              mitigation to further reduce overall MCM-induced errors.
+ suggesting that overly emphasizing MCM-error differences may
+ cause layout and routing to neglect other fidelity-related factors,                                                6     Related Work
+ such as two-qubit gate errors and qubit distances. When 𝜏𝑀𝐶𝑀                                                       Quantum Compilers. Quantum compilers [6, 12, 13, 15, 17, 21,
+ further increases from 0.02 to 0.03, fidelities remain relatively stable,                                          22, 29] translate abstract algorithms into quantum circuits through
+ indicating that MERA is not sensitive to 𝜏𝑀𝐶𝑀 within this range.                                                   techniques such as gate fusion, re-synthesis, and error mitigation.
+                                                                                                                    Existing compilers do not model MCM errors; MERA fills this gap by
+                                                                                                                    explicitly incorporating MCM errors into the compilation process.
+ 5.6              Ablation Study                                                                                    Quantum Error Mitigation. A broad range of methods address
+ We further conduct an ablation study on the two groups of weights                                                  NISQ noise and perform quantum error correction [5, 26, 27, 30–32].
+ listed in Table 1. In Eq. (3), the weights of MCM error and two-                                                   Specifically, several studies characterize MCM errors [3, 9, 11, 19],
+ qubit (2Q) error are set to 0.25, which is slightly higher than the                                                but none incorporate them into the compilation process. MERA
+ uniform value of 0.2. In Eq. (4), the weight of the distance term                                                  fills this gap by performing MCM-error-aware compilation.
+ is set to 0.45, which is significantly larger than the uniform value.
+ To validate the rationale of this design, we construct the uniform                                                 7     Conclusion
+ weight configuration [0.2, 0.2, 0.2, 0.2, 0.2] as comparison baselines.                                           This paper presents MERA, a compilation framework that incorpo-
+     Specifically, we denote the parameter configuration in Table 1                                                rates MCM error awareness into layout, routing, and scheduling.
+ as "Default" setting. When only the weights in Eq. (3) are replaced                                               By leveraging profiled per-qubit MCM error distributions, MERA
+ with [0.2, 0.2, 0.2, 0.2, 0.2], the configuration is labeled "Uniform                                             effectively mitigates MCM-induced fidelity loss, achieving 24.94%
+ Seed Weights". Similarly, when the weights in Eq. (4) are replaced                                                – 80.48% average fidelity improvements over the Qiskit-compiler
+ with [0.2, 0.2, 0.2, 0.2, 0.2], the configuration is labeled "Uniform                                             (-O3 setting) and 29.26% gains over QR-Map across 29 benchmarks,
+ Layout Weights". We evaluate these configurations using the seven                                                 demonstrating its effectiveness for MCM circuits.
+ qubit-reuse benchmarks and one RUS_10 benchmark from Sec. 5.4.
+     As shown in Fig. 9, the difference between Default Setting and                                                 Acknowledgment
+ Uniform Seed Weights is relatively small. This is because the De-                                                 We thank all anonymous reviewers for their constructive comments.
+ fault Setting only assigns slightly higher weights to MCM error and                                               We also thank Hyungseok Kim and Enhyeok Jang for providing the
+ 2Q error compared to the uniform configuration. In contrast, the                                                  QR-Map-generated circuits used in our evaluation.
+ difference between Default Setting and Uniform Layout Weights
+ is more significant for test cases that require SWAP insertion, es-
+ pecially those with a large number of SWAP operations such as
+MERA : A Mid-Circuit-Measurement Error-Aware Compilation Framework for Quantum Circuits                                  ICCAD ’26, November 08–12, 2026, San Jose, CA, USA
+
+
+References                                                                                 [20] Ang Li, Samuel Stein, Sriram Krishnamoorthy, and James Ang. 2023. QASMBench:
+ [1] Seif Alireza, Liao Haoran, Tripathi Vinay, Krsulich Kevin, Malekakhlagh Moein,             A Low-Level Quantum Benchmark Suite for NISQ Evaluation and Simulation.
+     Amico Mirko, Jurcevic Petar, and Javadi-Abhari Ali. 2024. Suppressing Correlated           ACM Transactions on Quantum Computing 4, 2, Article 10 (Feb. 2023), 26 pages.
+     Noise in Quantum Computers via Context-Aware Compiling. In 2024 ACM/IEEE                   doi:10.1145/3550488
+     51st Annual International Symposium on Computer Architecture (ISCA). IEEE Press,      [21] Gushu Li, Anbang Wu, Yunong Shi, Ali Javadi-Abhari, Yufei Ding, and Yuan Xie.
+     Buenos Aires, Argentina, 310–324. doi:10.1109/ISCA59077.2024.00031                         2022. Paulihedral: a Generalized Block-Wise Compiler Optimization Framework
+ [2] Ethan Bernstein and Umesh Vazirani. 1997. Quantum Complexity Theory. SIAM                  for Quantum Simulation Kernels. In Proceedings of the 27th ACM International
+     J. Comput. 26, 5 (1997), 1411–1473. https://doi.org/10.1137/S0097539796300921              Conference on Architectural Support for Programming Languages and Operating
+ [3] Sebastian Brandhofer, Ilia Polian, and Kevin Krsulich. 2023. Optimal Qubit                 Systems (Lausanne, Switzerland) (ASPLOS ’22). ACM, NY, USA, 554–569.
+     Reuse for Near-Term Quantum Computers . In 2023 IEEE International Conference         [22] Yuhao Liu, Shize Che, Junyu Zhou, Yunong Shi, and Gushu Li. 2024. Fermihedral:
+     on Quantum Computing and Engineering (QCE). IEEE Computer Society, Los                     On the Optimal Compilation for Fermion-to-Qubit Encoding. ASPLOS 3, 1 (2024),
+     Alamitos, CA, USA, 859–869. doi:10.1109/QCE57702.2023.00100                                382–397. doi:10.1145/3620666.3651371
+ [4] Yudong Cao, Jonathan Romero, Jonathan P. Olson, Matthias Degroote, Peter D.           [23] Matt McEwen, Dvir Kafri, Jimmy Chen, Juan Atalaya, Kevin Satzinger, Chris
+     Johnson, Mária Kieferová, Ian D. Kivlichan, Tim Menke, Borja Peropadre, Nicolas            Quintana, Paul Victor Klimov, Daniel Sank, Craig Michael Gidney, Austin Fowler,
+     P. D. Sawaya, Sukin Sim, Libor Veis, and Alán Aspuru-Guzik. 2019. Quantum                  Frank Carlton Arute, Kunal Arya, Bob Benjamin Buckley, Brian Burkett, Nicholas
+     Chemistry in the Age of Quantum Computing. Chemical Reviews 119, 19 (2019),                Bushnell, Benjamin Chiaro, Roberto Collins, Sean Demura, Andrew Dunsworth,
+     10856–10915. doi:10.1021/acs.chemrev.8b00803 PMID: 31469277.                               Catherine Erickson, Brooks Riley Foxen, Marissa Giustina, Trent Huang, Sabrina
+ [5] Cheng Chu, Nai-Hui Chia, Lei Jiang, and Fan Chen. 2022. QMLP: An Error-                    Hong, Evan Jeffrey, Seon Kim, Kostyantyn Kechedzhi, Fedor Kostritsa, Pavel
+     Tolerant Nonlinear Quantum MLP Architecture using Parameterized Two-Qubit                  Laptev, Anthony Megrant, Xiao Mi, Josh Mutus, Ofer Naaman, Matthew Nee-
+     Gates. In Proceedings of the ACM/IEEE International Symposium on Low Power                 ley, Charles Neill, Murphy Yuezhen Niu, Alexandru Paler, Nick Redd, Pedram
+     Electronics and Design (Boston, MA, USA) (ISLPED ’22). ACM, NY, USA, Article 4,            Roushan, Ted White, Jamie Yao, Ping Yeh, Adam Jozef Zalcman, Yu Chen, Vadim
+     6 pages. doi:10.1145/3531437.3539719                                                       Smelyanskiy, John Martinis, Hartmut Neven, J. Kelly, Alexander Korotkov, An-
+ [6] Yongshan Ding, Xin-Chuan Wu, Adam Holmes, Ash Wiseth, Diana Franklin,                      dre Gregory Petukhov, and Rami Barends. 2021. Removing Leakage-induced
+     Margaret Martonosi, and Frederic T. Chong. 2020. SQUARE: Strategic Quan-                   Correlated Errors in Superconducting Quantum Error Correction. Nature Com-
+     tum Ancilla Reuse for Modular Quantum Programs via Cost-Effective Uncom-                   munications 12 (2021), 1761.
+     putation. In Proceedings of the ACM/IEEE 47th Annual International Sympo-             [24] Miguel Moreira, Gian Giacomo Guerreschi, Wouter Vlothuizen, J. F. Marques,
+     sium on Computer Architecture (ISCA ’20). IEEE Press, Virtual Event, 570–583.              J. van Straten, Shavindra P. Premaratne, X. Zou, H. Ali, Nandini Muthusubra-
+     doi:10.1109/ISCA45697.2020.00054                                                           manian, C. Zachariadis, J. van Someren, M. Beekman, N. Haider, Alessandro
+ [7] Daniel J. Egger, Claudio Gambella, Jakub Marecek, Scott McFaddin, Martin                   Bruno, Carmen Garcia Almudever, Anne Y. Matsuura, and Leonardo DiCarlo.
+     Mevissen, Rudy Raymond, Andrea Simonetto, Stefan Woerner, and Elena Yn-                    2022. Realization of a Quantum Neural Network using Repeat-until-Success
+     durain. 2020. Quantum Computing for Finance: State-of-the-Art and Fu-                      Circuits in a Superconducting Quantum Processor. npj Quantum Information 9
+     ture Prospects. IEEE Transactions on Quantum Engineering 1 (2020), 1–24.                   (2022), 1–7. https://api.semanticscholar.org/CorpusID:254926424
+     doi:10.1109/TQE.2020.3030314                                                          [25] John Preskill. 2018. Quantum Computing in the NISQ Era and Beyond. Quantum
+ [8] Google. 2025. Google Quantum Computer. Accessed: Sep 16th 2025. [Online].                  2 (Aug. 2018), 79. doi:10.22331/q-2018-08-06-79
+     Available: https://quantumai.google/quantumcomputer.                                  [26] Yosuke Ueno, Masaaki Kondo, Masamitsu Tanaka, Yasunari Suzuki, and Yu-
+ [9] L Govia, P Jurcevic, Christopher Wood, N Kanazawa, S Merkel, and D McKay.                  taka Tabuchi. 2022. QECOOL: On-Line Quantum Error Correction with a Super-
+     2023. A Randomized Benchmarking Suite for Mid-Circuit Measurements. New                    conducting Decoder for Surface Code. IEEE Press, CA, USA, 451–456. https:
+     Journal of Physics 25 (12 2023).                                                           //doi.org/10.1109/DAC18074.2021.9586326
+[10] Aram W. Harrow, Avinatan Hassidim, and Seth Lloyd. 2009. Quantum Algorithm            [27] Yosuke Ueno, Masaaki Kondo, Masamitsu Tanaka, Yasunari Suzuki, and Yutaka
+     for Linear Systems of Equations. Phys. Rev. Lett. 103 (Oct 2009), 150502. Issue 15.        Tabuchi. 2022. QULATIS: A Quantum Error Correction Methodology toward
+     doi:10.1103/PhysRevLett.103.150502                                                         Lattice Surgery. In 2022 IEEE International Symposium on High-Performance Com-
+[11] Daniel Hothem, Jordan Hines, Charles Baldwin, Dan Gresh, Robin Blume-Kohout,               puter Architecture (HPCA). IEEE Press, Seoul, South Korea, 274–287. doi:10.1109/
+     and Timothy Proctor. 2025. Measuring Error Rates of Mid-circuit Measurements.              HPCA53966.2022.00028
+     Nature Communications 16 (07 2025). doi:10.1038/s41467-025-60923-x                    [28] Nathan Wiebe and Martin Roetteler. 2016. Quantum Arithmetic and Numerical
+[12] Fei Hua, Yuwei Jin, Yanhao Chen, Suhas Vittal, Kevin Krsulich, Lev S. Bishop,              Analysis using Repeat-until-Success Circuits. Quantum Info. Comput. 16, 1–2
+     John Lapeyre, Ali Javadi-Abhari, and Eddy Z. Zhang. 2023. CaQR: A Compiler-                (Jan. 2016), 134–178.
+     Assisted Approach for Qubit Reuse through Dynamic Circuit. In Proceedings of          [29] Xin-Chuan Wu, Dripto M. Debroy, Yongshan Ding, Jonathan M. Baker, Yuri
+     the 28th ACM International Conference on Architectural Support for Programming             Alexeev, Kenneth R. Brown, and Frederic T. Chong. 2021. TILT: Achieving Higher
+     Languages and Operating Systems, Volume 3 (Vancouver, BC, Canada) (ASPLOS                  Fidelity on a Trapped-Ion Linear-Tape Quantum Computing Architecture . In
+     2023). ACM, NY, USA, 59–71. doi:10.1145/3582016.3582030                                    2021 IEEE International Symposium on High-Performance Computer Architecture
+[13] IBM. 2025. IBM Qiskit Transpiler. Accessed: Oct 3rd 2025. [Online]. Available:             (HPCA). IEEE Computer Society, CA, USA, 153–166. doi:10.1109/HPCA51647.
+     https://quantum.cloud.ibm.com/docs/en/api/qiskit/transpiler.                               2021.00023
+[14] IBM. 2025. IBM Quantum Computing. Accessed: Sep 24th 2025. [Online].                  [30] Bo Yang, Rudy Raymond, and Shumpei Uno. 2022. Efficient quantum readout-
+     Available: https://www.ibm.com/quantum.                                                    error mitigation for sparse measurement outcomes of near-term quantum devices.
+[15] Ali Javadi-Abhari, Shruti Patil, Daniel Kudrow, Jeff Heckey, Alexey Lvov, Fred-            Phys. Rev. A 106 (Jul 2022), 012423. Issue 1. doi:10.1103/PhysRevA.106.012423
+     eric T. Chong, and Margaret Martonosi. 2014. ScaffCC: a Framework for Compi-          [31] Hanyu Zhang, Liqiang Lu, Siwei Tan, Size Zheng, Jia Yu, and Jianwei Yin. 2024.
+     lation and Analysis of Quantum Computing Programs. In Proceedings of the 11th              SpREM: Exploiting Hamming Sparsity for Fast Quantum Readout Error Miti-
+     ACM Conference on Computing Frontiers (Cagliari, Italy) (CF ’14). ACM, NY, USA,            gation. In Proceedings of the 61st ACM/IEEE Design Automation Conference (CA,
+     Article 1, 10 pages. doi:10.1145/2597917.2597939                                           USA) (DAC ’24). ACM, NY, USA, Article 91, 6 pages. doi:10.1145/3649329.3655675
+[16] Ali Javadi-Abhari, Matthew Treinish, Kevin Krsulich, Christopher J. Wood, Jake        [32] Kaiwen Zhou, Liqiang Lu, Hanyu Zhang, Debin Xiang, Chenning Tao, Xinkui
+     Lishman, Julien Gacon, Simon Martiel, Paul D. Nation, Lev S. Bishop, Andrew W.             Zhao, Size Zheng, and Jianwei Yin. 2025. DyREM: Dynamically Mitigating
+     Cross, Blake R. Johnson, and Jay M. Gambetta. 2024. Quantum Computing with                 Quantum Readout Error with Embedded Accelerator. In 2025 62nd ACM/IEEE
+     Qiskit. arXiv:2405.08810 [quant-ph] https://arxiv.org/abs/2405.08810                       Design Automation Conference (DAC). IEEE Press, CA, USA, 1–7. doi:10.1109/
+[17] Hyungseok Kim, Enhyeok Jang, Seungwoo Choi, Youngmin Kim, and Won Woo                      DAC63849.2025.11132635
+     Ro. 2025. QR-Map: A Map-Based Approach to Quantum Circuit Abstraction
+     for Qubit Reuse Optimization. In Proceedings of the 52nd Annual International
+     Symposium on Computer Architecture (ISCA ’25). ACM, NY, USA, 1568–1582.
+     doi:10.1145/3695053.3731020
+[18] Junpyo Kim, Dongmoon Min, Jungmin Cho, Hyeonseong Jeong, Ilkwon Byun,
+     Junhyuk Choi, Juwon Hong, and Jangwoo Kim. 2024. A Fault-Tolerant Million
+     Qubit-Scale Distributed Quantum Computer. In ACM International Conference on
+     Architectural Support for Programming Languages and Operating Systems (ASPLOS
+     ’24). ACM, NY, USA, 1–19. doi:10.1145/3620665.3640388
+[19] Jin Ming Koh, Dax Enshan Koh, and Jayne Thompson. 2025. Readout Error Miti-
+     gation for Mid-Circuit Measurements and Feedforward. arXiv:2406.07611 [quant-
+     ph] https://arxiv.org/abs/2406.07611
+

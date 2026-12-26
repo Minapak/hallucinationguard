@@ -249,3 +249,66 @@ production text in 7 languages (grade, `sourceRef` and `verifiedBy` unchanged).
   of the 24 entries, fails the same pinned query ranking as `rabi_oscillation`. The pin was not changed.
   Three candidates now wait on it, so whether to keep it as it is is a decision for the owner.
 - The corrected translations were not reviewed by a native speaker (ROADMAP M3).
+
+## 2026-12-26
+
+KB entries: 24 → 25. Every one of the 25 passes the wiki gate in all 7 locales (unverified queue 0).
+The pinned scorer matrices, the pinned concatenation list and the pinned query ranking did not change.
+No pass was run on 2026-12-25 (no section in this log and no commit).
+
+### Added (1)
+
+| Entry | Grade | Cross-check result | Sources opened and read in full |
+|---|---|---|---|
+| `transpilation` | timebound, asOfDate 2026-07-10 | Supported: devices run only a native gate set, so circuits are rewritten (IBM; TU Munich §2.1.1); two-qubit gates only between connected qubits on superconducting chips (SABRE p. 3; TU Munich p. 11); SWAP insertion, SWAP = three CNOTs, and its cost in gates, time and error (SABRE pp. 3–4; IBM; TU Munich p. 7); cancellation of redundant gates (OpenQASM 3 p. 28 for paired `h` gates; IBM for back-to-back CNOTs); a barrier forbids reordering across it (OpenQASM 3 pp. 11, 27–28); error rates differ per qubit and per connection and are used to choose the layout (MERA §3; IBM; IQM); the layout is stored as an object (IBM); Qiskit levels 0–3 (IBM). Partly (1): the native set "is not fixed chip physics but is defined by calibration". IQM limits the gates to those available in the current calibration set, and IBM lists "dropping a gate for some duration of time due to calibration issues" as a version change. But IBM also gives each processor family a limited native set, and TU Munich ties native gates to the physical behaviour of the platform. Partly (2): transpiling stays on one level while compiling goes down. IBM defines transpilation as rewriting for the device; TU Munich and MERA call the same steps compilation. Partly (3): "roughly 70% of quantum developers", "more than 4 trillion circuits". IBM's release of 2026-06-02 says "nearly 70 percent" and "over 4 trillion"; this is IBM's own claim. The 2023 survey behind the older figure gives 68.8 % of its respondents. Partly (4): values "drift daily". MERA found one kind of error (mid-circuit measurement) largely stable for more than 24 hours, with small fluctuations. For trapped ions and neutral atoms connectivity can also be changed by moving the qubits (TU Munich), which the entry does not mention. The etymologies were not checked. | SABRE, arXiv:1809.02573v2 (13 pages); OpenQASM 3, arXiv:2104.14722v2 (60 pages); MERA, arXiv:2511.10921v2 (9 pages); TU Munich compilation chapter (36 pages); RWTH Aachen seminar slides (35); IBM Quantum documentation (4 pages); IQM Qiskit guide; IBM release of 2026-06-02 (PR Newswire copy) |
+
+The Leanpub book in the entry's `sourceRef` was not opened, and no verdict rests on it.
+
+### Held / needs owner
+
+| Entry | Why |
+|---|---|
+| `qasm_qir` | Passes every gate and test, but a statement is contradicted by its own `sourceRef`. The entry says OpenQASM 2.0 "cannot express real-time, measurement-driven branching (dynamic circuits)" and, in a misconception, "mid-circuit-measurement-driven control flow". Cross et al. say OpenQASM 2 has `if` statements that compare a classical register and conditionally run a single gate (pp. 10–11, 19), and print an OpenQASM 2 circuit that measures qubits and then conditions gates on the results (p. 21). What OpenQASM 2 lacks is loops, `else`, blocks of several instructions and classical computation (pp. 19–20). The QIR Alliance adopters and the vendor-format sentence were not checked. |
+| `quantum_stack_layers` (was under "Pending full read") | OpenQASM 3 was read in full, and it does describe levels from algorithm to pulses. But the entry, added alone on top of the 24, makes `tests/test_kb_wiki.py` fail: for "what does measurement do to a qubit" the top page becomes `superposition` instead of `qubit`. The pin was not changed. |
+| `spectroscopy`, `t1_t2_coherence` | Their production files changed on 2026-12-26 (evidence notes only), so they were tested again. Each still fails the same pinned query ranking. |
+
+The same test was run for every production entry that meets the schema gates and was not held with an
+unchanged file: 20 entries, each alone on top of the 24. 4 pass (`transpilation`, `qasm_qir`,
+`mid_circuit_measurement`, `pulse_optimization`). 13 fail the pinned query ranking only: `calibration`,
+`drag_pulse`, `fast_feedback_fpga`, `gate_fidelity`, `leakage`, `lindblad_equation`, `microwave_pulse`,
+`native_gates`, `quantum_stack_layers`, `qubit_routing`, `randomized_benchmarking`, `spectroscopy`,
+`t1_t2_coherence`. 2 fail the ranking and the wiki lint: `hybrid_quantum_classical`, `topological_qubit`.
+1 fails the lint only: `solver_cross_validation`. So one pinned query now blocks 15 of the 20, and
+whether to keep it as it is remains a decision for the owner.
+
+Still held, production files unchanged since: `post_quantum_migration`, `logical_qubit`, `basis_state`,
+`rabi_oscillation`.
+
+### Next candidates (2): pass every gate and test, not cross-checked yet
+
+| Entry | What is missing |
+|---|---|
+| `mid_circuit_measurement` | Sources for the latency figures, for "many 2024–2025 commercial machines" lacking QND readout by default, and for the 28 % reduction in two-qubit gates. OpenQASM 3 and MERA were read in full today. |
+| `pulse_optimization` | Khaneja et al. 2005 (its `sourceRef`), a source on automatic differentiation for pulses, and the GradPulse repository. None was opened today. |
+
+### Newer literature found, citation only
+
+Nothing below is in an entry. Status is as seen on 2026-12-26.
+
+| Item | Status | What it states | How it was read |
+|---|---|---|---|
+| Zhong et al., MERA, arXiv:2511.10921v2 (2026-10-23) | accepted at ICCAD 2026 (arXiv page and paper; no Crossref record for its DOI yet) | Mid-circuit measurement error per qubit 0.05–42.58 % (mean 3.42 %) on a 127-qubit IBM Eagle and 0–14.04 % (mean 1.19 %) on a 156-qubit Heron; average fidelity 24.94 % (repeat-until-success) and 80.48 % (qubit reuse, QASMBench) higher than Qiskit level 3 in simulation | in full, stored in [literature/zhong-2026-mera.txt](literature/zhong-2026-mera.txt) |
+| Wang, Gupta et al., "Automating Coherent-Error Compensation with a Learned Quantum Compiler", arXiv:2612.41425v1 (2026-12-24) | preprint | Learned compiler on three IBM Heron r2 processors: mean residual infidelity 1.7 to 3.0 times lower than without correction on 32 held-out 11-qubit circuits per device | abstract only |
+| Stephen, Hart et al., "Experimental advantages from tunable space-time tradeoffs in quantum circuits", arXiv:2612.27216v1 (2026-12-16) | preprint | On a 98-qubit trapped-ion processor, 8 ancilla qubits with mid-circuit measurement halve the runtime and the error per step of 64-qubit circuits | abstract, and the Quantinuum post of 2026-12-17 |
+| "A code-agnostic streaming AI decoder for real-time quantum error correction", arXiv:2612.33981v1 (2026-12-21) | preprint, simulation | 3.9 to 18.3 µs per round for surface, colour and bivariate bicycle codes on one GPU | abstract only |
+| IBM Kookaburra (dated sentence in `qldpc_codes`) | roadmap page opened | ibm.com/roadmaps/quantum still names Kookaburra under 2026 and Starling for 2029; no delivery announcement found. The entry is not contradicted | passages of the IBM page; search summary |
+| Magic state cultivation proposal, arXiv:2409.17595 (dated sentence in `magic_states`) | preprint | still v1 without a journal reference; the entry is not contradicted | arXiv abstract page |
+| FIPS 206 (FN-DSA) and HQC (dated sentence in `ml_kem`) | not published | CSRC (page updated 2026-12-14): standardization of Falcon and HQC is under way; the entry is not contradicted | passages of the CSRC project page; search summary |
+
+### Not opened
+
+The Leanpub book; the ACM versions of OpenQASM 3 and SABRE (Crossref records only); MIT, Stanford,
+Harvard and Caltech (no course page on transpilation was found in one search, and none was opened).
+The arXiv API answered 429 twice, so new papers were found in arXiv's quant-ph listing for
+2026-12-21 to 2026-12-25 (725 titles) and by web search. The IBM newsroom address tried returned 404;
+the PR Newswire copy of the release was read instead.

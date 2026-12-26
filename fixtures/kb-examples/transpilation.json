@@ -1,0 +1,395 @@
+{
+  "id": "transpilation",
+  "certainty": "timebound",
+  "certaintyNote": "Core concept is standard practice, but native gate sets, vendor tooling and ecosystem stats (Qiskit adoption, optimization levels) evolve; graded timebound as of source date. Qiskit ~70% / 4T-circuit stats re-verified 2026-07-10 against IBM Newsroom (2026-06-02); the 70% figure originates from the Unitary Fund 2023 OSS survey (self-selected sample). Extracted 2026-12-26 from the production KB, text unchanged; verifiedBy is the owner's earlier record and is not updated by this pass. Source cross-check 2026-12-26 (automated, sources opened that day; details in docs/KB-SOURCE-LOG.md): Li, Ding and Xie (SABRE, arXiv:1809.02573v2, all 13 pages), Cross et al. (OpenQASM 3, arXiv:2104.14722v2, all 60 pages), MERA (arXiv:2511.10921v2, all 9 pages), Schmid et al. (TU Munich, compilation chapter, all 36 pages), three IBM Quantum documentation pages and the IQM Qiskit guide were read in full: rewriting to a native gate set, limited connectivity, SWAP insertion, SWAP as three CNOTs, its cost in gates, time and error, gate cancellation, the barrier, error rates that differ per qubit and per connection, and Qiskit levels 0-3 are supported. Supported in part: 'not fixed chip physics but defined by calibration' (IQM limits the gates to those in the current calibration set and IBM may drop a gate for a time over calibration problems, but IBM also gives each processor family a limited native set and the TU Munich text ties native gates to the physics of the platform); the contrast between transpiling and compiling (the sources call the same steps compilation); and the usage figures (IBM's own release of 2026-06-02 says nearly 70 percent of quantum developers and over 4 trillion circuits; no independent count was found). The Leanpub book in sourceRef was not opened, and no verdict rests on it.",
+  "sourceRef": "Davletkaliyev, Quantum Computing for Software Engineers (Leanpub, 2025); MERA, arXiv:2511.10921 (2025, verified); IBM Newsroom 2026-06-02 (Qiskit usage stats)",
+  "asOfDate": "2026-07-10",
+  "category": "hardware",
+  "difficultyLevel": 3,
+  "prerequisites": [
+    "qubit",
+    "cnot_gate"
+  ],
+  "translations": {
+    "en": {
+      "title": "Transpilation and Routing",
+      "shortDefinition": "Transpilation rewrites a quantum circuit into the native gate set a chip actually supports; routing maps logical qubits onto physical qubits under limited connectivity, inserting SWAP gates where direct connections are missing.",
+      "detailedExplanation": "A circuit written with familiar gates like H and CX usually cannot run directly on hardware. Each chip supports only a native gate set — and this set is not fixed chip physics but is defined by calibration, so the same chip may support different gates on different days, and even different gates per qubit. Transpilation translates between languages at the same abstraction level (like TypeScript to JavaScript), in contrast to compilation, which lowers to a deeper level (like Java to bytecode). Because real chips have limited connectivity, a two-qubit gate between unconnected qubits is physically impossible: the router inserts SWAP gates to walk states across the chip, and each SWAP adds extra two-qubit gates, time, and error, so routers minimize detours. Optimizers also cancel redundant gates — two adjacent H gates vanish — while a barrier, a scheduler directive rather than a mathematical operation, forbids reordering across it. Good transpilers are calibration-aware: they read today's per-qubit coherence times and per-connection error rates when choosing the mapping, and they must remember that mapping to translate measurement results back to the original logical qubits.",
+      "analogies": [
+        "I wrote a letter using the words H and CX, but this chip only understands the words PRX and CZ — so the letter must be rewritten in words the chip knows. That same-level translation is transpiling (like TypeScript → JavaScript), unlike compiling, which goes DOWN a level (like Java → bytecode). And when qubits Q0 and Q1 are not directly wired, their states must be walked over via SWAP stepping-stones — each SWAP costs time and errors, so the router minimizes the detour. A barrier is a fence telling the clever cleaner (the optimizer, who deletes two adjacent H gates because they cancel): do not clean past this line.",
+        "Etymology hook: transpile = trans- (Latin, 'across') + compile, from Latin compilare, 'to heap together' — a sideways translation, not a downward one. Routing comes from French route, from Latin rupta via, 'a broken-through road' — the router literally breaks a path across the chip. SWAP comes from Middle English swappen, 'to strike, to exchange' — two qubit states struck into each other's places."
+      ],
+      "commonMisconceptions": [
+        "All qubits are NOT equal — coherence times and error rates differ per qubit and per connection (two-qubit gate fidelity varies by pair), and these values drift daily, so transpilers must read today's calibration data rather than assume a uniform chip.",
+        "'Logical qubit' has two meanings — a circuit-level qubit in your program versus an error-corrected qubit built from many physical qubits. In the transpilation context it means the former: one qubit in your circuit, before mapping to hardware.",
+        "A barrier is not a mathematical operation — it is a scheduler directive, like a mutex guarding against reordering in multithreaded code. It changes what the optimizer may do, not the quantum state."
+      ],
+      "keyTakeaways": [
+        "Native gate sets are defined by calibration, not fixed chip physics — the same chip can support different gates on different days and per qubit.",
+        "Every SWAP inserts extra two-qubit gates, meaning more time and more error — routers exist to minimize SWAP count.",
+        "Qiskit offers optimization levels 0–3; gate cancellation (two adjacent H gates removed) is a typical optimization, and barriers control where it may act.",
+        "As of 2026, Qiskit is used by roughly 70% of quantum developers and more than 4 trillion circuits have been run — transpiler quality is an active research battleground."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "On a chip where physical qubits Q0 and Q1 have no direct connection, why can't cx(0,1) run directly, and what does the transpiler do about it?",
+          "questionType": "multipleChoice",
+          "options": [
+            "The CX gate is not universal, so it must be replaced by single-qubit gates",
+            "Two-qubit gates act on the coupler joining a connected pair, so the router inserts SWAP gates to move the states onto connected qubits",
+            "Q0 and Q1 always have different frequencies, making any interaction physically impossible forever",
+            "The transpiler measures both qubits and reconstructs the state on connected qubits"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Two-qubit gates operate on the coupler between physically connected qubits. Without a direct connection, the router inserts SWAP gates to walk the states to a connected pair — each SWAP costing extra two-qubit gates, time, and error, which is why routers minimize them.",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "What is a barrier in a quantum circuit?",
+          "questionType": "multipleChoice",
+          "options": [
+            "A unitary gate that blocks the evolution of the quantum state",
+            "A measurement that separates two stages of the circuit",
+            "A scheduler directive that forbids the optimizer from reordering or canceling gates across it",
+            "A hardware component that isolates qubits from cross-talk"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "A barrier is not a mathematical operation. Like a mutex in multithreaded code, it tells the transpiler's optimizer not to reorder or cancel operations across the line — for example, to preserve two adjacent H gates that would otherwise be deleted.",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "ko": {
+      "title": "트랜스파일과 라우팅",
+      "shortDefinition": "트랜스파일은 양자 회로를 칩이 실제로 지원하는 네이티브 게이트 집합으로 다시 쓰는 과정이고, 라우팅은 제한된 연결성 아래에서 논리 큐비트를 물리 큐비트에 배치하며 직접 연결이 없는 곳에 SWAP 게이트를 삽입하는 과정입니다.",
+      "detailedExplanation": "H나 CX 같은 익숙한 게이트로 짠 회로는 보통 하드웨어에서 바로 실행될 수 없습니다. 각 칩은 네이티브 게이트 집합만 지원하는데, 이 집합은 칩의 고정된 물성이 아니라 보정(calibration)에 의해 정해집니다. 그래서 같은 칩이라도 날마다 지원 게이트가 달라질 수 있고, 큐비트마다 지원 게이트가 다를 수도 있습니다. 트랜스파일은 같은 추상 수준의 언어끼리의 번역이고(TypeScript→JavaScript처럼), 컴파일은 더 낮은 수준으로 내려가는 변환입니다(Java→바이트코드처럼). 실제 칩은 연결성이 매우 제한적이어서, 연결되지 않은 두 큐비트 사이의 2큐비트 게이트는 물리적으로 불가능합니다. 라우터는 SWAP 게이트를 삽입해 상태를 칩 위로 옮기는데, SWAP 하나마다 추가 2큐비트 게이트, 시간, 오류가 붙기 때문에 라우터는 우회로를 최소화합니다. 최적화기는 중복 게이트를 상쇄해 지우고(연달아 있는 H 두 개는 사라짐), 배리어는 수학적 연산이 아닌 스케줄러 지시로서 그 선을 넘는 재배치를 금지합니다. 좋은 트랜스파일러는 보정 인식형입니다 — 매핑을 고를 때 당일의 큐비트별 코히런스와 연결별 오류율을 읽고, 측정 결과를 원래 논리 큐비트로 되돌리기 위해 그 매핑을 기억합니다.",
+      "analogies": [
+        "내가 H와 CX라는 단어로 편지를 썼는데, 이 칩은 PRX와 CZ라는 말만 알아들어요. 그러면 편지를 칩이 아는 단어로 다시 써야 해요. 이 '같은 수준에서의 번역'이 트랜스파일이에요(TypeScript→JavaScript처럼요). 컴파일은 반대로 한 층 아래로 내려가는 번역이죠(Java→바이트코드). 그리고 큐비트 Q0과 Q1이 직접 연결돼 있지 않으면, SWAP이라는 징검다리를 밟아 상태를 옮겨 걸어가야 해요 — SWAP 하나하나가 시간과 오류라는 비용이라, 라우터는 우회로를 최소로 만들어요. 배리어는 울타리예요. 연달아 있는 H 두 개를 '어차피 상쇄되니까!' 하고 지워버리는 똑똑한 청소부(최적화기)에게 '이 선을 넘어와서 청소하지 마!'라고 말하는 거죠.",
+        "어원으로 기억하기: 트랜스파일은 한자로 轉譯(구를 전 + 번역할 역) — '옆으로 굴려 옮기는 번역'입니다. trans-(라틴어 '건너')와 compile(라틴어 compilare, '긁어모으다')의 혼성어이기도 하죠. 라우팅은 經路(경로), 프랑스어 route — 라틴어 rupta via('뚫어낸 길')에서 왔습니다. SWAP은 중세 영어 swappen('탁 치다, 맞바꾸다')에서 왔고, 배리어는 障壁(막을 장 + 벽 벽), 프랑스어 barrière('울타리')입니다."
+      ],
+      "commonMisconceptions": [
+        "모든 큐비트는 동등하지 않습니다 — 코히런스 시간과 오류율이 큐비트마다, 연결마다 다르고(2큐비트 게이트 충실도도 쌍마다 다름), 이 값들은 매일 변합니다. 그래서 트랜스파일러는 균일한 칩을 가정하지 말고 당일 보정 데이터를 읽어야 합니다.",
+        "'논리 큐비트'에는 두 가지 뜻이 있습니다 — 내 회로 속의 회로 수준 큐비트와, 여러 물리 큐비트를 묶어 만든 오류정정 큐비트. 트랜스파일 맥락에서는 전자, 즉 하드웨어 매핑 전 회로 속 큐비트 1개를 뜻합니다.",
+        "배리어는 수학적 연산이 아닙니다 — 멀티스레드 코드에서 재배치를 막는 mutex처럼, 스케줄러에게 내리는 지시입니다. 양자 상태가 아니라 최적화기가 할 수 있는 일을 바꿉니다."
+      ],
+      "keyTakeaways": [
+        "네이티브 게이트 집합은 칩의 고정 물성이 아니라 보정으로 정해집니다 — 같은 칩이 날마다, 큐비트마다 다른 게이트를 지원할 수 있습니다.",
+        "SWAP 하나마다 추가 2큐비트 게이트가 들어가 시간과 오류가 늘어납니다 — 라우터의 존재 이유는 SWAP 수 최소화입니다.",
+        "Qiskit은 최적화 레벨 0–3을 제공합니다. 게이트 상쇄(연속 H 두 개 제거)가 대표적 최적화이고, 배리어가 그 적용 범위를 통제합니다.",
+        "2026년 현재 Qiskit은 전 세계 양자 개발자의 약 70%가 사용하며 누적 4조 개 이상의 회로가 실행됐습니다 — 트랜스파일러 품질은 활발한 연구 격전지입니다."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "물리 큐비트 Q0과 Q1이 직접 연결돼 있지 않은 칩에서 cx(0,1)은 왜 바로 실행될 수 없고, 트랜스파일러는 어떻게 처리합니까?",
+          "questionType": "multipleChoice",
+          "options": [
+            "CX 게이트는 보편적이지 않아 단일 큐비트 게이트로 대체해야 하기 때문",
+            "2큐비트 게이트는 연결된 쌍을 잇는 커플러에 작동하므로, 라우터가 SWAP 게이트를 삽입해 상태를 연결된 큐비트로 옮긴다",
+            "Q0과 Q1은 항상 주파수가 달라 어떤 상호작용도 영원히 불가능하기 때문",
+            "트랜스파일러가 두 큐비트를 측정한 뒤 연결된 큐비트에 상태를 재구성한다"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "2큐비트 게이트는 물리적으로 연결된 큐비트 사이의 커플러에 작동합니다. 직접 연결이 없으면 라우터가 SWAP 게이트를 삽입해 상태를 연결된 쌍까지 옮기는데, SWAP마다 추가 2큐비트 게이트·시간·오류 비용이 들어 라우터는 이를 최소화합니다.",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "양자 회로에서 배리어(barrier)란 무엇입니까?",
+          "questionType": "multipleChoice",
+          "options": [
+            "양자 상태의 진화를 막는 유니터리 게이트",
+            "회로의 두 단계를 나누는 측정",
+            "최적화기가 그 선을 넘어 게이트를 재배치하거나 상쇄하지 못하게 하는 스케줄러 지시",
+            "큐비트를 크로스토크로부터 격리하는 하드웨어 부품"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "배리어는 수학적 연산이 아닙니다. 멀티스레드 코드의 mutex처럼, 트랜스파일러의 최적화기에게 그 선을 넘어 연산을 재배치·상쇄하지 말라고 지시합니다 — 예를 들어 그냥 두면 지워질 연속 H 두 개를 보존할 때 씁니다.",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "ja": {
+      "title": "トランスパイルとルーティング",
+      "shortDefinition": "トランスパイルは量子回路をチップが実際にサポートするネイティブゲート集合へ書き換える処理であり、ルーティングは限られた接続性の下で論理量子ビットを物理量子ビットに割り当て、直接接続のない箇所にSWAPゲートを挿入する処理です。",
+      "detailedExplanation": "HやCXといった馴染みのあるゲートで書いた回路は、通常そのままハードウェアで実行できません。各チップはネイティブゲート集合だけをサポートしますが、この集合はチップの固定的な物性ではなく、キャリブレーション（校正）によって決まります。そのため同じチップでも日によってサポートするゲートが変わり、量子ビットごとに異なることさえあります。トランスパイルは同じ抽象レベルの言語間の翻訳であり（TypeScript→JavaScriptのように）、より低いレベルへ下りるコンパイル（Java→バイトコード）とは異なります。実際のチップは接続性が非常に限られており、接続されていない2つの量子ビット間の2量子ビットゲートは物理的に不可能です。ルーターはSWAPゲートを挿入して状態をチップ上で移動させますが、SWAPひとつごとに追加の2量子ビットゲート・時間・誤りが積み上がるため、ルーターは迂回を最小化します。最適化器は冗長なゲートを相殺して削除し（隣接する2つのHは消える）、バリアは数学的演算ではなくスケジューラへの指示として、その線を越えた並べ替えを禁止します。優れたトランスパイラーはキャリブレーション認識型です — マッピングを選ぶ際に当日の量子ビットごとのコヒーレンス時間と接続ごとの誤り率を読み、測定結果を元の論理量子ビットへ戻すためにそのマッピングを記憶します。",
+      "analogies": [
+        "私はHとCXという言葉で手紙を書いたのに、このチップはPRXとCZという言葉しか分かりません。だから手紙をチップの知っている言葉で書き直さなければなりません。この「同じレベルでの翻訳」がトランスパイルです（TypeScript→JavaScriptのように）。コンパイルは逆に一段下へ下りる翻訳です（Java→バイトコード）。そして量子ビットQ0とQ1が直接つながっていなければ、SWAPという飛び石を渡って状態を運ばなければなりません — SWAPひとつごとに時間と誤りのコストがかかるので、ルーターは回り道を最小にします。バリアは柵です。隣り合う2つのHを「どうせ打ち消し合うから！」と消してしまう賢いお掃除係（最適化器）に、「この線を越えて掃除しないで！」と伝えるのです。",
+        "語源で覚える: トランスパイルは漢字で「転訳」（転=ころがす + 訳=やくす）—「横へ転がして訳す翻訳」です。trans-（ラテン語で「越えて」）とcompile（ラテン語 compilare「かき集める」）の混成語でもあります。ルーティングは「経路」、フランス語 route — ラテン語 rupta via（「切り拓かれた道」）に由来します。SWAPは中英語 swappen（「打つ、取り替える」）から、バリアは「障壁」（障=さえぎる + 壁=かべ）、フランス語 barrière（「柵」）からです。"
+      ],
+      "commonMisconceptions": [
+        "すべての量子ビットは同等ではありません — コヒーレンス時間と誤り率は量子ビットごと・接続ごとに異なり（2量子ビットゲートの忠実度もペアごとに違う）、これらの値は毎日変動します。だからトランスパイラーは均一なチップを仮定せず、当日のキャリブレーションデータを読む必要があります。",
+        "「論理量子ビット」には2つの意味があります — プログラム中の回路レベルの量子ビットと、多数の物理量子ビットから構成される誤り訂正量子ビットです。トランスパイルの文脈では前者、つまりハードウェアへのマッピング前の回路中の1量子ビットを指します。",
+        "バリアは数学的演算ではありません — マルチスレッドコードで並べ替えを防ぐmutexのような、スケジューラへの指示です。量子状態ではなく、最適化器に許される操作を変えます。"
+      ],
+      "keyTakeaways": [
+        "ネイティブゲート集合はチップの固定物性ではなくキャリブレーションで決まります — 同じチップが日ごとに、量子ビットごとに異なるゲートをサポートし得ます。",
+        "SWAPひとつごとに追加の2量子ビットゲートが入り、時間と誤りが増えます — ルーターの存在意義はSWAP数の最小化です。",
+        "Qiskitは最適化レベル0〜3を提供します。ゲート相殺（隣接する2つのHの削除）が典型的な最適化で、バリアがその適用範囲を制御します。",
+        "2026年現在、Qiskitは世界の量子開発者の約70%が使用し、累計4兆個以上の回路が実行されました — トランスパイラーの品質は活発な研究の主戦場です。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "物理量子ビットQ0とQ1が直接接続されていないチップで、cx(0,1)はなぜ直接実行できず、トランスパイラーはどう対処しますか？",
+          "questionType": "multipleChoice",
+          "options": [
+            "CXゲートは万能ではないため、単一量子ビットゲートに置き換える必要があるから",
+            "2量子ビットゲートは接続されたペアを結ぶカプラーに作用するため、ルーターがSWAPゲートを挿入して状態を接続された量子ビットへ移動させる",
+            "Q0とQ1は常に周波数が異なり、いかなる相互作用も永遠に不可能だから",
+            "トランスパイラーが両方の量子ビットを測定し、接続された量子ビット上に状態を再構成する"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "2量子ビットゲートは物理的に接続された量子ビット間のカプラーに作用します。直接接続がない場合、ルーターがSWAPゲートを挿入して状態を接続されたペアまで運びます — SWAPごとに追加の2量子ビットゲート・時間・誤りのコストがかかるため、ルーターはこれを最小化します。",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "量子回路におけるバリア（barrier）とは何ですか？",
+          "questionType": "multipleChoice",
+          "options": [
+            "量子状態の時間発展を止めるユニタリゲート",
+            "回路の2つの段階を区切る測定",
+            "最適化器がその線を越えてゲートを並べ替えたり相殺したりすることを禁じるスケジューラ指示",
+            "量子ビットをクロストークから隔離するハードウェア部品"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "バリアは数学的演算ではありません。マルチスレッドコードのmutexのように、トランスパイラーの最適化器へ「この線を越えて演算を並べ替え・相殺するな」と指示します — 例えば、放っておけば削除される隣接した2つのHを保存するために使います。",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "zh-Hans": {
+      "title": "转译与布线",
+      "shortDefinition": "转译（transpilation）将量子电路改写为芯片实际支持的原生门集合；布线（routing）在有限连接性下把逻辑量子比特映射到物理量子比特，并在缺少直接连接处插入SWAP门。",
+      "detailedExplanation": "用H和CX等熟悉的门编写的电路通常无法直接在硬件上运行。每块芯片只支持一个原生门集合——这个集合不是芯片固定的物理属性，而是由校准（calibration）决定的，因此同一块芯片在不同日期可能支持不同的门，甚至每个量子比特支持的门都不一样。转译是同一抽象层级之间的翻译（就像TypeScript到JavaScript），而编译则是向更低层级下降（就像Java到字节码）。真实芯片的连接性非常有限，未连接的两个量子比特之间的双量子比特门在物理上是不可能的：布线器插入SWAP门让状态在芯片上逐步迁移，而每个SWAP都会带来额外的双量子比特门、时间和误差，所以布线器要把绕行最小化。优化器还会消去冗余的门——相邻的两个H门会被抵消删除；而屏障（barrier）不是数学运算，而是调度器指令，禁止跨越它重排操作。好的转译器是校准感知的：在选择映射时会读取当天每个量子比特的相干时间和每条连接的误差率，并且必须记住该映射，以便把测量结果还原到原始的逻辑量子比特。",
+      "analogies": [
+        "我用H和CX这两个词写了一封信，可这块芯片只听得懂PRX和CZ——所以必须用芯片认识的词把信重写一遍。这种\"同层级的翻译\"就是转译（就像TypeScript→JavaScript）；而编译是向下降一层的翻译（就像Java→字节码）。另外，如果量子比特Q0和Q1之间没有直接连线，状态就得踩着SWAP这些垫脚石一步步走过去——每个SWAP都要付出时间和误差的代价，所以布线器会把绕路减到最少。屏障则是一道栅栏，告诉那个聪明的清洁工（优化器，它会把相邻的两个H门删掉，因为它们互相抵消）：\"不许越过这条线打扫！\"",
+        "词源记忆：转译的汉字是\"转译\"（转=滚转 + 译=翻译）——\"横向滚动搬运的翻译\"，也是trans-（拉丁语\"跨越\"）与compile（拉丁语compilare，\"堆聚\"）的混成词。布线来自\"经路\"，法语route——源自拉丁语rupta via（\"被打通的路\"）。SWAP来自中古英语swappen（\"击打、交换\"），屏障是\"障壁\"（障=阻挡 + 壁=墙），来自法语barrière（\"栅栏\"）。"
+      ],
+      "commonMisconceptions": [
+        "所有量子比特并不相同——相干时间和误差率因量子比特、因连接而异（双量子比特门保真度也因比特对而不同），而且这些数值每天都在漂移，所以转译器必须读取当天的校准数据，而不能假设芯片是均匀的。",
+        "\"逻辑量子比特\"有两种含义——程序中电路层面的量子比特，与由许多物理量子比特构成的纠错量子比特。在转译语境下指前者：映射到硬件之前、你电路中的一个量子比特。",
+        "屏障不是数学运算——它是调度器指令，就像多线程代码中防止重排的互斥锁（mutex）。它改变的是优化器被允许做的事，而不是量子态。"
+      ],
+      "keyTakeaways": [
+        "原生门集合由校准决定，而非芯片固定的物理属性——同一块芯片可能在不同日期、不同量子比特上支持不同的门。",
+        "每个SWAP都会插入额外的双量子比特门，意味着更多时间和更多误差——布线器存在的意义就是最小化SWAP数量。",
+        "Qiskit提供0–3级优化；门抵消（删除相邻的两个H门）是典型优化，屏障控制其作用范围。",
+        "截至2026年，约70%的量子开发者使用Qiskit，累计运行的电路超过4万亿个——转译器质量是活跃的研究主战场。"
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "在物理量子比特Q0与Q1没有直接连接的芯片上，为什么cx(0,1)不能直接执行？转译器如何处理？",
+          "questionType": "multipleChoice",
+          "options": [
+            "CX门不是通用门，必须用单量子比特门替换",
+            "双量子比特门作用于连接一对量子比特的耦合器上，所以布线器插入SWAP门把状态搬到已连接的量子比特上",
+            "Q0和Q1的频率永远不同，任何相互作用都永远不可能",
+            "转译器先测量两个量子比特，再在已连接的量子比特上重建状态"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "双量子比特门作用于物理连接的量子比特之间的耦合器。没有直接连接时，布线器插入SWAP门把状态一步步搬到已连接的比特对上——每个SWAP都增加额外的双量子比特门、时间和误差，所以布线器要将其最小化。",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "量子电路中的屏障（barrier）是什么？",
+          "questionType": "multipleChoice",
+          "options": [
+            "一种阻止量子态演化的幺正门",
+            "一次把电路分成两个阶段的测量",
+            "一条调度器指令，禁止优化器跨越它重排或抵消门",
+            "一种把量子比特与串扰隔离开的硬件部件"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "屏障不是数学运算。就像多线程代码中的互斥锁，它告诉转译器的优化器不得跨线重排或抵消操作——例如用来保住本来会被删掉的相邻两个H门。",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "de": {
+      "title": "Transpilation und Routing",
+      "shortDefinition": "Transpilation schreibt einen Quantenschaltkreis in den nativen Gattersatz um, den ein Chip tatsächlich unterstützt; Routing bildet logische Qubits unter eingeschränkter Konnektivität auf physische Qubits ab und fügt SWAP-Gatter ein, wo direkte Verbindungen fehlen.",
+      "detailedExplanation": "Ein Schaltkreis, der mit vertrauten Gattern wie H und CX geschrieben wurde, kann in der Regel nicht direkt auf Hardware laufen. Jeder Chip unterstützt nur einen nativen Gattersatz — und dieser ist keine feste Chip-Physik, sondern wird durch die Kalibrierung definiert. Derselbe Chip kann daher an verschiedenen Tagen unterschiedliche Gatter unterstützen, sogar unterschiedliche Gatter pro Qubit. Transpilation übersetzt zwischen Sprachen derselben Abstraktionsebene (wie TypeScript zu JavaScript), im Gegensatz zur Kompilierung, die auf eine tiefere Ebene absteigt (wie Java zu Bytecode). Da reale Chips nur begrenzte Konnektivität haben, ist ein Zwei-Qubit-Gatter zwischen unverbundenen Qubits physikalisch unmöglich: Der Router fügt SWAP-Gatter ein, um Zustände über den Chip zu bewegen, und jedes SWAP kostet zusätzliche Zwei-Qubit-Gatter, Zeit und Fehler — Router minimieren daher Umwege. Optimierer löschen zudem redundante Gatter (zwei benachbarte H-Gatter verschwinden), während eine Barriere — eine Scheduler-Direktive, keine mathematische Operation — das Umordnen über sie hinweg verbietet. Gute Transpiler sind kalibrierungsbewusst: Sie lesen die tagesaktuellen Kohärenzzeiten pro Qubit und Fehlerraten pro Verbindung bei der Wahl des Mappings und müssen sich dieses Mapping merken, um Messergebnisse auf die ursprünglichen logischen Qubits zurückzuübersetzen.",
+      "analogies": [
+        "Ich habe einen Brief mit den Wörtern H und CX geschrieben, aber dieser Chip versteht nur die Wörter PRX und CZ — also muss der Brief in Wörtern umgeschrieben werden, die der Chip kennt. Diese Übersetzung auf gleicher Ebene ist Transpilieren (wie TypeScript → JavaScript), anders als Kompilieren, das eine Ebene HINUNTER geht (wie Java → Bytecode). Und wenn die Qubits Q0 und Q1 nicht direkt verdrahtet sind, müssen ihre Zustände über SWAP-Trittsteine hinüberwandern — jedes SWAP kostet Zeit und Fehler, also minimiert der Router den Umweg. Eine Barriere ist ein Zaun, der der cleveren Putzkraft (dem Optimierer, der zwei benachbarte H-Gatter löscht, weil sie sich aufheben) sagt: Nicht über diese Linie hinaus putzen!",
+        "Etymologie-Anker: Transpilieren = trans- (lateinisch, 'hinüber') + kompilieren, von lateinisch compilare, 'zusammenhäufen' — eine seitliche Übersetzung, keine abwärts gerichtete. Routing kommt vom französischen route, aus dem lateinischen rupta via, 'ein durchgebrochener Weg' — der Router bricht buchstäblich einen Pfad über den Chip. SWAP stammt vom mittelenglischen swappen, 'schlagen, tauschen' — zwei Qubit-Zustände werden in die Plätze des jeweils anderen getauscht."
+      ],
+      "commonMisconceptions": [
+        "Alle Qubits sind NICHT gleich — Kohärenzzeiten und Fehlerraten unterscheiden sich pro Qubit und pro Verbindung (auch die Zwei-Qubit-Gatter-Fidelität variiert je Paar), und diese Werte driften täglich. Transpiler müssen daher die tagesaktuellen Kalibrierungsdaten lesen, statt einen einheitlichen Chip anzunehmen.",
+        "'Logisches Qubit' hat zwei Bedeutungen — ein Qubit auf Schaltkreisebene im Programm gegenüber einem fehlerkorrigierten Qubit aus vielen physischen Qubits. Im Transpilationskontext ist Ersteres gemeint: ein Qubit im Schaltkreis vor dem Mapping auf die Hardware.",
+        "Eine Barriere ist keine mathematische Operation — sie ist eine Scheduler-Direktive, wie ein Mutex gegen Umordnung in Multithread-Code. Sie ändert, was der Optimierer tun darf, nicht den Quantenzustand."
+      ],
+      "keyTakeaways": [
+        "Native Gattersätze werden durch die Kalibrierung definiert, nicht durch feste Chip-Physik — derselbe Chip kann an verschiedenen Tagen und pro Qubit unterschiedliche Gatter unterstützen.",
+        "Jedes SWAP fügt zusätzliche Zwei-Qubit-Gatter ein, also mehr Zeit und mehr Fehler — Router existieren, um die SWAP-Anzahl zu minimieren.",
+        "Qiskit bietet die Optimierungsstufen 0–3; Gatter-Aufhebung (zwei benachbarte H-Gatter werden entfernt) ist eine typische Optimierung, und Barrieren steuern, wo sie wirken darf.",
+        "Stand 2026 nutzen rund 70% der Quantenentwickler Qiskit, und über 4 Billionen Schaltkreise wurden ausgeführt — Transpiler-Qualität ist ein aktives Forschungsfeld."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Warum kann cx(0,1) auf einem Chip, bei dem die physischen Qubits Q0 und Q1 keine direkte Verbindung haben, nicht direkt ausgeführt werden, und was tut der Transpiler dagegen?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Das CX-Gatter ist nicht universell und muss durch Ein-Qubit-Gatter ersetzt werden",
+            "Zwei-Qubit-Gatter wirken auf den Koppler eines verbundenen Paares, daher fügt der Router SWAP-Gatter ein, um die Zustände auf verbundene Qubits zu verschieben",
+            "Q0 und Q1 haben immer unterschiedliche Frequenzen, was jede Wechselwirkung für immer unmöglich macht",
+            "Der Transpiler misst beide Qubits und rekonstruiert den Zustand auf verbundenen Qubits"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Zwei-Qubit-Gatter wirken auf den Koppler zwischen physisch verbundenen Qubits. Ohne direkte Verbindung fügt der Router SWAP-Gatter ein, um die Zustände zu einem verbundenen Paar zu bewegen — jedes SWAP kostet zusätzliche Zwei-Qubit-Gatter, Zeit und Fehler, weshalb Router sie minimieren.",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "Was ist eine Barriere in einem Quantenschaltkreis?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Ein unitäres Gatter, das die Entwicklung des Quantenzustands blockiert",
+            "Eine Messung, die zwei Phasen des Schaltkreises trennt",
+            "Eine Scheduler-Direktive, die dem Optimierer verbietet, Gatter über sie hinweg umzuordnen oder aufzuheben",
+            "Eine Hardware-Komponente, die Qubits vor Übersprechen isoliert"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "Eine Barriere ist keine mathematische Operation. Wie ein Mutex in Multithread-Code weist sie den Optimierer des Transpilers an, Operationen nicht über die Linie hinweg umzuordnen oder aufzuheben — etwa um zwei benachbarte H-Gatter zu erhalten, die sonst gelöscht würden.",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "fr": {
+      "title": "Transpilation et routage",
+      "shortDefinition": "La transpilation réécrit un circuit quantique dans le jeu de portes natives que la puce prend réellement en charge ; le routage fait correspondre les qubits logiques aux qubits physiques sous une connectivité limitée, en insérant des portes SWAP là où les connexions directes manquent.",
+      "detailedExplanation": "Un circuit écrit avec des portes familières comme H et CX ne peut généralement pas s'exécuter directement sur le matériel. Chaque puce ne prend en charge qu'un jeu de portes natives — et ce jeu n'est pas une physique figée de la puce : il est défini par la calibration, si bien que la même puce peut prendre en charge des portes différentes selon les jours, voire des portes différentes selon les qubits. La transpilation traduit entre langages de même niveau d'abstraction (comme TypeScript vers JavaScript), contrairement à la compilation, qui descend à un niveau inférieur (comme Java vers le bytecode). Comme les puces réelles ont une connectivité limitée, une porte à deux qubits entre qubits non connectés est physiquement impossible : le routeur insère des portes SWAP pour faire cheminer les états sur la puce, et chaque SWAP ajoute des portes à deux qubits supplémentaires, du temps et des erreurs — les routeurs minimisent donc les détours. Les optimiseurs suppriment aussi les portes redondantes (deux portes H adjacentes disparaissent), tandis qu'une barrière — directive d'ordonnanceur et non opération mathématique — interdit tout réordonnancement à travers elle. Les bons transpileurs sont sensibles à la calibration : ils lisent les temps de cohérence par qubit et les taux d'erreur par connexion du jour pour choisir le mapping, et doivent s'en souvenir pour ramener les résultats de mesure aux qubits logiques d'origine.",
+      "analogies": [
+        "J'ai écrit une lettre avec les mots H et CX, mais cette puce ne comprend que les mots PRX et CZ — il faut donc réécrire la lettre avec des mots que la puce connaît. Cette traduction de même niveau, c'est la transpilation (comme TypeScript → JavaScript), contrairement à la compilation qui DESCEND d'un niveau (comme Java → bytecode). Et quand les qubits Q0 et Q1 ne sont pas câblés directement, leurs états doivent traverser sur des pierres de gué appelées SWAP — chaque SWAP coûte du temps et des erreurs, alors le routeur minimise le détour. Une barrière est une clôture qui dit au nettoyeur malin (l'optimiseur, qui supprime deux portes H adjacentes parce qu'elles s'annulent) : ne nettoie pas au-delà de cette ligne !",
+        "Ancre étymologique : transpiler = trans- (latin, « au-delà ») + compiler, du latin compilare, « entasser » — une traduction latérale, pas descendante. Le routage vient du français route, du latin rupta via, « voie frayée » — le routeur fraye littéralement un chemin à travers la puce. SWAP vient du moyen anglais swappen, « frapper, échanger » — deux états de qubits échangés d'un coup sec."
+      ],
+      "commonMisconceptions": [
+        "Tous les qubits ne sont PAS égaux — les temps de cohérence et les taux d'erreur diffèrent par qubit et par connexion (la fidélité des portes à deux qubits varie selon la paire), et ces valeurs dérivent chaque jour ; les transpileurs doivent donc lire les données de calibration du jour au lieu de supposer une puce uniforme.",
+        "« Qubit logique » a deux sens — un qubit au niveau du circuit dans votre programme, ou un qubit corrigé d'erreurs construit à partir de nombreux qubits physiques. Dans le contexte de la transpilation, c'est le premier : un qubit de votre circuit, avant le mapping sur le matériel.",
+        "Une barrière n'est pas une opération mathématique — c'est une directive d'ordonnanceur, comme un mutex contre le réordonnancement en code multithread. Elle change ce que l'optimiseur a le droit de faire, pas l'état quantique."
+      ],
+      "keyTakeaways": [
+        "Les jeux de portes natives sont définis par la calibration, pas par une physique figée de la puce — la même puce peut prendre en charge des portes différentes selon les jours et les qubits.",
+        "Chaque SWAP insère des portes à deux qubits supplémentaires, donc plus de temps et plus d'erreurs — les routeurs existent pour minimiser le nombre de SWAP.",
+        "Qiskit propose des niveaux d'optimisation de 0 à 3 ; l'annulation de portes (deux H adjacentes supprimées) est une optimisation typique, et les barrières contrôlent où elle peut agir.",
+        "En 2026, Qiskit est utilisé par environ 70 % des développeurs quantiques et plus de 4 000 milliards de circuits ont été exécutés — la qualité des transpileurs est un champ de recherche très actif."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "Sur une puce où les qubits physiques Q0 et Q1 n'ont pas de connexion directe, pourquoi cx(0,1) ne peut-il pas s'exécuter directement, et que fait le transpileur ?",
+          "questionType": "multipleChoice",
+          "options": [
+            "La porte CX n'est pas universelle et doit être remplacée par des portes à un qubit",
+            "Les portes à deux qubits agissent sur le coupleur reliant une paire connectée, donc le routeur insère des portes SWAP pour déplacer les états vers des qubits connectés",
+            "Q0 et Q1 ont toujours des fréquences différentes, rendant toute interaction impossible à jamais",
+            "Le transpileur mesure les deux qubits et reconstruit l'état sur des qubits connectés"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Les portes à deux qubits agissent sur le coupleur entre qubits physiquement connectés. Sans connexion directe, le routeur insère des portes SWAP pour acheminer les états jusqu'à une paire connectée — chaque SWAP coûtant des portes à deux qubits supplémentaires, du temps et des erreurs, d'où leur minimisation.",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "Qu'est-ce qu'une barrière dans un circuit quantique ?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Une porte unitaire qui bloque l'évolution de l'état quantique",
+            "Une mesure qui sépare deux étapes du circuit",
+            "Une directive d'ordonnanceur qui interdit à l'optimiseur de réordonner ou d'annuler des portes à travers elle",
+            "Un composant matériel qui isole les qubits de la diaphonie"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "Une barrière n'est pas une opération mathématique. Comme un mutex en code multithread, elle indique à l'optimiseur du transpileur de ne pas réordonner ni annuler d'opérations à travers la ligne — par exemple pour préserver deux portes H adjacentes qui seraient sinon supprimées.",
+          "difficultyLevel": 3
+        }
+      ]
+    },
+    "es": {
+      "title": "Transpilación y enrutamiento",
+      "shortDefinition": "La transpilación reescribe un circuito cuántico en el conjunto de puertas nativas que el chip realmente admite; el enrutamiento asigna los qubits lógicos a qubits físicos bajo conectividad limitada, insertando puertas SWAP donde faltan conexiones directas.",
+      "detailedExplanation": "Un circuito escrito con puertas familiares como H y CX normalmente no puede ejecutarse directamente en el hardware. Cada chip admite solo un conjunto de puertas nativas — y ese conjunto no es física fija del chip, sino que lo define la calibración, de modo que el mismo chip puede admitir puertas distintas en días distintos, e incluso puertas distintas por qubit. La transpilación traduce entre lenguajes del mismo nivel de abstracción (como TypeScript a JavaScript), a diferencia de la compilación, que desciende a un nivel más bajo (como Java a bytecode). Como los chips reales tienen conectividad limitada, una puerta de dos qubits entre qubits no conectados es físicamente imposible: el enrutador inserta puertas SWAP para hacer caminar los estados por el chip, y cada SWAP añade puertas de dos qubits adicionales, tiempo y error, así que los enrutadores minimizan los desvíos. Los optimizadores también cancelan puertas redundantes — dos puertas H adyacentes desaparecen — mientras que una barrera, una directiva del planificador y no una operación matemática, prohíbe reordenar a través de ella. Los buenos transpiladores son conscientes de la calibración: leen los tiempos de coherencia por qubit y las tasas de error por conexión del día al elegir el mapeo, y deben recordarlo para devolver los resultados de medición a los qubits lógicos originales.",
+      "analogies": [
+        "Escribí una carta con las palabras H y CX, pero este chip solo entiende las palabras PRX y CZ — así que hay que reescribir la carta con palabras que el chip conozca. Esa traducción al mismo nivel es transpilar (como TypeScript → JavaScript), a diferencia de compilar, que BAJA un nivel (como Java → bytecode). Y cuando los qubits Q0 y Q1 no están cableados directamente, sus estados deben cruzar por piedras de paso llamadas SWAP — cada SWAP cuesta tiempo y errores, así que el enrutador minimiza el rodeo. Una barrera es una valla que le dice al limpiador listo (el optimizador, que borra dos puertas H adyacentes porque se cancelan): ¡no limpies más allá de esta línea!",
+        "Ancla etimológica: transpilar = trans- (latín, «a través») + compilar, del latín compilare, «amontonar» — una traducción lateral, no descendente. Enrutamiento viene del francés route, del latín rupta via, «camino abierto a la fuerza» — el enrutador literalmente abre un camino a través del chip. SWAP viene del inglés medio swappen, «golpear, intercambiar» — dos estados de qubits intercambiados de golpe."
+      ],
+      "commonMisconceptions": [
+        "Todos los qubits NO son iguales — los tiempos de coherencia y las tasas de error difieren por qubit y por conexión (la fidelidad de las puertas de dos qubits varía según el par), y estos valores derivan a diario; por eso los transpiladores deben leer los datos de calibración del día en lugar de suponer un chip uniforme.",
+        "«Qubit lógico» tiene dos significados — un qubit a nivel de circuito en tu programa frente a un qubit con corrección de errores construido a partir de muchos qubits físicos. En el contexto de la transpilación significa lo primero: un qubit de tu circuito, antes del mapeo al hardware.",
+        "Una barrera no es una operación matemática — es una directiva del planificador, como un mutex contra el reordenamiento en código multihilo. Cambia lo que el optimizador puede hacer, no el estado cuántico."
+      ],
+      "keyTakeaways": [
+        "Los conjuntos de puertas nativas los define la calibración, no la física fija del chip — el mismo chip puede admitir puertas distintas en días distintos y por qubit.",
+        "Cada SWAP inserta puertas de dos qubits adicionales, es decir, más tiempo y más error — los enrutadores existen para minimizar el número de SWAP.",
+        "Qiskit ofrece niveles de optimización 0–3; la cancelación de puertas (eliminar dos H adyacentes) es una optimización típica, y las barreras controlan dónde puede actuar.",
+        "En 2026, Qiskit lo usa aproximadamente el 70% de los desarrolladores cuánticos y se han ejecutado más de 4 billones (4 trillion) de circuitos — la calidad del transpilador es un campo de investigación muy activo."
+      ],
+      "practiceQuestions": [
+        {
+          "questionText": "En un chip donde los qubits físicos Q0 y Q1 no tienen conexión directa, ¿por qué cx(0,1) no puede ejecutarse directamente y qué hace el transpilador?",
+          "questionType": "multipleChoice",
+          "options": [
+            "La puerta CX no es universal y debe sustituirse por puertas de un solo qubit",
+            "Las puertas de dos qubits actúan sobre el acoplador que une un par conectado, así que el enrutador inserta puertas SWAP para mover los estados a qubits conectados",
+            "Q0 y Q1 siempre tienen frecuencias distintas, lo que hace imposible cualquier interacción para siempre",
+            "El transpilador mide ambos qubits y reconstruye el estado en qubits conectados"
+          ],
+          "correctAnswerIndex": 1,
+          "explanation": "Las puertas de dos qubits operan sobre el acoplador entre qubits físicamente conectados. Sin conexión directa, el enrutador inserta puertas SWAP para llevar los estados hasta un par conectado — cada SWAP cuesta puertas de dos qubits adicionales, tiempo y error, por eso se minimizan.",
+          "difficultyLevel": 3
+        },
+        {
+          "questionText": "¿Qué es una barrera en un circuito cuántico?",
+          "questionType": "multipleChoice",
+          "options": [
+            "Una puerta unitaria que bloquea la evolución del estado cuántico",
+            "Una medición que separa dos etapas del circuito",
+            "Una directiva del planificador que prohíbe al optimizador reordenar o cancelar puertas a través de ella",
+            "Un componente de hardware que aísla los qubits de la diafonía"
+          ],
+          "correctAnswerIndex": 2,
+          "explanation": "Una barrera no es una operación matemática. Como un mutex en código multihilo, indica al optimizador del transpilador que no reordene ni cancele operaciones a través de la línea — por ejemplo, para preservar dos puertas H adyacentes que de otro modo se eliminarían.",
+          "difficultyLevel": 3
+        }
+      ]
+    }
+  },
+  "relatedFormulas": [
+    {
+      "latex": "\\mathrm{SWAP}_{ij} = \\mathrm{CNOT}_{ij}\\,\\mathrm{CNOT}_{ji}\\,\\mathrm{CNOT}_{ij}",
+      "plainTextDescription": {
+        "en": "A SWAP gate decomposes into three CNOT gates — each routing SWAP therefore costs three extra two-qubit gates of time and error",
+        "ko": "SWAP 게이트는 CNOT 게이트 3개로 분해됩니다 — 라우팅에서 SWAP 하나마다 2큐비트 게이트 3개분의 시간과 오류 비용이 추가됩니다"
+      },
+      "variables": [
+        {
+          "symbol": "SWAPᵢⱼ",
+          "meaning": {
+            "en": "Gate exchanging the states of qubits i and j",
+            "ko": "큐비트 i와 j의 상태를 맞바꾸는 게이트"
+          }
+        },
+        {
+          "symbol": "CNOTᵢⱼ",
+          "meaning": {
+            "en": "Controlled-NOT with qubit i as control and qubit j as target",
+            "ko": "큐비트 i를 제어, 큐비트 j를 대상으로 하는 조건부 NOT"
+          }
+        }
+      ]
+    }
+  ],
+  "visualizationType": null,
+  "verifiedBy": {
+    "verifierName": "Eunmin Park",
+    "verifierCredentials": "IEEE Member, Quantum Computing Educator",
+    "verificationDate": "2026-07-10",
+    "reviewedSources": [
+      "Rakhim Davletkaliyev, Quantum Computing for Software Engineers (Leanpub, 2025, Unitary Foundation) — Part II Ch.7",
+      "arXiv:2511.10921 — MERA: measurement-aware mapping and routing (2025)",
+      "OpenQASM 3 specification"
+    ],
+    "confidenceLevel": "emerging"
+  },
+  "lastReviewed": "2026-07-03",
+  "citationReferences": [
+    "Davletkaliyev, R. (2025). Quantum Computing for Software Engineers. Leanpub (Unitary Foundation).",
+    "arXiv:2511.10921 (2025). MERA — measurement-aware qubit mapping and routing.",
+    "Cross, A. et al. OpenQASM 3: A broader and deeper quantum assembly language. Specification.",
+    "Krantz, P. et al. (2019). A Quantum Engineer's Guide to Superconducting Qubits. Applied Physics Reviews 6, 021318."
+  ]
+}
