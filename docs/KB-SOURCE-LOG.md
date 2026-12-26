@@ -312,3 +312,18 @@ Harvard and Caltech (no course page on transpilation was found in one search, an
 The arXiv API answered 429 twice, so new papers were found in arXiv's quant-ph listing for
 2026-12-21 to 2026-12-25 (725 titles) and by web search. The IBM newsroom address tried returned 404;
 the PR Newswire copy of the release was read instead.
+
+### Update, 2026-12-27: `qasm_qir` corrected in the product KB
+
+On the owner's instruction the statement listed under "Held / needs owner" was corrected in the
+production text in 7 languages (grade, `sourceRef`, `asOfDate` and `verifiedBy` unchanged).
+
+- `qasm_qir` now says that OpenQASM 2.0 has an `if` that compares a classical register with a number and
+  runs a single gate, and that it lacks `else`, loops, branches of several instructions and real-time
+  classical computation (Cross et al., pp. 10–11 and 19–21). The analogy, a misconception, a takeaway
+  and the first question were corrected in the same way.
+- The entry was not added here. Tried on top of the 25 entries, it passes the wiki gate in all 7 locales
+  and every test. Its other statements (that this limit made the format fragment, the QIR Alliance and
+  its adopters, vendor formats, MLIR) have not been compared with sources yet, so it joins the next
+  candidates.
+- The corrected translations were not reviewed by a native speaker (ROADMAP M3).

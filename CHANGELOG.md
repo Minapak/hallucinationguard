@@ -25,6 +25,7 @@ All notable changes to this repository. Format follows [Keep a Changelog](https:
 ### KB source pass (2026-12-26)
 - KB 24 → 25: `transpilation` (timebound, asOfDate 2026-07-10) added from the production KB, text unchanged, after its sources were read in full (SABRE, OpenQASM 3, MERA, a TU Munich compilation chapter, IBM and IQM documentation). Every entry passes the wiki gate in 7 locales; no test pin changed.
 - Held for the owner: `qasm_qir` (it says OpenQASM 2.0 cannot express measurement-driven branching; the OpenQASM 3 paper, its own source, says OpenQASM 2 has `if` statements and shows such a circuit), and `quantum_stack_layers` (changes the pinned query ranking). Details: [`docs/KB-SOURCE-LOG.md`](docs/KB-SOURCE-LOG.md).
+- 2026-12-27, on the owner's instruction: the statement in `qasm_qir` was corrected in the production KB in 7 languages. The entry stays out until its other statements have been compared with sources.
 - `docs/literature/cross-2022-openqasm-3.txt` and `docs/literature/zhong-2026-mera.txt`: full texts (CC BY 4.0, unabridged); licence table updated.
 
 ### KB source pass (2026-12-24)
